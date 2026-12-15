@@ -6,6 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.session.Session;
 
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
@@ -28,10 +29,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.zip.GZIPOutputStream;
 
 public final class Uploader {
@@ -49,6 +52,11 @@ public final class Uploader {
 	private static List<String> servers = new ArrayList<>();
 	private static HttpClient client;
 	private static final String ENDPOINT_KEY = "_endpoint";
+
+	private static volatile String sessionToken;
+	private static volatile long sessionUntil;
+	private static volatile long signInBlockedUntil;
+	private static volatile long legacyUntil;
 
 	private Uploader() {}
 
@@ -198,15 +206,15 @@ public final class Uploader {
 				byte[] data = Files.readAllBytes(p);
 				ByteArrayOutputStream bos = new ByteArrayOutputStream();
 				try (GZIPOutputStream gz = new GZIPOutputStream(bos)) { gz.write(data); }
-				HttpRequest req = HttpRequest.newBuilder(endpoint.resolve("/spots"))
+				byte[] gz = bos.toByteArray();
+				HttpResponse<String> res = sendSigned(tok -> signed(HttpRequest.newBuilder(endpoint.resolve("/spots")), tok)
 						.timeout(Duration.ofSeconds(15))
 						.header("Content-Type", "application/json")
 						.header("Content-Encoding", "gzip")
-						.header("X-Key", key)
 						.header("X-Install", SpotLogger.installId())
-						.POST(HttpRequest.BodyPublishers.ofByteArray(bos.toByteArray()))
-						.build();
-				HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
+						.POST(HttpRequest.BodyPublishers.ofByteArray(gz))
+						.build());
+				if (res == null) break;
 				if (res.statusCode() == 200 || res.statusCode() == 400) {
 					Files.deleteIfExists(p);
 					if (res.statusCode() == 200) System.out.println("[HuskUI] uploaded raid spots (" + data.length / 1024 + " KB)");
@@ -331,23 +339,103 @@ public final class Uploader {
 	private static boolean send(String ign, byte[] body) throws Exception {
 		ByteArrayOutputStream bos = new ByteArrayOutputStream();
 		try (GZIPOutputStream gz = new GZIPOutputStream(bos)) { gz.write(body); }
-		HttpRequest req = HttpRequest.newBuilder(endpoint)
+		byte[] gz = bos.toByteArray();
+		String version = FabricLoader.getInstance().getModContainer("huskui")
+				.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
+		HttpResponse<String> res = sendSigned(tok -> signed(HttpRequest.newBuilder(endpoint), tok)
 				.timeout(Duration.ofSeconds(15))
 				.header("Content-Type", "application/x-ndjson")
 				.header("Content-Encoding", "gzip")
-				.header("X-Key", key)
 				.header("X-IGN", ign)
-				.header("X-Mod-Version", FabricLoader.getInstance().getModContainer("huskui")
-						.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?"))
-				.POST(HttpRequest.BodyPublishers.ofByteArray(bos.toByteArray()))
-				.build();
-		HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
+				.header("X-Mod-Version", version)
+				.POST(HttpRequest.BodyPublishers.ofByteArray(gz))
+				.build());
+		if (res == null) return false;
 		if (res.statusCode() == 200) {
 			System.out.println("[HuskUI] uploaded data (" + body.length / 1024 + " KB)");
 			return true;
 		}
 		System.err.println("[HuskUI] upload rejected: HTTP " + res.statusCode());
 		return res.statusCode() == 400;
+	}
+
+	private static HttpRequest.Builder signed(HttpRequest.Builder b, String token) {
+		b.header("X-Key", key);
+		if (token != null) b.header("Authorization", "Bearer " + token);
+		return b;
+	}
+
+	private static HttpResponse<String> sendSigned(Function<String, HttpRequest> build) throws Exception {
+		String token = session(false);
+		if (token == null && System.currentTimeMillis() >= legacyUntil) return null;
+		HttpResponse<String> res = client.send(build.apply(token), HttpResponse.BodyHandlers.ofString());
+		if (res.statusCode() == 401 && token != null) {
+			token = session(true);
+			if (token == null) return null;
+			res = client.send(build.apply(token), HttpResponse.BodyHandlers.ofString());
+		}
+		return res;
+	}
+
+	private static synchronized String session(boolean renew) {
+		long now = System.currentTimeMillis();
+		if (!renew && sessionToken != null && now < sessionUntil) return sessionToken;
+		sessionToken = null;
+		if (now < signInBlockedUntil || now < legacyUntil) return null;
+		try {
+			MinecraftClient mc = MinecraftClient.getInstance();
+			Session s = mc.getSession();
+			UUID id = s.getUuidOrNull();
+			String name = s.getUsername();
+			String access = s.getAccessToken();
+			if (id == null || name == null || access == null || access.isEmpty()) {
+				signInBlockedUntil = now + 30 * 60_000L;
+				return null;
+			}
+			JsonObject start = new JsonObject();
+			start.addProperty("name", name);
+			HttpResponse<String> r1 = postJson("/auth/start", start);
+			if (r1.statusCode() == 404) {
+				legacyUntil = now + 3600_000L;
+				return null;
+			}
+			if (r1.statusCode() != 200) {
+				System.err.println("[HuskUI] data server sign-in: HTTP " + r1.statusCode());
+				signInBlockedUntil = now + 10 * 60_000L;
+				return null;
+			}
+			String serverId = GSON.fromJson(r1.body(), JsonObject.class).get("serverId").getAsString();
+			mc.getApiServices().sessionService().joinServer(id, access, serverId);
+			JsonObject finish = new JsonObject();
+			finish.addProperty("name", name);
+			finish.addProperty("serverId", serverId);
+			HttpResponse<String> r2 = postJson("/auth/finish", finish);
+			if (r2.statusCode() != 200) {
+				System.err.println("[HuskUI] data server sign-in: HTTP " + r2.statusCode());
+				signInBlockedUntil = now + (r2.statusCode() == 503 ? 10 : 30) * 60_000L;
+				return null;
+			}
+			JsonObject o = GSON.fromJson(r2.body(), JsonObject.class);
+			long ttl = o.has("expiresIn") ? o.get("expiresIn").getAsLong() : 3600;
+			sessionUntil = now + Math.max(60, ttl - 300) * 1000L;
+			sessionToken = o.get("token").getAsString();
+			System.out.println("[HuskUI] signed in to the data server as " + (o.has("name") ? o.get("name").getAsString() : name));
+			return sessionToken;
+		} catch (Throwable t) {
+			System.err.println("[HuskUI] data server sign-in failed: " + t);
+			signInBlockedUntil = now + 10 * 60_000L;
+			return null;
+		}
+	}
+
+	private static HttpResponse<String> postJson(String path, JsonObject body) throws Exception {
+		HttpRequest req = HttpRequest.newBuilder(endpoint.resolve(path))
+				.timeout(Duration.ofSeconds(15))
+				.header("Content-Type", "application/json")
+				.header("X-Key", key)
+				.POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(body), StandardCharsets.UTF_8))
+				.build();
+		return client.send(req, HttpResponse.BodyHandlers.ofString());
 	}
 
 	private static String sha256(byte[] b) throws Exception {

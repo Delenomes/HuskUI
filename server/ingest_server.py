@@ -5,10 +5,14 @@ import hmac
 import json
 import os
 import re
+import secrets
 import ssl
 import sys
 import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -22,6 +26,10 @@ COLLECTIVE = os.environ.get("CL_COLLECTIVE", "/var/lib/containerlogger/merged/co
 SPOTS_DIR = os.environ.get("CL_SPOTS_DIR", "/var/lib/containerlogger/incoming_spots")
 SPOTS_OUT = os.environ.get("CL_SPOTS_OUT", "/var/lib/containerlogger/merged/container_spots.json")
 LATEST = os.environ.get("CL_LATEST", "/var/lib/containerlogger/latest.json")
+HASJOINED = os.environ.get("CL_HASJOINED", "https://sessionserver.mojang.com/session/minecraft/hasJoined")
+BANNED = os.environ.get("CL_BANNED", "/etc/containerlogger/banned.txt")
+ACCOUNTS_LOG = os.environ.get("CL_ACCOUNTS_LOG", "/var/lib/containerlogger/accounts.log")
+ALLOW_LEGACY = os.environ.get("CL_ALLOW_LEGACY", "") == "1"
 
 MAX_COMPRESSED = 20 * 1024 * 1024
 MAX_RAW = 120 * 1024 * 1024
@@ -47,11 +55,97 @@ _ip_hits = {}
 _get_hits = {}
 GET_PER_IP_PER_HOUR = 120
 
+SESSION_TTL = 12 * 3600
+CHALLENGE_TTL = 120
+AUTH_PER_IP_PER_HOUR = 30
+AUTH_MAX_BODY = 1024
+UUID_RE = re.compile(r"^[0-9a-f]{32}$")
+_challenges = {}
+_sessions = {}
+_auth_hits = {}
+_banned = {"mtime": None, "ids": set()}
 
-def rate_ok(ip, ign):
+
+def server_id():
+    n = int.from_bytes(os.urandom(20), "big", signed=True)
+    return format(n, "x") if n >= 0 else "-" + format(-n, "x")
+
+
+def prune(now):
+    for sid in [k for k, v in _challenges.items() if now - v[1] > CHALLENGE_TTL]:
+        del _challenges[sid]
+    for tok in [k for k, v in _sessions.items() if v[2] < now]:
+        del _sessions[tok]
+
+
+def auth_rate_ok(ip):
     now = time.time()
     with _lock:
-        if now - _last_ign.get(ign.lower(), 0) < MIN_INTERVAL:
+        hits = [t for t in _auth_hits.get(ip, []) if now - t < 3600]
+        if len(hits) >= AUTH_PER_IP_PER_HOUR:
+            _auth_hits[ip] = hits
+            return False
+        hits.append(now)
+        _auth_hits[ip] = hits
+    return True
+
+
+def is_banned(uuid):
+    try:
+        mtime = os.stat(BANNED).st_mtime_ns
+    except OSError:
+        return False
+    with _lock:
+        if _banned["mtime"] != mtime:
+            ids = set()
+            with open(BANNED, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    v = line.split("#", 1)[0].strip().replace("-", "").lower()
+                    if v:
+                        ids.add(v)
+            _banned["mtime"], _banned["ids"] = mtime, ids
+        return uuid in _banned["ids"]
+
+
+def has_joined(name, sid):
+    url = HASJOINED + "?" + urllib.parse.urlencode({"username": name, "serverId": sid})
+    with urllib.request.urlopen(url, timeout=10) as res:
+        if res.status != 200:
+            return None
+        o = json.loads(res.read(65536).decode("utf-8", "replace"))
+    uuid, real = str(o.get("id", "")).replace("-", "").lower(), o.get("name")
+    if not UUID_RE.match(uuid) or not isinstance(real, str) or not IGN_RE.match(real):
+        return None
+    return uuid, real
+
+
+def session_of(headers):
+    auth = headers.get("Authorization", "")
+    if not auth.startswith("Bearer "):
+        return None
+    tok = auth[7:].strip()
+    now = time.time()
+    with _lock:
+        s = _sessions.get(tok)
+        if not s or s[2] < now:
+            return None
+    if is_banned(s[0]):
+        return None
+    return s
+
+
+def note_account(uuid, name, what):
+    try:
+        with _lock, open(ACCOUNTS_LOG, "a", encoding="utf-8") as fh:
+            fh.write("%s %s %s %s\n" % (time.strftime("%F %T"), uuid, name, what))
+    except OSError:
+        pass
+
+
+def rate_ok(ip, who):
+    now = time.time()
+    with _lock:
+        if now - _last_ign.get(who.lower(), 0) < MIN_INTERVAL:
             return False
         hits = [t for t in _ip_hits.get(ip, []) if now - t < 3600]
         if len(hits) >= PER_IP_PER_HOUR:
@@ -59,7 +153,7 @@ def rate_ok(ip, ign):
             return False
         hits.append(now)
         _ip_hits[ip] = hits
-        _last_ign[ign.lower()] = now
+        _last_ign[who.lower()] = now
     return True
 
 
@@ -206,21 +300,92 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
         self.close_connection = True
 
+    def read_json(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0 or length > AUTH_MAX_BODY:
+            return None
+        try:
+            o = json.loads(self.rfile.read(length).decode("utf-8", "replace"))
+        except ValueError:
+            return None
+        return o if isinstance(o, dict) else None
+
+    def auth_start(self):
+        if not hmac.compare_digest(self.headers.get("X-Key", ""), KEY):
+            return self.reply(403)
+        o = self.read_json()
+        name = o.get("name") if o else None
+        if not isinstance(name, str) or not IGN_RE.match(name):
+            return self.reply(400)
+        if not auth_rate_ok(self.client_address[0]):
+            return self.reply(429)
+        sid = server_id()
+        now = time.time()
+        with _lock:
+            prune(now)
+            _challenges[sid] = (name.lower(), now)
+        self.reply(200, json.dumps({"serverId": sid}).encode(), {"Content-Type": "application/json"})
+
+    def auth_finish(self):
+        if not hmac.compare_digest(self.headers.get("X-Key", ""), KEY):
+            return self.reply(403)
+        o = self.read_json()
+        name, sid = (o.get("name"), o.get("serverId")) if o else (None, None)
+        if not isinstance(name, str) or not isinstance(sid, str):
+            return self.reply(400)
+        now = time.time()
+        with _lock:
+            c = _challenges.pop(sid, None)
+        if not c or c[0] != name.lower() or now - c[1] > CHALLENGE_TTL:
+            return self.reply(401)
+        try:
+            who = has_joined(name, sid)
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            print("session check failed:", e, flush=True)
+            return self.reply(503)
+        if not who:
+            return self.reply(401)
+        uuid, real = who
+        if is_banned(uuid):
+            return self.reply(403)
+        tok = secrets.token_hex(32)
+        with _lock:
+            prune(now)
+            _sessions[tok] = (uuid, real, now + SESSION_TTL)
+        note_account(uuid, real, "session")
+        self.reply(200, json.dumps({"token": tok, "name": real, "expiresIn": SESSION_TTL}).encode(),
+                   {"Content-Type": "application/json"})
+
+    def caller(self, legacy_header, legacy_re):
+        s = session_of(self.headers)
+        if s:
+            return s[0], s[1]
+        if ALLOW_LEGACY:
+            v = self.headers.get(legacy_header, "")
+            if legacy_re.match(v):
+                return None, v
+        return None
+
     def do_POST(self):
         try:
+            if self.path == "/auth/start":
+                return self.auth_start()
+            if self.path == "/auth/finish":
+                return self.auth_finish()
             if self.path == "/spots":
                 return self.post_spots()
             if self.path != "/upload":
                 return self.reply(404)
             if not hmac.compare_digest(self.headers.get("X-Key", ""), KEY):
                 return self.reply(403)
-            ign = self.headers.get("X-IGN", "")
-            if not IGN_RE.match(ign):
-                return self.reply(400)
+            who = self.caller("X-IGN", IGN_RE)
+            if not who:
+                return self.reply(401)
+            uuid, ign = who
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > MAX_COMPRESSED:
                 return self.reply(413)
-            if not rate_ok(self.client_address[0], ign):
+            if not rate_ok(self.client_address[0], uuid or ign):
                 return self.reply(429)
             data = self.rfile.read(length)
             d = zlib.decompressobj(16 + zlib.MAX_WBITS)
@@ -233,7 +398,9 @@ class Handler(BaseHTTPRequestHandler):
             if v != "ok":
                 return self.reply(400)
             name = store(ign, raw)
-            print("%s stored %s (%d KB)" % (time.strftime("%F %T"), name, len(raw) // 1024), flush=True)
+            if uuid:
+                note_account(uuid, ign, name)
+            print("%s stored %s (%d KB)%s" % (time.strftime("%F %T"), name, len(raw) // 1024, "" if uuid else " [legacy]"), flush=True)
             self.reply(200, json.dumps({"ok": True, "file": name}).encode())
         except zlib.error:
             self.reply(400)
@@ -245,9 +412,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if not hmac.compare_digest(self.headers.get("X-Key", ""), KEY):
                 return self.reply(403)
-            install = self.headers.get("X-Install", "")
-            if not INSTALL_RE.match(install):
-                return self.reply(400)
+            who = self.caller("X-Install", INSTALL_RE)
+            if not who:
+                return self.reply(401)
+            install = who[0] or who[1]
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > SPOT_MAX_COMPRESSED:
                 return self.reply(413)
@@ -262,7 +430,7 @@ class Handler(BaseHTTPRequestHandler):
             if o is None:
                 return self.reply(400)
             name = store_spots(install, o)
-            print("%s stored spots %s/%s (%d KB)" % (time.strftime("%F %T"), o["map"], name, len(raw) // 1024), flush=True)
+            print("%s stored spots %s/%s (%d KB)%s" % (time.strftime("%F %T"), o["map"], name, len(raw) // 1024, "" if who[0] else " [legacy]"), flush=True)
             self.reply(200, json.dumps({"ok": True}).encode())
         except (zlib.error, ValueError):
             self.reply(400)
@@ -321,7 +489,7 @@ def main():
     srv = Server(("0.0.0.0", PORT), Handler)
     srv.daemon_threads = True
     srv.socket = ctx.wrap_socket(srv.socket, server_side=True, do_handshake_on_connect=False)
-    print("listening on", PORT, flush=True)
+    print("listening on", PORT, "(legacy key-only uploads allowed)" if ALLOW_LEGACY else "", flush=True)
     srv.serve_forever()
 
 

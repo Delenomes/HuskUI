@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check the tag matches mod_version
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match mod_version=$version in gradle.properties"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Add the upload config from secrets
+        env:
+          UPLOAD_JSON: ${{ secrets.UPLOAD_JSON }}
+          UPLOAD_CERT: ${{ secrets.UPLOAD_CERT }}
+        run: |
+          if [ -z "$UPLOAD_JSON" ] || [ -z "$UPLOAD_CERT" ]; then
+            echo "::error::The UPLOAD_JSON or UPLOAD_CERT secret is missing"
+            exit 1
+          fi
+          printf '%s' "$UPLOAD_JSON" > src/main/resources/assets/huskui/upload.json
+          printf '%s\n' "$UPLOAD_CERT" > src/main/resources/assets/huskui/upload_cert.pem
+      - name: Build the mod
+        run: ./gradlew build
+      - name: Check the jar contains the upload config
+        run: |
+          jar="build/libs/HuskUI-$VERSION.jar"
+          unzip -l "$jar" | grep -q 'assets/huskui/upload.json'
+          unzip -l "$jar" | grep -q 'assets/huskui/upload_cert.pem'
+      - name: Attach the jar to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar="build/libs/HuskUI-$VERSION.jar"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$jar" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$jar" --title "HuskUI $VERSION" --generate-notes
+          fi
