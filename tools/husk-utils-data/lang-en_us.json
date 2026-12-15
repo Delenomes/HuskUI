@@ -1,0 +1,6783 @@
+{
+  "generated": "2026-11-29T04:11:23.238598054Z",
+  "templates": {
+    "auction.blocked": {
+      "t": "Market » That item cannot be listed on the market."
+    },
+    "auction.box.bought": {
+      "t": "Bought"
+    },
+    "auction.box.cancelled": {
+      "t": "Taken down"
+    },
+    "auction.box.expired": {
+      "t": "Expired unsold"
+    },
+    "auction.box.imported": {
+      "t": "Back from the old market"
+    },
+    "auction.collect.not-here": {
+      "t": "Market » Nothing can be collected from the auction house in a raid. Use /ah collect once you are out."
+    },
+    "auction.fee-paid": {
+      "t": "Market » Paid a <fee> listing fee (<percent>%). You get it back if it expires unsold."
+    },
+    "auction.fee-refunded": {
+      "t": "Market » Your listing expired. The <fee> fee was refunded."
+    },
+    "auction.fee-returned": {
+      "t": "Market » The listing did not go up. Your <fee> fee was returned."
+    },
+    "auction.fee-unaffordable": {
+      "t": "Market » Listing costs <fee>, more than you have."
+    },
+    "auction.make-room": {
+      "t": "Market » Make room for all of it first. Market buys go straight to your inventory."
+    },
+    "auction.not-empty": {
+      "t": "Market » Empty it first. Containers are listed empty."
+    },
+    "auction.not-found-in-raid": {
+      "t": "Market » Only found-in-raid items can be listed."
+    },
+    "auction.notice.expired": {
+      "t": "Market » Your <amount>x <item> did not sell. Take it back with /ah collect."
+    },
+    "auction.notice.expired-refunded": {
+      "t": "Market » Your <amount>x <item> did not sell, and the <fee> fee is back. Take it back with /ah collect."
+    },
+    "auction.notice.removed": {
+      "t": "Market » Staff took your <amount>x <item> off the market. Take it back with /ah collect."
+    },
+    "auction.notice.sold": {
+      "t": "Market » Your <amount>x <item> sold to <buyer> for <price>."
+    },
+    "auction.notice.waiting": {
+      "t": "Market » <count> item(s) wait for you in the auction house. Take them with /ah collect."
+    },
+    "auction.result.bad-duration": {
+      "t": "Market » Listings cannot run that long."
+    },
+    "auction.result.bought": {
+      "t": "Market » Bought <amount>x <item> from <seller> for <price>."
+    },
+    "auction.result.bought-to-box": {
+      "t": "Market » Bought <amount>x <item> for <price>. It waits in My listings until you have room."
+    },
+    "auction.result.box-empty": {
+      "t": "Market » Nothing is waiting for you."
+    },
+    "auction.result.busy": {
+      "t": "Market » Still working on your last request."
+    },
+    "auction.result.cancelled": {
+      "t": "Market » Took <amount>x <item> off the market. The fee is not refunded."
+    },
+    "auction.result.cancelled-to-box": {
+      "t": "Market » Took <amount>x <item> off the market. It waits in My listings until you have room."
+    },
+    "auction.result.collected": {
+      "t": "Market » Collected <count> from your box."
+    },
+    "auction.result.collected-some": {
+      "t": "Market » Collected <count>; <left> did not fit and still wait."
+    },
+    "auction.result.empty-slot": {
+      "t": "Market » There is nothing in that slot."
+    },
+    "auction.result.failed": {
+      "t": "Market » That did not go through. Nothing was taken; try again."
+    },
+    "auction.result.gone": {
+      "t": "Market » That listing is gone: sold, taken down or expired."
+    },
+    "auction.result.item-moved": {
+      "t": "Market » The item moved before it could be listed. Your fee was returned."
+    },
+    "auction.result.listed": {
+      "t": "Market » Listed <amount>x <item> for <price>. Fee paid: <fee>, back if it expires unsold."
+    },
+    "auction.result.make-room": {
+      "t": "Market » Make room for all of it first."
+    },
+    "auction.result.no-money": {
+      "t": "Market » That costs <price>, more than you have."
+    },
+    "auction.result.no-money-fee": {
+      "t": "Market » Listing costs a <fee> fee, more than you have."
+    },
+    "auction.result.own-listing": {
+      "t": "Market » That is your own listing."
+    },
+    "auction.result.price-high": {
+      "t": "Market » The highest price is <max>."
+    },
+    "auction.result.price-low": {
+      "t": "Market » The lowest price is <min>."
+    },
+    "auction.result.saving": {
+      "t": "Market » Your <item> goes up for <price> with your next save."
+    },
+    "auction.result.too-many": {
+      "t": "Market » You already have <max> listings up. Wait for one to sell or take one down."
+    },
+    "auction.result.unavailable": {
+      "t": "Market » The auction house only works in the Flea Market. [Go to the Flea Market]"
+    },
+    "auction.screen.admin-missing": {
+      "t": "Market » The market's staff commands are not on this server yet."
+    },
+    "auction.screen.back": {
+      "t": "Back"
+    },
+    "auction.screen.buy": {
+      "t": "Buy"
+    },
+    "auction.screen.card.after": {
+      "t": "After buying"
+    },
+    "auction.screen.card.cash": {
+      "t": "Your cash"
+    },
+    "auction.screen.card.left": {
+      "t": "Time left"
+    },
+    "auction.screen.card.price": {
+      "t": "Price"
+    },
+    "auction.screen.card.seller": {
+      "t": "Sold by <seller>"
+    },
+    "auction.screen.card.too-poor": {
+      "t": "You do not have enough cash for this."
+    },
+    "auction.screen.card.yours": {
+      "t": "This is your own listing: cancel it in My listings."
+    },
+    "auction.screen.category.all": {
+      "t": "All"
+    },
+    "auction.screen.category.armour": {
+      "t": "Armour"
+    },
+    "auction.screen.category.gadgets": {
+      "t": "Gadgets"
+    },
+    "auction.screen.category.keys": {
+      "t": "Keys"
+    },
+    "auction.screen.category.materials": {
+      "t": "Materials"
+    },
+    "auction.screen.category.medical": {
+      "t": "Medical"
+    },
+    "auction.screen.category.other": {
+      "t": "Other"
+    },
+    "auction.screen.category.upgrades": {
+      "t": "Upgrades"
+    },
+    "auction.screen.category.weapons": {
+      "t": "Weapons"
+    },
+    "auction.screen.closed": {
+      "t": "The market is closed right now."
+    },
+    "auction.screen.count": {
+      "t": "<count> up"
+    },
+    "auction.screen.listings": {
+      "t": "LISTINGS"
+    },
+    "auction.screen.mine.box": {
+      "t": "COLLECTION BOX"
+    },
+    "auction.screen.mine.cancel": {
+      "t": "Cancel listing"
+    },
+    "auction.screen.mine.click": {
+      "t": "Click to see it, or cancel it."
+    },
+    "auction.screen.mine.collect-all": {
+      "t": "Collect all"
+    },
+    "auction.screen.mine.count": {
+      "t": "<active> / <max>"
+    },
+    "auction.screen.mine.fee-paid": {
+      "t": "Fee paid"
+    },
+    "auction.screen.mine.no-sales": {
+      "t": "Nothing sold yet. Your sales show here."
+    },
+    "auction.screen.mine.nothing-waiting": {
+      "t": "Nothing is waiting for you."
+    },
+    "auction.screen.mine.on-sale": {
+      "t": "ON SALE"
+    },
+    "auction.screen.mine.reading": {
+      "t": "Reading your listings..."
+    },
+    "auction.screen.mine.sale": {
+      "t": "<item> x<amount> for <price>"
+    },
+    "auction.screen.mine.sale.to": {
+      "t": "to <buyer>, <when>"
+    },
+    "auction.screen.mine.sold": {
+      "t": "RECENT SALES"
+    },
+    "auction.screen.mine.take": {
+      "t": "Click to take it."
+    },
+    "auction.screen.mine.yours": {
+      "t": "Your listing"
+    },
+    "auction.screen.nav.market": {
+      "t": "Market"
+    },
+    "auction.screen.nav.mine": {
+      "t": "My listings <active>/<max>"
+    },
+    "auction.screen.nav.sell": {
+      "t": "Sell an item"
+    },
+    "auction.screen.nav.waiting": {
+      "t": "<waiting> to collect"
+    },
+    "auction.screen.no-listings": {
+      "t": "Nothing here. Try another category or search."
+    },
+    "auction.screen.not-here": {
+      "t": "Market » The auction house is in the Flea Market. [Go to the Flea Market]"
+    },
+    "auction.screen.plain.cancel": {
+      "t": "Cancel: <item>"
+    },
+    "auction.screen.plain.category": {
+      "t": "Category: <category>"
+    },
+    "auction.screen.plain.page": {
+      "t": "Page <page> of <pages>"
+    },
+    "auction.screen.plain.take": {
+      "t": "Take: <item>"
+    },
+    "auction.screen.players-only": {
+      "t": "Market » Only players can open the market."
+    },
+    "auction.screen.search": {
+      "t": "Search the market"
+    },
+    "auction.screen.search.go": {
+      "t": "Search"
+    },
+    "auction.screen.searching": {
+      "t": "\"<search>\": <count>"
+    },
+    "auction.screen.sell.amount": {
+      "t": "x<amount>, the whole stack"
+    },
+    "auction.screen.sell.click": {
+      "t": "Click to sell this stack."
+    },
+    "auction.screen.sell.fee": {
+      "t": "Listing fee"
+    },
+    "auction.screen.sell.hint.fee": {
+      "t": "Listing costs <percent>% of the price, back only if it expires unsold."
+    },
+    "auction.screen.sell.hint.greyed": {
+      "t": "Greyed stacks cannot be listed: hover one to see why."
+    },
+    "auction.screen.sell.hours": {
+      "t": "<hours>h"
+    },
+    "auction.screen.sell.inventory": {
+      "t": "YOUR INVENTORY"
+    },
+    "auction.screen.sell.list": {
+      "t": "List it"
+    },
+    "auction.screen.sell.listings": {
+      "t": "Your listings"
+    },
+    "auction.screen.sell.no-price": {
+      "t": "type it below"
+    },
+    "auction.screen.sell.nothing": {
+      "t": "Nothing picked"
+    },
+    "auction.screen.sell.pick": {
+      "t": "Pick a stack"
+    },
+    "auction.screen.sell.price": {
+      "t": "Price for the whole stack"
+    },
+    "auction.screen.sell.runs": {
+      "t": "Runs for"
+    },
+    "auction.screen.sell.set-price": {
+      "t": "Set price"
+    },
+    "auction.screen.sell.why.fee": {
+      "t": "The <fee> listing fee is more than you have."
+    },
+    "auction.screen.sell.why.full": {
+      "t": "You have <max> listings up, the most at once."
+    },
+    "auction.screen.sell.why.no-price": {
+      "t": "Type a price below and press Set price."
+    },
+    "auction.screen.sell.why.no-stack": {
+      "t": "Pick a stack from your inventory first."
+    },
+    "auction.screen.sell.why.too-high": {
+      "t": "The most a listing can ask is <max>."
+    },
+    "auction.screen.sell.why.too-low": {
+      "t": "The least a listing can ask is <min>."
+    },
+    "auction.screen.sort": {
+      "t": "Sort"
+    },
+    "auction.screen.sort.newest": {
+      "t": "New"
+    },
+    "auction.screen.sort.price-high": {
+      "t": "$ high"
+    },
+    "auction.screen.sort.price-low": {
+      "t": "$ low"
+    },
+    "auction.screen.sort.rarity": {
+      "t": "Rarity"
+    },
+    "auction.screen.time.ago": {
+      "t": "<time> ago"
+    },
+    "auction.screen.time.days": {
+      "t": "<days>d <hours>h"
+    },
+    "auction.screen.time.ended": {
+      "t": "ended"
+    },
+    "auction.screen.time.hours": {
+      "t": "<hours>h <minutes>m"
+    },
+    "auction.screen.time.just-now": {
+      "t": "just now"
+    },
+    "auction.screen.time.minutes": {
+      "t": "<minutes>m"
+    },
+    "auction.screen.tip.click": {
+      "t": "Click to buy."
+    },
+    "auction.screen.tip.left": {
+      "t": "Time left: <left>"
+    },
+    "auction.screen.tip.price": {
+      "t": "Price: <price>"
+    },
+    "auction.screen.tip.seller": {
+      "t": "Seller: <seller>"
+    },
+    "auction.screen.tip.yours": {
+      "t": "Your listing."
+    },
+    "auction.screen.title": {
+      "t": "Auction House"
+    },
+    "auction.screen.where.market": {
+      "t": "Market"
+    },
+    "auction.screen.where.mine": {
+      "t": "My listings"
+    },
+    "auction.screen.where.sell": {
+      "t": "Sell"
+    },
+    "auction.screen.why.blocked": {
+      "t": "This item cannot be listed on the market."
+    },
+    "auction.screen.why.not-empty": {
+      "t": "Empty it first: containers are listed empty."
+    },
+    "auction.screen.why.not-found-in-raid": {
+      "t": "Only found-in-raid items can be listed."
+    },
+    "boss.master_evoker.died": {
+      "t": "Raid » <boss> is dead. His guards will not come back."
+    },
+    "boss.master_evoker.killed": {
+      "t": "Raid » <killer> killed <boss>. His guards will not come back."
+    },
+    "boss.master_evoker.spawned": {
+      "t": "Raid » A cold wind runs through the trees. <boss> has come, and his guards with him."
+    },
+    "boss.welder.died": {
+      "t": "Raid » <boss> is dead. His body is there for the taking."
+    },
+    "boss.welder.killed": {
+      "t": "Raid » <killer> brought down <boss>. His body is there for the taking."
+    },
+    "boss.welder.spawned": {
+      "t": "Raid » Something huge is stomping through the halls. <boss> is here."
+    },
+    "combat.extra-shields-mailed": {
+      "t": "Raid » One shield goes into a sector: <count> more wait in your /mail."
+    },
+    "combat.grenade-drawing": {
+      "t": "Still readying your grenade."
+    },
+    "combat.headshot.glanced": {
+      "t": "Headshot, but <victim>'s helmet turned it.",
+      "d": "actionbar"
+    },
+    "combat.headshot.helmet-locked": {
+      "t": "Your head is still ringing. No helmet for <seconds>s.",
+      "d": "actionbar"
+    },
+    "combat.headshot.landed": {
+      "t": "Headshot. <victim>",
+      "d": "actionbar"
+    },
+    "combat.headshot.ricochet": {
+      "t": "Your helmet turned an arrow.",
+      "d": "actionbar"
+    },
+    "combat.headshot.ricochet-broke": {
+      "t": "Your helmet turned an arrow and broke.",
+      "d": "actionbar"
+    },
+    "combat.headshot.ricochet-broke-locked": {
+      "t": "Your helmet turned an arrow and broke. No helmet for <seconds>s.",
+      "d": "actionbar"
+    },
+    "combat.headshot.taken": {
+      "t": "Raid » Headshot. Nothing on your head stopped it."
+    },
+    "combat.shield-broke": {
+      "t": "Shield gone.",
+      "d": "actionbar"
+    },
+    "combat.weapon-banned": {
+      "t": "That can't be used in a sector.",
+      "d": "actionbar"
+    },
+    "combat.weapon-drawing": {
+      "t": "Still drawing your weapon.",
+      "d": "actionbar"
+    },
+    "command.hall.description": {
+      "t": "Walk into a hall, or out of a trading booth"
+    },
+    "command.queue.description": {
+      "t": "Open the deploy menu, or queue for a sector"
+    },
+    "command.raid.description": {
+      "t": "Open the deploy menu; admin roots for staff"
+    },
+    "command.stash.description": {
+      "t": "Open your stash from anywhere outside a raid"
+    },
+    "crate.at-stands": {
+      "t": "Raid » Crates are opened at their stands in the Flea Market: walk up to one and click it. [Go to the Flea Market]"
+    },
+    "crate.not-here": {
+      "t": "Raid » Crates are opened at their stands in the Flea Market. [Go to the Flea Market]"
+    },
+    "crate.stand.hint": {
+      "t": "Click to open"
+    },
+    "death.cam.actionbar": {
+      "t": "Watching <player> | /spawn to go home"
+    },
+    "death.cam.ended": {
+      "t": "Raid » No one left to watch. Heading back to your hideout."
+    },
+    "death.cam.raid-ended": {
+      "t": "Raid » The raid is over. Heading back to your hideout."
+    },
+    "death.cam.watching": {
+      "t": "Raid » Watching <player> from your squad. /spawn to go home."
+    },
+    "death.cam.watching-killer": {
+      "t": "Raid » No one of yours is left. Watching <player>, who put you down. /spawn to go home."
+    },
+    "death.cause-explosion": {
+      "t": "Blown apart."
+    },
+    "death.cause-mob": {
+      "t": "Put down by a <mob>."
+    },
+    "death.cause-other": {
+      "t": "The sector took you."
+    },
+    "death.cause-player": {
+      "t": "Put down by <killer>."
+    },
+    "death.cause-timer": {
+      "t": "The sector closed without you."
+    },
+    "death.cause-trap": {
+      "t": "Caught in a trap."
+    },
+    "death.kill": {
+      "t": "Raid » Dropped <victim>.",
+      "d": "chat"
+    },
+    "death.killed-by": {
+      "t": "Raid » Put down. By <killer> with <weapon>."
+    },
+    "death.screen": {
+      "t": "You are dead.",
+      "d": "title"
+    },
+    "death.screen.subtitle": {
+      "t": "<cause>"
+    },
+    "death.weapon.bare-hands": {
+      "t": "bare hands"
+    },
+    "death.weapon.tnt": {
+      "t": "primed tnt"
+    },
+    "deaths.cause.explosion": {
+      "t": "Explosion"
+    },
+    "deaths.cause.mob": {
+      "t": "Killed by <mob>"
+    },
+    "deaths.cause.other": {
+      "t": "Died"
+    },
+    "deaths.cause.other-detail": {
+      "t": "Died (<detail>)"
+    },
+    "deaths.cause.player": {
+      "t": "Killed by <killer>"
+    },
+    "deaths.cause.player-with": {
+      "t": "Killed by <killer> (<weapon>)"
+    },
+    "deaths.cause.timer": {
+      "t": "Out of time"
+    },
+    "deaths.cause.trap": {
+      "t": "Trap"
+    },
+    "deaths.chat.line": {
+      "t": "<player> <cause> · <map> · <when> · <count> stacks · <id>"
+    },
+    "deaths.chat.line-given-back": {
+      "t": "<player> <cause> · <map> · <when> · given back · <id>"
+    },
+    "deaths.chat.none": {
+      "t": "Raid » No raid deaths written down."
+    },
+    "deaths.closed": {
+      "t": "Raid » The death log is not open on this server."
+    },
+    "deaths.result.already": {
+      "t": "Raid » That death was already given back."
+    },
+    "deaths.result.failed": {
+      "t": "Raid » Giving it back failed; nothing was sent. Try again."
+    },
+    "deaths.result.given": {
+      "t": "Raid » Gave <count> stack(s) back to <player>: they wait in their /mail."
+    },
+    "deaths.screen.back": {
+      "t": "Back"
+    },
+    "deaths.screen.cancel": {
+      "t": "Cancel"
+    },
+    "deaths.screen.card.away": {
+      "t": "Disconnected"
+    },
+    "deaths.screen.card.map": {
+      "t": "Map"
+    },
+    "deaths.screen.card.raid": {
+      "t": "Raid"
+    },
+    "deaths.screen.card.raid-on": {
+      "t": "#<raid> on <server>"
+    },
+    "deaths.screen.card.scav": {
+      "t": "Scav run"
+    },
+    "deaths.screen.card.stacks": {
+      "t": "Stacks lost"
+    },
+    "deaths.screen.confirm": {
+      "t": "Give <count> back"
+    },
+    "deaths.screen.count": {
+      "t": "<count> shown"
+    },
+    "deaths.screen.give-back": {
+      "t": "Give back"
+    },
+    "deaths.screen.given-back": {
+      "t": "Given back"
+    },
+    "deaths.screen.given-back-by": {
+      "t": "Given back by <by>, <when>."
+    },
+    "deaths.screen.inventory": {
+      "t": "INVENTORY"
+    },
+    "deaths.screen.latest": {
+      "t": "LATEST DEATHS"
+    },
+    "deaths.screen.latest-of": {
+      "t": "LATEST DEATHS OF <player>"
+    },
+    "deaths.screen.no": {
+      "t": "No"
+    },
+    "deaths.screen.none": {
+      "t": "No raid deaths written down."
+    },
+    "deaths.screen.reading": {
+      "t": "Reading the death log..."
+    },
+    "deaths.screen.scav-tag": {
+      "t": "[Scav] <line>"
+    },
+    "deaths.screen.stacks": {
+      "t": "<count> stacks"
+    },
+    "deaths.screen.summary": {
+      "t": "<cause> · <map> · <when>"
+    },
+    "deaths.screen.summary-away": {
+      "t": "<cause>, away · <map> · <when>"
+    },
+    "deaths.screen.title": {
+      "t": "Death Log"
+    },
+    "deaths.screen.where.death": {
+      "t": "A death of <player>"
+    },
+    "deaths.screen.where.network": {
+      "t": "Whole network"
+    },
+    "deaths.screen.where.player": {
+      "t": "<player>"
+    },
+    "deaths.screen.why.given-back": {
+      "t": "Already given back."
+    },
+    "deaths.screen.why.nothing": {
+      "t": "Nothing was lost."
+    },
+    "deaths.screen.worn": {
+      "t": "BACKPACK & UPGRADES"
+    },
+    "deaths.screen.yes": {
+      "t": "Yes"
+    },
+    "display.category.armor": {
+      "t": "Armor"
+    },
+    "display.category.block": {
+      "t": "Block"
+    },
+    "display.category.cosmetic": {
+      "t": "Cosmetic"
+    },
+    "display.category.currency": {
+      "t": "Currency"
+    },
+    "display.category.food": {
+      "t": "Food"
+    },
+    "display.category.furniture": {
+      "t": "Furniture"
+    },
+    "display.category.hat": {
+      "t": "Hat"
+    },
+    "display.category.item": {
+      "t": "Item"
+    },
+    "display.category.other": {
+      "t": "Other"
+    },
+    "display.category.tool": {
+      "t": "Tool"
+    },
+    "display.category.weapon": {
+      "t": "Weapon"
+    },
+    "display.lore.found-in-raid": {
+      "t": "[Found In Raid]"
+    },
+    "display.lore.sells-for": {
+      "t": "Sells for $<price>"
+    },
+    "display.rarity.artifact": {
+      "t": "Artifact"
+    },
+    "display.rarity.common": {
+      "t": "Common"
+    },
+    "display.rarity.epic": {
+      "t": "Epic"
+    },
+    "display.rarity.exotic": {
+      "t": "Exotic"
+    },
+    "display.rarity.legendary": {
+      "t": "Legendary"
+    },
+    "display.rarity.mythic": {
+      "t": "Mythic"
+    },
+    "display.rarity.rare": {
+      "t": "Rare"
+    },
+    "display.rarity.uncommon": {
+      "t": "Uncommon"
+    },
+    "economy.bad-amount": {
+      "t": "Raid » <amount> is not an amount."
+    },
+    "economy.balance": {
+      "t": "Raid » Balance: <amount>"
+    },
+    "economy.balance-of": {
+      "t": "Raid » <player> has <amount>"
+    },
+    "economy.change-failed": {
+      "t": "Raid » The cash of <player> could not be changed, or the change was not confirmed. Check /balance <player> before trying again."
+    },
+    "economy.changed": {
+      "t": "Raid » <player> now has <amount>"
+    },
+    "economy.too-little": {
+      "t": "Raid » <player> only has <amount>"
+    },
+    "economy.top-failed": {
+      "t": "Raid » The leaderboard could not be read right now."
+    },
+    "economy.top-header": {
+      "t": "Raid » Richest survivors"
+    },
+    "economy.top-line": {
+      "t": "  ↳ <rank>. <player> - <amount>"
+    },
+    "economy.unknown-player": {
+      "t": "Raid » No player called <player> has been here."
+    },
+    "economy.vault.deposit-refused": {
+      "t": "The deposit was refused"
+    },
+    "economy.vault.insufficient-funds": {
+      "t": "Insufficient funds"
+    },
+    "economy.vault.negative-amount": {
+      "t": "The amount must be zero or more"
+    },
+    "economy.vault.no-banks": {
+      "t": "Husk has no banks"
+    },
+    "economy.vault.unknown-player": {
+      "t": "No player called <player> has played here"
+    },
+    "general.back": {
+      "t": "Back"
+    },
+    "general.close": {
+      "t": "Close"
+    },
+    "general.no-permission": {
+      "t": "Raid » You are not cleared for that."
+    },
+    "general.players-only": {
+      "t": "Raid » Only survivors can do that."
+    },
+    "general.profile-failed": {
+      "t": "Raid » Your record could not be loaded. This session may not count."
+    },
+    "general.unknown-player": {
+      "t": "Raid » No survivor called <player> is online."
+    },
+    "general.void-rescued": {
+      "t": "You fell out of the world. Back you go.",
+      "d": "actionbar"
+    },
+    "hall.closed": {
+      "t": "Hall » <hall> is closed right now."
+    },
+    "hall.drop-in-booth": {
+      "t": "Items only change hands in a trading booth.",
+      "d": "actionbar"
+    },
+    "hall.elsewhere": {
+      "t": "Hall » Taking you to <hall>..."
+    },
+    "hall.entered": {
+      "t": "Hall » Welcome to <hall>."
+    },
+    "hall.full": {
+      "t": "Hall » <hall> is full. Every world is at <max> survivors; try again shortly."
+    },
+    "hall.in-raid": {
+      "t": "Hall » You are in a raid. Extract or die first."
+    },
+    "hall.list.closed": {
+      "t": "closed"
+    },
+    "hall.list.hall": {
+      "t": "  ↳ <hall> <id> · <players> in <instances> world(s), cap <max> · <state> · <balancing>"
+    },
+    "hall.list.header": {
+      "t": "Hall » Halls (<count>)"
+    },
+    "hall.list.instance": {
+      "t": "    · <world> <players>/<max>"
+    },
+    "hall.list.open": {
+      "t": "open"
+    },
+    "hall.locked-level": {
+      "t": "Hall » <hall> opens at level <level> (you are <current>)."
+    },
+    "hall.lore.here": {
+      "t": "Here now <count>"
+    },
+    "hall.not-ready": {
+      "t": "Hall » <hall> has no worlds up. See the console."
+    },
+    "hall.picker.here": {
+      "t": "<count> here"
+    },
+    "hall.picker.lore.click": {
+      "t": "Click to go"
+    },
+    "hall.picker.lore.not-ready": {
+      "t": "Not ready yet"
+    },
+    "hall.picker.not-ready": {
+      "t": "Not ready yet"
+    },
+    "hall.protected": {
+      "t": "Not here.",
+      "d": "actionbar"
+    },
+    "hall.rebuilt": {
+      "t": "Hall » Halls rebuilt. <count> world(s) are up."
+    },
+    "hall.unknown": {
+      "t": "Hall » No hall named <hall>."
+    },
+    "hideout.commands.description.hideout": {
+      "t": "Go to your hideout"
+    },
+    "hideout.commands.description.module": {
+      "t": "Opens the <module> menu of your hideout"
+    },
+    "hideout.commands.not-in-hideout": {
+      "t": "Hideout » Use this in your hideout."
+    },
+    "hideout.content.release": {
+      "t": "release <version>"
+    },
+    "hideout.content.reload-failed": {
+      "t": "Hideout » Could not read the modules from <source>. The previous ones stay; see the console."
+    },
+    "hideout.content.reloaded": {
+      "t": "Hideout » Read <count> modules again from <source>; the hideouts here are being checked."
+    },
+    "hideout.door-locked": {
+      "t": "Locked - reach standing <level> with <trader> to open it",
+      "d": "actionbar"
+    },
+    "hideout.door-locked-level": {
+      "t": "Locked - reach level <level> to open it (you are <current>)",
+      "d": "actionbar"
+    },
+    "hideout.editor.bad-name": {
+      "t": "Hideout » <name> is taken or is not a piece id (a-z, 0-9, _)."
+    },
+    "hideout.editor.busy": {
+      "t": "Hideout » You are already editing, or someone else is editing that module here."
+    },
+    "hideout.editor.cancelled": {
+      "t": "Hideout » Stopped editing <module> level <level>. Nothing was saved."
+    },
+    "hideout.editor.drift": {
+      "t": "Hideout » <piece> lands <distance> blocks from where you put it. Check it in game."
+    },
+    "hideout.editor.dropped": {
+      "t": "Hideout » <piece> is removed at this level."
+    },
+    "hideout.editor.failed": {
+      "t": "Hideout » <module> level <level> could not be edited or saved. See the console."
+    },
+    "hideout.editor.ghost-label": {
+      "t": "<piece> level <level>"
+    },
+    "hideout.editor.ghosts-all": {
+      "t": "Hideout » Showing every level as ghosts, later ones in orange."
+    },
+    "hideout.editor.ghosts-earlier": {
+      "t": "Hideout » Showing earlier levels as ghosts."
+    },
+    "hideout.editor.ghosts-none": {
+      "t": "Hideout » Ghosts hidden. You see only the real blocks."
+    },
+    "hideout.editor.kept": {
+      "t": "Hideout » <piece> stays at this level."
+    },
+    "hideout.editor.none": {
+      "t": "Hideout » You are not editing a module."
+    },
+    "hideout.editor.not-in-hideout": {
+      "t": "Hideout » Stand in your own hideout to edit its pieces."
+    },
+    "hideout.editor.not-placed": {
+      "t": "Hideout » <piece> was not placed in this edit."
+    },
+    "hideout.editor.outside": {
+      "t": "Hideout » That spot is outside your hideout."
+    },
+    "hideout.editor.placed": {
+      "t": "Piece <piece>",
+      "d": "actionbar"
+    },
+    "hideout.editor.release-copy": {
+      "t": "Hideout » This server plays hideout release <version>, so edits here last only until the next release or restart. To keep them, edit in the studio on the build server: /editor hideout"
+    },
+    "hideout.editor.renamed": {
+      "t": "Hideout » <piece> is now <name>."
+    },
+    "hideout.editor.saved": {
+      "t": "Hideout » <module> level <level> saved with <count> pieces."
+    },
+    "hideout.editor.started": {
+      "t": "Hideout » Editing <module> level <level>. Place and break pieces, then run <command> done. White ghosts are earlier levels, red is removed here. <command> ghosts <none|earlier|all> hides them or adds later levels in orange."
+    },
+    "hideout.editor.taken": {
+      "t": "Hideout » <piece> could not be placed because its spot is taken. It stays in the level unless you drop it."
+    },
+    "hideout.editor.unknown-piece": {
+      "t": "Hideout » <piece> is not a piece an earlier level placed."
+    },
+    "hideout.editor.unplaceable": {
+      "t": "Hideout » <piece> could not be placed from its saved spot. Check it in game."
+    },
+    "hideout.fallback": {
+      "t": "Hideout » Taking you to your hideout."
+    },
+    "hideout.gate.enchanting-locked": {
+      "t": "Hideout » Your hideout has no enchanting module yet."
+    },
+    "hideout.gate.recipe-locked": {
+      "t": "Hideout » That takes <module> at level <level> in your hideout."
+    },
+    "hideout.hologram.failed": {
+      "t": "Hideout » <module>: holograms.yml could not be written. See the console."
+    },
+    "hideout.hologram.not-in-hideout": {
+      "t": "Hideout » Stand inside your hideout first."
+    },
+    "hideout.hologram.placed": {
+      "t": "Hideout » <module>: its hologram now floats where you asked."
+    },
+    "hideout.hologram.reset": {
+      "t": "Hideout » <module>: its hologram is back over the module."
+    },
+    "hideout.locker.bought": {
+      "t": "Hideout » <name> is yours now."
+    },
+    "hideout.locker.cash-missing": {
+      "t": "Hideout » <name> costs <cash>."
+    },
+    "hideout.locker.default-name": {
+      "t": "Locker"
+    },
+    "hideout.locker.locked": {
+      "t": "Hideout » The locker opens at stash level <level>."
+    },
+    "hideout.locker.premium": {
+      "t": "Hideout » <name> is a premium locker. <hint>"
+    },
+    "hideout.modules.brew.brew": {
+      "t": "Brew"
+    },
+    "hideout.modules.brew.collect": {
+      "t": "Collect"
+    },
+    "hideout.modules.brew.collect-count": {
+      "t": "Collect <count>"
+    },
+    "hideout.modules.brew.idle": {
+      "t": "Stand idle"
+    },
+    "hideout.modules.brew.idle-hint": {
+      "t": "Pick a brew below to start one."
+    },
+    "hideout.modules.brew.none": {
+      "t": "Nothing to brew here yet."
+    },
+    "hideout.modules.brew.nothing-finished": {
+      "t": "Nothing finished yet"
+    },
+    "hideout.modules.brew.progress": {
+      "t": "<done> / <total> done"
+    },
+    "hideout.modules.brew.progress-left": {
+      "t": "<done> / <total> done  ·  <time> left"
+    },
+    "hideout.modules.brew.title": {
+      "t": "Brewing"
+    },
+    "hideout.modules.brew.where": {
+      "t": "Hideout / Brewing"
+    },
+    "hideout.modules.cash": {
+      "t": "Cash"
+    },
+    "hideout.modules.craft.craft": {
+      "t": "Craft"
+    },
+    "hideout.modules.craft.max": {
+      "t": "Max"
+    },
+    "hideout.modules.craft.missing": {
+      "t": "Missing items"
+    },
+    "hideout.modules.craft.none": {
+      "t": "Nothing to craft here yet."
+    },
+    "hideout.modules.craft.not-enough": {
+      "t": "Not enough in your inventory"
+    },
+    "hideout.modules.craft.ready": {
+      "t": "Ready to craft"
+    },
+    "hideout.modules.craft.recipes": {
+      "t": "Recipes"
+    },
+    "hideout.modules.craft.section.takes": {
+      "t": "TAKES"
+    },
+    "hideout.modules.craft.tab.all": {
+      "t": "All"
+    },
+    "hideout.modules.craft.tab.armor": {
+      "t": "Armor"
+    },
+    "hideout.modules.craft.tab.other": {
+      "t": "Other"
+    },
+    "hideout.modules.craft.tab.tools": {
+      "t": "Tools"
+    },
+    "hideout.modules.craft.tab.weapons": {
+      "t": "Weapons"
+    },
+    "hideout.modules.craft.table": {
+      "t": "Crafting table"
+    },
+    "hideout.modules.craft.title": {
+      "t": "Craft"
+    },
+    "hideout.modules.craft.unlocks": {
+      "t": "Unlocks at level <level>"
+    },
+    "hideout.modules.craft.where": {
+      "t": "Hideout / Craft"
+    },
+    "hideout.modules.every-trader": {
+      "t": "Every trader"
+    },
+    "hideout.modules.free": {
+      "t": "Free"
+    },
+    "hideout.modules.fully-built": {
+      "t": "Fully built"
+    },
+    "hideout.modules.level": {
+      "t": "Level <level>"
+    },
+    "hideout.modules.level-of": {
+      "t": "Level <level> of <max>"
+    },
+    "hideout.modules.line.have": {
+      "t": "You have <have>"
+    },
+    "hideout.modules.line.have-takes": {
+      "t": "You have <have>, it takes <need>"
+    },
+    "hideout.modules.max": {
+      "t": "Max"
+    },
+    "hideout.modules.pick": {
+      "t": "Pick a module."
+    },
+    "hideout.modules.ready": {
+      "t": "Ready"
+    },
+    "hideout.modules.ready-to-build": {
+      "t": "Ready to build."
+    },
+    "hideout.modules.recipes.none": {
+      "t": "This module unlocks nothing to make."
+    },
+    "hideout.modules.recipes.pick": {
+      "t": "Pick something made at a crafting table to see how it is laid out."
+    },
+    "hideout.modules.recipes.section.shape": {
+      "t": "SHAPE"
+    },
+    "hideout.modules.recipes.title": {
+      "t": "Recipes"
+    },
+    "hideout.modules.recipes.where": {
+      "t": "Hideout / Recipes"
+    },
+    "hideout.modules.section.needs": {
+      "t": "NEEDS"
+    },
+    "hideout.modules.section.next": {
+      "t": "NEXT: LEVEL <level>"
+    },
+    "hideout.modules.standing": {
+      "t": "Standing <level>"
+    },
+    "hideout.modules.stations.title": {
+      "t": "Stations"
+    },
+    "hideout.modules.stations.upgrades": {
+      "t": "Upgrades"
+    },
+    "hideout.modules.stations.where": {
+      "t": "Hideout / Stations"
+    },
+    "hideout.modules.summary.every-trader": {
+      "t": "every trader <level>"
+    },
+    "hideout.modules.title": {
+      "t": "Modules"
+    },
+    "hideout.modules.upgrade": {
+      "t": "Upgrade"
+    },
+    "hideout.modules.where": {
+      "t": "Hideout / Upgrades"
+    },
+    "hideout.none": {
+      "t": "Hideout » You have no hideout yet. Run /hideout to create one."
+    },
+    "hideout.piece-protected": {
+      "t": "That is part of a module. Change it through /hideout upgrade.",
+      "d": "actionbar"
+    },
+    "hideout.protect.build-protected": {
+      "t": "Hideout » That is part of your hideout. It cannot be broken."
+    },
+    "hideout.protect.cleared": {
+      "t": "Hideout » Every block in the hideout of <player> is protected again. <count> player-placed block(s) forgotten."
+    },
+    "hideout.protect.no-hideout": {
+      "t": "Hideout » <player> is not online or has no hideout."
+    },
+    "hideout.protect.place-protected": {
+      "t": "Hideout » You cannot place anything in your hideout."
+    },
+    "hideout.spawn-in-raid": {
+      "t": "Hideout » You are in a raid. Extract or die."
+    },
+    "hideout.spawn-sending": {
+      "t": "Hideout » Heading back to your hideout."
+    },
+    "hideout.stash.busy": {
+      "t": "Hideout » Someone else has that open. Try again once they close it."
+    },
+    "hideout.stash.buy.buy": {
+      "t": "Buy for <price>"
+    },
+    "hideout.stash.buy.not-now": {
+      "t": "Not now"
+    },
+    "hideout.stash.buy.slots": {
+      "t": "<slots> slots, kept with your hideout"
+    },
+    "hideout.stash.buy.title": {
+      "t": "Locker"
+    },
+    "hideout.stash.chest.hint": {
+      "t": "Esc: back"
+    },
+    "hideout.stash.chest.locked.level": {
+      "t": "Opens at stash level <level>"
+    },
+    "hideout.stash.chest.locked.premium": {
+      "t": "Premium locker: click to unlock it"
+    },
+    "hideout.stash.chest.not-open-yet": {
+      "t": "Wait for it to open, then shift-click again."
+    },
+    "hideout.stash.chest.one-piece": {
+      "t": "One piece goes in each armour slot."
+    },
+    "hideout.stash.chest.pick": {
+      "t": "Click to open"
+    },
+    "hideout.stash.chest.prompt.back": {
+      "t": "Back"
+    },
+    "hideout.stash.chest.prompt.empty": {
+      "t": "Type something to look for."
+    },
+    "hideout.stash.chest.prompt.help": {
+      "t": "Type words of what you are looking for: its name, its lore, its enchantments or its potion's effects."
+    },
+    "hideout.stash.chest.prompt.label": {
+      "t": "Search every storage"
+    },
+    "hideout.stash.chest.prompt.title": {
+      "t": "Search the stash"
+    },
+    "hideout.stash.chest.results.again": {
+      "t": "New search"
+    },
+    "hideout.stash.chest.results.again-about": {
+      "t": "Search the stash for something else"
+    },
+    "hideout.stash.chest.results.click": {
+      "t": "Click to open its storage"
+    },
+    "hideout.stash.chest.results.hint": {
+      "t": "Esc: back"
+    },
+    "hideout.stash.chest.results.more": {
+      "t": "<shown> of <count> shown"
+    },
+    "hideout.stash.chest.results.name": {
+      "t": "Search: <query>"
+    },
+    "hideout.stash.chest.results.searching": {
+      "t": "Searching..."
+    },
+    "hideout.stash.chest.said": {
+      "t": "Hideout » <text>"
+    },
+    "hideout.stash.chest.search.about": {
+      "t": "Find an item in every storage by its name, lore, enchantments or potion effects"
+    },
+    "hideout.stash.chest.search.last": {
+      "t": "Last search: <query>"
+    },
+    "hideout.stash.chest.sets-complete": {
+      "t": "<complete> / <sets> sets complete"
+    },
+    "hideout.stash.chest.showing": {
+      "t": "Showing <name>"
+    },
+    "hideout.stash.chest.status.busy": {
+      "t": "In use"
+    },
+    "hideout.stash.chest.status.failed": {
+      "t": "Could not open"
+    },
+    "hideout.stash.chest.status.opening": {
+      "t": "Opening..."
+    },
+    "hideout.stash.chest.status.wiped": {
+      "t": "Wiped"
+    },
+    "hideout.stash.chest.tab.click": {
+      "t": "Click to open"
+    },
+    "hideout.stash.chest.used": {
+      "t": "<used> / <total> slots used"
+    },
+    "hideout.stash.command.in-raid": {
+      "t": "Hideout » Your stash stays shut in a raid. Extract first."
+    },
+    "hideout.stash.command.scavenging": {
+      "t": "Hideout » Your stash stays shut while you scavenge. Extract first."
+    },
+    "hideout.stash.command.unavailable": {
+      "t": "Hideout » Your stash cannot be opened on this server. Open it from the hub or your hideout."
+    },
+    "hideout.stash.leftover": {
+      "t": "Hideout » This chest is from your old hideout. Take your items out; nothing can go back in, and it disappears once empty."
+    },
+    "hideout.stash.menu.chest": {
+      "t": "Barrel <number>"
+    },
+    "hideout.stash.menu.chest-title": {
+      "t": "<name>"
+    },
+    "hideout.stash.menu.double-chest": {
+      "t": "Double chest <number>"
+    },
+    "hideout.stash.menu.leftover-chest": {
+      "t": "Old chest <number> (take only)"
+    },
+    "hideout.stash.menu.leftover-double-chest": {
+      "t": "Old double chest <number> (take only)"
+    },
+    "hideout.stash.menu.leftover-locker": {
+      "t": "Old locker <number> (take only)"
+    },
+    "hideout.stash.menu.locker": {
+      "t": "Locker <number>"
+    },
+    "hideout.stash.moved-in": {
+      "t": "Hideout » Moved <count> item(s) from the old chest into your stash."
+    },
+    "hideout.stash.moved-in-left": {
+      "t": "Hideout » <count> item(s) did not fit and are still in the old chest. Open another stash chest from it to move the rest."
+    },
+    "hideout.stash.none": {
+      "t": "Hideout » Your stash has no chests yet. Build the Stash module first."
+    },
+    "hideout.stash.picker.where": {
+      "t": "Hideout / Stash"
+    },
+    "hideout.stash.screen.armour-fills": {
+      "t": "Armour fills the first set missing that piece."
+    },
+    "hideout.stash.screen.busy": {
+      "t": "Someone else has this open.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.clear-search": {
+      "t": "Clear search"
+    },
+    "hideout.stash.screen.deposit-matching": {
+      "t": "Deposit matching"
+    },
+    "hideout.stash.screen.earlier-tabs": {
+      "t": "Earlier tabs"
+    },
+    "hideout.stash.screen.every-tab": {
+      "t": "Every tab"
+    },
+    "hideout.stash.screen.failed": {
+      "t": "This could not be read.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.find-every-tab": {
+      "t": "Find a stack in every tab"
+    },
+    "hideout.stash.screen.first-page": {
+      "t": "This is the first page"
+    },
+    "hideout.stash.screen.found-count": {
+      "t": "<count> found"
+    },
+    "hideout.stash.screen.found-in": {
+      "t": "In <tab>"
+    },
+    "hideout.stash.screen.found-none": {
+      "t": "Nothing found"
+    },
+    "hideout.stash.screen.ghost.chest": {
+      "t": "Set <set>: chest piece"
+    },
+    "hideout.stash.screen.ghost.feet": {
+      "t": "Set <set>: boots"
+    },
+    "hideout.stash.screen.ghost.helmet": {
+      "t": "Set <set>: helmet"
+    },
+    "hideout.stash.screen.ghost.legs": {
+      "t": "Set <set>: leggings"
+    },
+    "hideout.stash.screen.keys-swap": {
+      "t": "The keys under a set swap it with what you wear."
+    },
+    "hideout.stash.screen.last-page": {
+      "t": "This is the last page"
+    },
+    "hideout.stash.screen.later-tabs": {
+      "t": "Later tabs"
+    },
+    "hideout.stash.screen.more": {
+      "t": "more"
+    },
+    "hideout.stash.screen.moved-in-left": {
+      "t": "Hideout » <count> item(s) did not fit and are still in the old chest. Make room in the first chest and open the stash from it again."
+    },
+    "hideout.stash.screen.next-page": {
+      "t": "Next page"
+    },
+    "hideout.stash.screen.not-here": {
+      "t": "That is not a slot of this one.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.nothing-found": {
+      "t": "Nothing called <query> in your stash.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.nothing-to-sort": {
+      "t": "Nothing to sort.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.nothing-to-swap": {
+      "t": "Nothing to swap.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.nothing-touched": {
+      "t": "Nothing in it was touched."
+    },
+    "hideout.stash.screen.old-chest-hint": {
+      "t": "An old chest: nothing goes back in."
+    },
+    "hideout.stash.screen.old-goes": {
+      "t": "It goes once it is empty."
+    },
+    "hideout.stash.screen.old-locker-hint": {
+      "t": "An old locker: nothing goes back in."
+    },
+    "hideout.stash.screen.once-open": {
+      "t": "Once it is open"
+    },
+    "hideout.stash.screen.only-chest": {
+      "t": "Only a chest piece goes in that slot.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.only-feet": {
+      "t": "Only boots go in that slot.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.only-head": {
+      "t": "Only a helmet goes in that slot.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.only-legs": {
+      "t": "Only leggings go in that slot.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.opening": {
+      "t": "Opening <name>...",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.opens-once-closed": {
+      "t": "It opens here once they close it."
+    },
+    "hideout.stash.screen.pick-a-tab": {
+      "t": "Open a chest's tab to put things in.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.plain.found-page": {
+      "t": "<count> found, page <page> of <pages>"
+    },
+    "hideout.stash.screen.plain.in-use": {
+      "t": " (in use)"
+    },
+    "hideout.stash.screen.plain.next-page": {
+      "t": "Next page >"
+    },
+    "hideout.stash.screen.plain.notice": {
+      "t": "<tab>: <line>"
+    },
+    "hideout.stash.screen.plain.open-another": {
+      "t": "Open another (now: <tab>)"
+    },
+    "hideout.stash.screen.plain.open-which": {
+      "t": "Stash - open which?"
+    },
+    "hideout.stash.screen.plain.previous-page": {
+      "t": "< Previous page"
+    },
+    "hideout.stash.screen.plain.search-stash": {
+      "t": "Search the stash"
+    },
+    "hideout.stash.screen.plain.sort-tab": {
+      "t": "Sort <tab>"
+    },
+    "hideout.stash.screen.previous-page": {
+      "t": "Previous page"
+    },
+    "hideout.stash.screen.reading": {
+      "t": "Reading..."
+    },
+    "hideout.stash.screen.search": {
+      "t": "Search"
+    },
+    "hideout.stash.screen.search-every-tab": {
+      "t": "Search every tab"
+    },
+    "hideout.stash.screen.search-first": {
+      "t": "Type what you are looking for under the screen.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.search-hint": {
+      "t": "Type in the box under the screen, then press Search."
+    },
+    "hideout.stash.screen.search-words": {
+      "t": "Words of its name, lore, enchantments or potion effects."
+    },
+    "hideout.stash.screen.section.search": {
+      "t": "SEARCH"
+    },
+    "hideout.stash.screen.section.spare": {
+      "t": "SPARE"
+    },
+    "hideout.stash.screen.size-take-only": {
+      "t": "<size>, take only"
+    },
+    "hideout.stash.screen.sort": {
+      "t": "Sort"
+    },
+    "hideout.stash.screen.sort-chest": {
+      "t": "Merges stacks and orders this chest by kind, rarity and name"
+    },
+    "hideout.stash.screen.sort-no-spare": {
+      "t": "Nothing in the spare slots"
+    },
+    "hideout.stash.screen.sort-nothing": {
+      "t": "Nothing to sort"
+    },
+    "hideout.stash.screen.sort-old-chest": {
+      "t": "An old chest is only emptied, never sorted."
+    },
+    "hideout.stash.screen.sort-old-locker": {
+      "t": "An old locker is only emptied, never sorted."
+    },
+    "hideout.stash.screen.sort-spare": {
+      "t": "Merges stacks and orders the spare slots by kind, rarity and name"
+    },
+    "hideout.stash.screen.sorted": {
+      "t": "Sorted, <count> stack(s) merged.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.stacks.one": {
+      "t": "<count> stack"
+    },
+    "hideout.stash.screen.stacks.other": {
+      "t": "<count> stacks"
+    },
+    "hideout.stash.screen.swap-nothing": {
+      "t": "Nothing to swap"
+    },
+    "hideout.stash.screen.swap-set": {
+      "t": "Swap set <set> with what you wear"
+    },
+    "hideout.stash.screen.swap-take-only": {
+      "t": "Nothing goes back into an old locker"
+    },
+    "hideout.stash.screen.swapped": {
+      "t": "Swapped set <set> with what you wear.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.swapped-some": {
+      "t": "Swapped set <set>; <count> piece(s) you wear stayed on.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.take-all": {
+      "t": "Click to take all <count>"
+    },
+    "hideout.stash.screen.take-count": {
+      "t": "Click to take <count>"
+    },
+    "hideout.stash.screen.take-hint": {
+      "t": "Click a stack to take it."
+    },
+    "hideout.stash.screen.take-it": {
+      "t": "Click to take it"
+    },
+    "hideout.stash.screen.take-only": {
+      "t": "Nothing goes back into an old chest or locker.",
+      "d": "actionbar"
+    },
+    "hideout.stash.screen.take-only-note": {
+      "t": "Take only"
+    },
+    "hideout.stash.screen.take-only-size": {
+      "t": "Take only, <size>"
+    },
+    "hideout.stash.screen.the-stash": {
+      "t": "the stash"
+    },
+    "hideout.stash.screen.title": {
+      "t": "Stash"
+    },
+    "hideout.stash.screen.try-again": {
+      "t": "Try again"
+    },
+    "hideout.stash.screen.where": {
+      "t": "Hideout"
+    },
+    "hideout.stash.screen.wiped": {
+      "t": "This stash was wiped.",
+      "d": "actionbar"
+    },
+    "hideout.stash.tab.old-chest": {
+      "t": "Old chest <number>"
+    },
+    "hideout.stash.tab.old-locker": {
+      "t": "Old locker <number>"
+    },
+    "hideout.stash.tab.sets.one": {
+      "t": "<sets> set, <spare> spare"
+    },
+    "hideout.stash.tab.sets.other": {
+      "t": "<sets> sets, <spare> spare"
+    },
+    "hideout.stash.tab.slots": {
+      "t": "<slots> slots"
+    },
+    "hideout.station.already-running": {
+      "t": "Hideout » A batch is still running here. Collect it when it is done."
+    },
+    "hideout.station.anvil-broke": {
+      "t": "Hideout » Your anvil broke. Build the Anvil module again to keep using it."
+    },
+    "hideout.station.anvil-worn": {
+      "t": "Hideout » Your anvil took a knock (<damage>/<max>). It breaks at <max>."
+    },
+    "hideout.station.any": {
+      "t": "Any <kind>"
+    },
+    "hideout.station.batch-ready": {
+      "t": "Hideout » Your <station> finished: <count>x <item> ready to collect.",
+      "d": "chat"
+    },
+    "hideout.station.cannot-afford": {
+      "t": "Hideout » You do not have the ingredients for that."
+    },
+    "hideout.station.craft-first": {
+      "t": "Hideout » That does not smelt as it is. Craft <count> of them into <item> at your Crafting Table first."
+    },
+    "hideout.station.crafted": {
+      "t": "Hideout » Crafted <count>x <item>."
+    },
+    "hideout.station.grindstone-broke": {
+      "t": "Hideout » Your grindstone broke. Build the Grindstone module again to keep using it."
+    },
+    "hideout.station.grindstone-worn": {
+      "t": "Hideout » Your grindstone wore down (<left>/<max> uses left)."
+    },
+    "hideout.station.locked": {
+      "t": "Hideout » Upgrade <module> further to unlock that."
+    },
+    "hideout.station.lore.brew-click": {
+      "t": "Click to brew · shift-click for up to 4 batches"
+    },
+    "hideout.station.lore.brew-seconds": {
+      "t": "Lasts <seconds>s"
+    },
+    "hideout.station.lore.brew-strength": {
+      "t": "Strength <level>"
+    },
+    "hideout.station.lore.collect": {
+      "t": "Click to collect"
+    },
+    "hideout.station.lore.cost-row": {
+      "t": "  ↳ <count> x <item>"
+    },
+    "hideout.station.lore.costs": {
+      "t": "One batch of <count> costs:"
+    },
+    "hideout.station.lore.craft-click": {
+      "t": "Click to craft · shift-click for all"
+    },
+    "hideout.station.lore.double-chance": {
+      "t": "<percent>% chance of double output"
+    },
+    "hideout.station.lore.furnace-help": {
+      "t": "Put items left and fuel below, then press Start."
+    },
+    "hideout.station.lore.have-row": {
+      "t": "  ↳ <have>/<need> <item>"
+    },
+    "hideout.station.lore.idle": {
+      "t": "Nothing running"
+    },
+    "hideout.station.lore.lasts": {
+      "t": "Lasts <seconds>s"
+    },
+    "hideout.station.lore.made-from": {
+      "t": "Made from:"
+    },
+    "hideout.station.lore.missing-row": {
+      "t": "  ↳ <have>/<need> <item>"
+    },
+    "hideout.station.lore.modifier-extended": {
+      "t": "Longer potions"
+    },
+    "hideout.station.lore.modifier-row": {
+      "t": "Works on every potion you can brew"
+    },
+    "hideout.station.lore.modifier-splash": {
+      "t": "Splash potions"
+    },
+    "hideout.station.lore.modifier-upgraded": {
+      "t": "Stronger potions"
+    },
+    "hideout.station.lore.not-built": {
+      "t": "Build this module first"
+    },
+    "hideout.station.lore.per-coal": {
+      "t": "One fuel does <count> item(s)"
+    },
+    "hideout.station.lore.per-item": {
+      "t": "<seconds>s per item"
+    },
+    "hideout.station.lore.progress": {
+      "t": "<done>/<total> done"
+    },
+    "hideout.station.lore.ready": {
+      "t": "<count> ready to collect"
+    },
+    "hideout.station.lore.recipes-next": {
+      "t": "Next level unlocks <count> more"
+    },
+    "hideout.station.lore.recipes-progress": {
+      "t": "Unlocked <unlocked>/<total>"
+    },
+    "hideout.station.lore.see-shape": {
+      "t": "Click to see the shape"
+    },
+    "hideout.station.lore.time-left": {
+      "t": "About <seconds>s left"
+    },
+    "hideout.station.lore.unlocked": {
+      "t": "Unlocked"
+    },
+    "hideout.station.lore.unlocks-at": {
+      "t": "Needs <module> level <level>"
+    },
+    "hideout.station.lore.use-anvil": {
+      "t": "Repair"
+    },
+    "hideout.station.lore.use-brew": {
+      "t": "Brew"
+    },
+    "hideout.station.lore.use-cook": {
+      "t": "Cook"
+    },
+    "hideout.station.lore.use-craft": {
+      "t": "Craft"
+    },
+    "hideout.station.lore.use-enchant": {
+      "t": "Enchant"
+    },
+    "hideout.station.lore.use-grid": {
+      "t": "Crafting grid"
+    },
+    "hideout.station.lore.use-grindstone": {
+      "t": "Grind"
+    },
+    "hideout.station.lore.use-open": {
+      "t": "Click to open"
+    },
+    "hideout.station.lore.use-recipes": {
+      "t": "Recipes"
+    },
+    "hideout.station.lore.use-smelt": {
+      "t": "Smelt"
+    },
+    "hideout.station.missing": {
+      "t": "Hideout » You are missing ingredients for that."
+    },
+    "hideout.station.name.brew": {
+      "t": "brewery"
+    },
+    "hideout.station.name.cook": {
+      "t": "cookery"
+    },
+    "hideout.station.name.smelt": {
+      "t": "smelter"
+    },
+    "hideout.station.no-fuel": {
+      "t": "Hideout » Put fuel in the fuel slot."
+    },
+    "hideout.station.not-built": {
+      "t": "Hideout » Build this module first."
+    },
+    "hideout.station.not-food": {
+      "t": "Hideout » Only food can be cooked here."
+    },
+    "hideout.station.not-smeltable": {
+      "t": "Hideout » That cannot be smelted here."
+    },
+    "hideout.station.nothing-in": {
+      "t": "Hideout » Put something in first."
+    },
+    "hideout.station.one-kind": {
+      "t": "Hideout » Put in one kind of item at a time."
+    },
+    "hideout.station.room-container": {
+      "t": "Hideout » This is no storage. Take out what is in it; your stash keeps the rest."
+    },
+    "hideout.station.started": {
+      "t": "Hideout » Started a batch of <count>. It keeps going while you are away."
+    },
+    "hideout.station.use-menu": {
+      "t": "Hideout » Use this station from its module: right-click it without sneaking."
+    },
+    "hideout.stations.anvil.combine": {
+      "t": "Combine with another"
+    },
+    "hideout.stations.anvil.durability": {
+      "t": "Durability <left> / <max>"
+    },
+    "hideout.stations.anvil.from-book": {
+      "t": "From a book"
+    },
+    "hideout.stations.anvil.hint": {
+      "t": "Pick an item to repair it, put a book's enchantments on it, combine it with another of itself, or name it."
+    },
+    "hideout.stations.anvil.levels-wear.one": {
+      "t": "<levels> level  ·  <wear>"
+    },
+    "hideout.stations.anvil.levels-wear.other": {
+      "t": "<levels> levels  ·  <wear>"
+    },
+    "hideout.stations.anvil.levels.one": {
+      "t": "<levels> level"
+    },
+    "hideout.stations.anvil.levels.other": {
+      "t": "<levels> levels"
+    },
+    "hideout.stations.anvil.mends": {
+      "t": "+<amount> durability"
+    },
+    "hideout.stations.anvil.merges": {
+      "t": "Merges the two"
+    },
+    "hideout.stations.anvil.name": {
+      "t": "Anvil"
+    },
+    "hideout.stations.anvil.needs-levels": {
+      "t": "Needs <levels> levels"
+    },
+    "hideout.stations.anvil.new-name": {
+      "t": "New name"
+    },
+    "hideout.stations.anvil.no-durability": {
+      "t": "No durability"
+    },
+    "hideout.stations.anvil.no-work": {
+      "t": "Nothing you carry repairs or enchants this. You can still name it below."
+    },
+    "hideout.stations.anvil.none": {
+      "t": "Nothing you carry can go on the anvil."
+    },
+    "hideout.stations.anvil.rename": {
+      "t": "Rename"
+    },
+    "hideout.stations.anvil.rename-cost": {
+      "t": "One level, or more for an item worked on before"
+    },
+    "hideout.stations.anvil.repair-with": {
+      "t": "Repair with <item>"
+    },
+    "hideout.stations.anvil.section.items": {
+      "t": "YOUR ITEMS"
+    },
+    "hideout.stations.anvil.section.work": {
+      "t": "WORK"
+    },
+    "hideout.stations.anvil.too-expensive": {
+      "t": "Too expensive"
+    },
+    "hideout.stations.anvil.what": {
+      "t": "Repairs, books and names"
+    },
+    "hideout.stations.anvil.where": {
+      "t": "Hideout / Anvil"
+    },
+    "hideout.stations.anvil.worn": {
+      "t": "worn <knocks> / <max>"
+    },
+    "hideout.stations.click-to-do": {
+      "t": "Click to do it"
+    },
+    "hideout.stations.cost-levels": {
+      "t": "<levels> lv"
+    },
+    "hideout.stations.enchanting.and-more": {
+      "t": " and more"
+    },
+    "hideout.stations.enchanting.have.one": {
+      "t": "You have <levels> level and <lapis> lapis."
+    },
+    "hideout.stations.enchanting.have.other": {
+      "t": "You have <levels> levels and <lapis> lapis."
+    },
+    "hideout.stations.enchanting.hint": {
+      "t": "Pick an unenchanted item to see what the table offers for it."
+    },
+    "hideout.stations.enchanting.locked": {
+      "t": "Upgrade the Enchanting module to use the table."
+    },
+    "hideout.stations.enchanting.name": {
+      "t": "Enchanting table"
+    },
+    "hideout.stations.enchanting.needs-lapis": {
+      "t": "Needs <lapis> lapis"
+    },
+    "hideout.stations.enchanting.needs-level": {
+      "t": "Needs level <level>"
+    },
+    "hideout.stations.enchanting.no-offers": {
+      "t": "No offers"
+    },
+    "hideout.stations.enchanting.none": {
+      "t": "Nothing you carry can be enchanted."
+    },
+    "hideout.stations.enchanting.nothing": {
+      "t": "The table has nothing for this. Upgrade the module for better offers."
+    },
+    "hideout.stations.enchanting.offer-cost": {
+      "t": "Level <level>+, <lapis> lapis"
+    },
+    "hideout.stations.enchanting.pick-item": {
+      "t": "Pick an item"
+    },
+    "hideout.stations.enchanting.pick-offer": {
+      "t": "Pick an offer"
+    },
+    "hideout.stations.enchanting.section.offers": {
+      "t": "OFFERS"
+    },
+    "hideout.stations.enchanting.section.to-enchant": {
+      "t": "TO ENCHANT"
+    },
+    "hideout.stations.enchanting.where": {
+      "t": "Hideout / Enchanting"
+    },
+    "hideout.stations.furnace.all": {
+      "t": "All"
+    },
+    "hideout.stations.furnace.burns": {
+      "t": "Burns <count> <fuel>, <time> in all"
+    },
+    "hideout.stations.furnace.carry-no-fuel": {
+      "t": "You carry no fuel"
+    },
+    "hideout.stations.furnace.from": {
+      "t": "from <item>"
+    },
+    "hideout.stations.furnace.fuel-does": {
+      "t": "One does <count> item(s)"
+    },
+    "hideout.stations.furnace.furnace": {
+      "t": "Furnace"
+    },
+    "hideout.stations.furnace.locked": {
+      "t": "Upgrade the module further to unlock this"
+    },
+    "hideout.stations.furnace.locked-cook": {
+      "t": "Upgrade the module further to cook this"
+    },
+    "hideout.stations.furnace.locked-smelt": {
+      "t": "Upgrade the module further to smelt this"
+    },
+    "hideout.stations.furnace.makes": {
+      "t": "Makes <item>"
+    },
+    "hideout.stations.furnace.no-fuel": {
+      "t": "You carry no fuel."
+    },
+    "hideout.stations.furnace.none-cooks": {
+      "t": "Nothing you carry cooks here."
+    },
+    "hideout.stations.furnace.none-smelts": {
+      "t": "Nothing you carry smelts here."
+    },
+    "hideout.stations.furnace.not-enough-fuel": {
+      "t": "Not enough fuel"
+    },
+    "hideout.stations.furnace.nothing-to-cook": {
+      "t": "Nothing to cook"
+    },
+    "hideout.stations.furnace.nothing-to-smelt": {
+      "t": "Nothing to smelt"
+    },
+    "hideout.stations.furnace.one-batch": {
+      "t": "One batch at a time: it keeps going while you are away. Collect what is done to start another."
+    },
+    "hideout.stations.furnace.pick-to-cook": {
+      "t": "Pick something to cook"
+    },
+    "hideout.stations.furnace.pick-to-smelt": {
+      "t": "Pick something to smelt"
+    },
+    "hideout.stations.furnace.section.amount": {
+      "t": "AMOUNT"
+    },
+    "hideout.stations.furnace.section.fuel": {
+      "t": "FUEL"
+    },
+    "hideout.stations.furnace.section.to-cook": {
+      "t": "TO COOK"
+    },
+    "hideout.stations.furnace.section.to-smelt": {
+      "t": "TO SMELT"
+    },
+    "hideout.stations.furnace.smoker": {
+      "t": "Smoker"
+    },
+    "hideout.stations.furnace.start": {
+      "t": "Start"
+    },
+    "hideout.stations.furnace.where-cooking": {
+      "t": "Hideout / Cooking"
+    },
+    "hideout.stations.furnace.where-smelting": {
+      "t": "Hideout / Smelting"
+    },
+    "hideout.stations.grindstone.grind": {
+      "t": "Grind"
+    },
+    "hideout.stations.grindstone.hint": {
+      "t": "Pick an enchanted item. What comes off it turns back into experience; curses stay."
+    },
+    "hideout.stations.grindstone.name": {
+      "t": "Grindstone"
+    },
+    "hideout.stations.grindstone.none": {
+      "t": "Nothing you carry is enchanted."
+    },
+    "hideout.stations.grindstone.pick": {
+      "t": "Pick an enchanted item"
+    },
+    "hideout.stations.grindstone.section.comes-off": {
+      "t": "COMES OFF"
+    },
+    "hideout.stations.grindstone.section.enchanted": {
+      "t": "ENCHANTED"
+    },
+    "hideout.stations.grindstone.section.stays": {
+      "t": "STAYS"
+    },
+    "hideout.stations.grindstone.takes-off": {
+      "t": "Takes enchantments off"
+    },
+    "hideout.stations.grindstone.uses-left.one": {
+      "t": "<uses> use left before the grindstone breaks."
+    },
+    "hideout.stations.grindstone.uses-left.other": {
+      "t": "<uses> uses left before the grindstone breaks."
+    },
+    "hideout.stations.grindstone.where": {
+      "t": "Hideout / Grindstone"
+    },
+    "hideout.stations.grindstone.xp": {
+      "t": "<xp> experience back"
+    },
+    "hideout.stations.grindstone.xp-range": {
+      "t": "<min> to <max> experience back"
+    },
+    "hideout.stations.shield-repair.carry": {
+      "t": "You carry <count> <item>  ·  no levels, no anvil wear"
+    },
+    "hideout.stations.shield-repair.cost": {
+      "t": "x<count>"
+    },
+    "hideout.stations.shield-repair.free": {
+      "t": "No levels, and the anvil takes no wear."
+    },
+    "hideout.stations.shield-repair.full": {
+      "t": "Not missing any hits."
+    },
+    "hideout.stations.shield-repair.hint": {
+      "t": "Pick a worn shield. Each of its material mends one hit."
+    },
+    "hideout.stations.shield-repair.hits.one": {
+      "t": "<left> / <hits> hit"
+    },
+    "hideout.stations.shield-repair.hits.other": {
+      "t": "<left> / <hits> hits"
+    },
+    "hideout.stations.shield-repair.mend-all": {
+      "t": "Mend all <hits> hits"
+    },
+    "hideout.stations.shield-repair.mend-many": {
+      "t": "Mend <hits> hits"
+    },
+    "hideout.stations.shield-repair.mend-one": {
+      "t": "Mend 1 hit"
+    },
+    "hideout.stations.shield-repair.mends": {
+      "t": "<shield>: <item>"
+    },
+    "hideout.stations.shield-repair.name": {
+      "t": "Shield repair"
+    },
+    "hideout.stations.shield-repair.needs": {
+      "t": "You carry no <item>"
+    },
+    "hideout.stations.shield-repair.none": {
+      "t": "You carry no shield the anvil can mend."
+    },
+    "hideout.stations.shield-repair.open": {
+      "t": "Shield repair"
+    },
+    "hideout.stations.shield-repair.section.mend": {
+      "t": "SHIELD REPAIR"
+    },
+    "hideout.stations.shield-repair.section.shields": {
+      "t": "YOUR SHIELDS"
+    },
+    "hideout.stations.shield-repair.to-anvil": {
+      "t": "Anvil"
+    },
+    "hideout.stations.shield-repair.what": {
+      "t": "One material mends one hit"
+    },
+    "hideout.stations.shield-repair.where": {
+      "t": "Hideout / Anvil / Shield repair"
+    },
+    "hideout.stations.shield-repair.with": {
+      "t": "With <item>"
+    },
+    "hideout.upgrade.lore.adds-built": {
+      "t": "Level <level> (built)"
+    },
+    "hideout.upgrade.lore.adds-next": {
+      "t": "Level <level> adds"
+    },
+    "hideout.upgrade.lore.cash-row": {
+      "t": "- <cash>"
+    },
+    "hideout.upgrade.lore.cost-row": {
+      "t": "- <count>x <item>"
+    },
+    "hideout.upgrade.lore.free": {
+      "t": "- Free"
+    },
+    "hideout.upgrade.lore.info-row": {
+      "t": "- <text>"
+    },
+    "hideout.upgrade.lore.maxed": {
+      "t": "Fully built"
+    },
+    "hideout.upgrade.lore.missing-cash": {
+      "t": "Needs <cash>"
+    },
+    "hideout.upgrade.lore.missing-items": {
+      "t": "Missing <items>"
+    },
+    "hideout.upgrade.lore.needs-module": {
+      "t": "Needs <requirement> <level>"
+    },
+    "hideout.upgrade.lore.needs-trader": {
+      "t": "Needs <trader> standing <level>"
+    },
+    "hideout.upgrade.lore.needs-traders-all": {
+      "t": "Needs every trader at standing <level>"
+    },
+    "hideout.upgrade.lore.next": {
+      "t": "Level <level> costs"
+    },
+    "hideout.upgrade.lore.no-info": {
+      "t": "Nothing listed"
+    },
+    "hideout.upgrade.lore.opens-module": {
+      "t": "<module>"
+    },
+    "hideout.upgrade.lore.opens-module-level": {
+      "t": "<module> <level>"
+    },
+    "hideout.upgrade.lore.opens-up": {
+      "t": "- Opens up: <modules>"
+    },
+    "hideout.upgrade.lore.paying": {
+      "t": "Paying..."
+    },
+    "hideout.upgrade.lore.ready": {
+      "t": "Click to build"
+    },
+    "hideout.upgrade.lore.requirement-row": {
+      "t": "- <requirement> <level>"
+    },
+    "hideout.upgrade.lore.requires": {
+      "t": "Needs"
+    },
+    "hideout.upgrade.lore.trader-row": {
+      "t": "- <trader> standing <level>"
+    },
+    "hideout.upgrade.lore.traders-all-row": {
+      "t": "- Every trader at standing <level>"
+    },
+    "hideout.upgrade.lore.unknown-cost": {
+      "t": "Asks for <item>, which is not an item"
+    },
+    "hideout.upgrade.lore.unknown-module": {
+      "t": "Unknown module"
+    },
+    "hideout.upgrade.maxed": {
+      "t": "Hideout » <module> is fully built."
+    },
+    "hideout.upgrade.missing-cash": {
+      "t": "Hideout » You need <cash> for <module>."
+    },
+    "hideout.upgrade.missing-items": {
+      "t": "Hideout » You still need <items> for <module>."
+    },
+    "hideout.upgrade.needs-module": {
+      "t": "Hideout » <module> needs <requirement> at level <level> first."
+    },
+    "hideout.upgrade.needs-trader": {
+      "t": "Hideout » <module> needs standing <level> with <trader>."
+    },
+    "hideout.upgrade.needs-traders-all": {
+      "t": "Hideout » <module> needs standing <level> with every trader."
+    },
+    "hideout.upgrade.paying": {
+      "t": "Hideout » Paying for <module>..."
+    },
+    "hideout.upgrade.unknown-cost": {
+      "t": "Hideout » <module> asks for <item>, which is not an item. Tell an admin."
+    },
+    "hideout.upgrade.unknown-module": {
+      "t": "Hideout » No module called <module>."
+    },
+    "hideout.upgrade.upgraded": {
+      "t": "Hideout » <module> is now level <level>."
+    },
+    "hideout.villagers.sold-out": {
+      "t": "The hall has no buys left today.",
+      "d": "actionbar"
+    },
+    "hotbar.blocker-name": {
+      "t": "Blocked"
+    },
+    "hotbar.problem.slot": {
+      "t": "slot <slot> (<rule>)"
+    },
+    "hotbar.quest-map.heading": {
+      "t": "QUESTS"
+    },
+    "hotbar.quest-map.name": {
+      "t": "Quests (right-click for the log)"
+    },
+    "hotbar.quest-map.none": {
+      "t": "No active quests."
+    },
+    "hotbar.quest-map.open-log": {
+      "t": "Right-click for the log."
+    },
+    "hotbar.rule.blocked": {
+      "t": "keep empty"
+    },
+    "hotbar.rule.flex": {
+      "t": "anything but a crossbow"
+    },
+    "hotbar.rule.map": {
+      "t": "keep empty, the raid map goes here"
+    },
+    "hotbar.rule.only": {
+      "t": "<kind> only"
+    },
+    "hotbar.rule.prone": {
+      "t": "keep empty, the prone ability goes here"
+    },
+    "hotbar.rule.quest": {
+      "t": "keep empty, the quest map goes here"
+    },
+    "item.armor.wooden_boots.lore": {
+      "t": "Planks, lashed together."
+    },
+    "item.armor.wooden_boots.name": {
+      "t": "Wooden Boots"
+    },
+    "item.armor.wooden_chestplate.lore": {
+      "t": "Planks, lashed together."
+    },
+    "item.armor.wooden_chestplate.name": {
+      "t": "Wooden Chestplate"
+    },
+    "item.armor.wooden_helmet.lore": {
+      "t": "Planks, lashed together."
+    },
+    "item.armor.wooden_helmet.name": {
+      "t": "Wooden Helmet"
+    },
+    "item.armor.wooden_leggings.lore": {
+      "t": "Planks, lashed together."
+    },
+    "item.armor.wooden_leggings.name": {
+      "t": "Wooden Leggings"
+    },
+    "item.backpack.1.lore": {
+      "t": "One more row, a small pouch."
+    },
+    "item.backpack.1.name": {
+      "t": "Small Backpack"
+    },
+    "item.backpack.2.lore": {
+      "t": "Two more rows, a pouch."
+    },
+    "item.backpack.2.name": {
+      "t": "Field Backpack"
+    },
+    "item.backpack.3.lore": {
+      "t": "Every row, a big pouch."
+    },
+    "item.backpack.3.name": {
+      "t": "Raider Backpack"
+    },
+    "item.backpack.blocked": {
+      "t": "That slot needs a backpack.",
+      "d": "actionbar"
+    },
+    "item.backpack.no-room": {
+      "t": "No room in your inventory for the backpack.",
+      "d": "actionbar"
+    },
+    "item.backpack.not-worn": {
+      "t": "Backpacks go in the backpack slot of your crafting grid.",
+      "d": "actionbar"
+    },
+    "item.backpack.only-backpacks": {
+      "t": "Only a backpack fits there.",
+      "d": "actionbar"
+    },
+    "item.backpack.slot-full": {
+      "t": "You already wear a backpack. You can only wear one.",
+      "d": "actionbar"
+    },
+    "item.boss.evoker_staff.name": {
+      "t": "Evoker Staff"
+    },
+    "item.boss.stimmer.name": {
+      "t": "The Stimmer"
+    },
+    "item.boss.welding_mask.lore": {
+      "t": "No armour to speak of."
+    },
+    "item.boss.welding_mask.name": {
+      "t": "Welding Mask"
+    },
+    "item.create.bad-id": {
+      "t": "Raid » <id> is not an id. Use a-z, 0-9 and _."
+    },
+    "item.create.done": {
+      "t": "Raid » Created <item> from <from>. Tune it in /raid admin → Items."
+    },
+    "item.create.exists": {
+      "t": "Raid » <item> already exists."
+    },
+    "item.create.failed": {
+      "t": "Raid » The new item could not be written. See the console."
+    },
+    "item.create.no-template": {
+      "t": "Raid » There is no <kind> item to start from."
+    },
+    "item.create.unknown-kind": {
+      "t": "Raid » No item kind <kind>. Kinds: <kinds>"
+    },
+    "item.durability.line": {
+      "t": "Durability <left>/<max>"
+    },
+    "item.format.head-lore": {
+      "t": "<player>'s head, level <level>"
+    },
+    "item.format.head-name": {
+      "t": "<player>'s Head"
+    },
+    "item.format.money-name": {
+      "t": "<name> (<amount>)"
+    },
+    "item.format.uses": {
+      "t": "<name> (<left>/<max>)"
+    },
+    "item.gadget.barricade.broke": {
+      "t": "Barricade down.",
+      "d": "actionbar"
+    },
+    "item.gadget.barricade.hit": {
+      "t": "Barricade holds [<left>]",
+      "d": "actionbar"
+    },
+    "item.gadget.barricade.name": {
+      "t": "Barricade"
+    },
+    "item.gadget.barricade.up": {
+      "t": "Barricade up.",
+      "d": "actionbar"
+    },
+    "item.gadget.bear_trap.name": {
+      "t": "Bear Trap"
+    },
+    "item.gadget.f1_grenade.name": {
+      "t": "F1 Grenade"
+    },
+    "item.gadget.floor-only": {
+      "t": "That goes on the floor.",
+      "d": "actionbar"
+    },
+    "item.gadget.impact_grenade.lore": {
+      "t": "Goes off on the first thing it hits."
+    },
+    "item.gadget.impact_grenade.name": {
+      "t": "Impact Grenade"
+    },
+    "item.gadget.no-room": {
+      "t": "No room for that here.",
+      "d": "actionbar"
+    },
+    "item.gadget.paste": {
+      "t": "Paste set. Gone in <seconds>s.",
+      "d": "actionbar"
+    },
+    "item.gadget.paste.name": {
+      "t": "Paste"
+    },
+    "item.gadget.piss_nuke.name": {
+      "t": "Piss Nuke"
+    },
+    "item.gadget.primed_tnt.name": {
+      "t": "Primed TNT"
+    },
+    "item.gadget.raid-only": {
+      "t": "That only works in a sector.",
+      "d": "actionbar"
+    },
+    "item.gadget.scanner.name": {
+      "t": "Scanner"
+    },
+    "item.gadget.scanner.result": {
+      "t": "Scan: <survivors> survivors, <player_scavs> player scavs and <scavs> scavs left."
+    },
+    "item.gadget.scanner.wait": {
+      "t": "Scanner recharging [<seconds>s]"
+    },
+    "item.gadget.sticky_grenade.lore": {
+      "t": "Sticks to the first thing it touches."
+    },
+    "item.gadget.sticky_grenade.name": {
+      "t": "Sticky Grenade"
+    },
+    "item.gadget.tnt": {
+      "t": "Fuse lit.",
+      "d": "actionbar"
+    },
+    "item.gadget.trap.caught": {
+      "t": "Caught in a bear trap.",
+      "d": "actionbar"
+    },
+    "item.gadget.trap.disarmed": {
+      "t": "Trap disarmed.",
+      "d": "actionbar"
+    },
+    "item.gadget.trap.not-yours": {
+      "t": "Not your trap.",
+      "d": "actionbar"
+    },
+    "item.gadget.trap.picked-up": {
+      "t": "Trap picked up.",
+      "d": "actionbar"
+    },
+    "item.gadget.trap.rearmed": {
+      "t": "Trap reset.",
+      "d": "actionbar"
+    },
+    "item.gadget.trap.set": {
+      "t": "Trap set.",
+      "d": "actionbar"
+    },
+    "item.gadget.trap.wait": {
+      "t": "The jaws are still hot [<seconds>s]",
+      "d": "actionbar"
+    },
+    "item.gadget.trauma_pack.name": {
+      "t": "Trauma Pack"
+    },
+    "item.gadget.wrong-ground": {
+      "t": "That only goes on open ground like dirt or grass.",
+      "d": "actionbar"
+    },
+    "item.gadget.zipline.hint": {
+      "t": "Line set. Punch it to ride.",
+      "d": "actionbar"
+    },
+    "item.gadget.zipline.line-up": {
+      "t": "Your line is still up.",
+      "d": "actionbar"
+    },
+    "item.gadget.zipline.name": {
+      "t": "Zipline"
+    },
+    "item.gadget.zipline.no-hold": {
+      "t": "The line found nothing to hold.",
+      "d": "actionbar"
+    },
+    "item.gadget.zipline.post-broke": {
+      "t": "Zipline down."
+    },
+    "item.gadget.zipline.post-hit": {
+      "t": "Zipline post holds [<left>]"
+    },
+    "item.gadget.zipline.too-far": {
+      "t": "Too far from the line.",
+      "d": "actionbar"
+    },
+    "item.given": {
+      "t": "Raid » Gave <amount> x <item> to <player>."
+    },
+    "item.gun.nailgun.name": {
+      "t": "Nailgun"
+    },
+    "item.head.player.lore": {
+      "t": "Proof of a kill. The Goblin buys heads."
+    },
+    "item.head.player.name": {
+      "t": "Survivor's Head"
+    },
+    "item.key.bedroom.lore": {
+      "t": "Opens the bedroom."
+    },
+    "item.key.bedroom.name": {
+      "t": "Bedroom Key"
+    },
+    "item.key.computer_lab.lore": {
+      "t": "Opens the computer lab. Breaks after one use."
+    },
+    "item.key.computer_lab.name": {
+      "t": "Computer Lab Key"
+    },
+    "item.key.gear_room.name": {
+      "t": "Gear Room Key"
+    },
+    "item.key.keep.lore": {
+      "t": "Opens the keep door and the postern gate."
+    },
+    "item.key.keep.name": {
+      "t": "Keep Key"
+    },
+    "item.key.safe.lore": {
+      "t": "Opens small safes."
+    },
+    "item.key.safe.name": {
+      "t": "Safe Key"
+    },
+    "item.key.safehouse.lore": {
+      "t": "Opens the safehouse."
+    },
+    "item.key.safehouse.name": {
+      "t": "Safehouse Key"
+    },
+    "item.key.spire.lore": {
+      "t": "Opens the stair up the spire."
+    },
+    "item.key.spire.name": {
+      "t": "Spire Key"
+    },
+    "item.key.stronghold_prison_1.lore": {
+      "t": "Opens cellar 201 in the stronghold."
+    },
+    "item.key.stronghold_prison_1.name": {
+      "t": "Cellar Key 201"
+    },
+    "item.key.stronghold_prison_2.lore": {
+      "t": "Opens cellar 205 in the stronghold."
+    },
+    "item.key.stronghold_prison_2.name": {
+      "t": "Cellar Key 205"
+    },
+    "item.key.stronghold_prison_3.lore": {
+      "t": "Opens cellar 209 in the stronghold."
+    },
+    "item.key.stronghold_prison_3.name": {
+      "t": "Cellar Key 209"
+    },
+    "item.key.stronghold_prison_4.lore": {
+      "t": "Opens cellar 102 in the stronghold."
+    },
+    "item.key.stronghold_prison_4.name": {
+      "t": "Cellar Key 102"
+    },
+    "item.key.stronghold_prison_5.lore": {
+      "t": "Opens cellar 105 in the stronghold."
+    },
+    "item.key.stronghold_prison_5.name": {
+      "t": "Cellar Key 105"
+    },
+    "item.key.stronghold_prison_6.lore": {
+      "t": "Opens cellar 110 in the stronghold."
+    },
+    "item.key.stronghold_prison_6.name": {
+      "t": "Cellar Key 110"
+    },
+    "item.key.stronghold_prison_7.lore": {
+      "t": "Opens cellar 207 in the stronghold."
+    },
+    "item.key.stronghold_prison_7.name": {
+      "t": "Cellar Key 207"
+    },
+    "item.key.stronghold_prison_8.lore": {
+      "t": "Opens cellar 113 in the stronghold."
+    },
+    "item.key.stronghold_prison_8.name": {
+      "t": "Cellar Key 113"
+    },
+    "item.key.stronghold_special_1.lore": {
+      "t": "Opens a special room in the stronghold."
+    },
+    "item.key.stronghold_special_1.name": {
+      "t": "Infirmary Key"
+    },
+    "item.key.stronghold_special_2.lore": {
+      "t": "Opens a special room in the stronghold."
+    },
+    "item.key.stronghold_special_2.name": {
+      "t": "Armory Key"
+    },
+    "item.key.tower.lore": {
+      "t": "Opens the tower."
+    },
+    "item.key.tower.name": {
+      "t": "Tower Key"
+    },
+    "item.key.vault.lore": {
+      "t": "Opens the stronghold vault."
+    },
+    "item.key.vault.name": {
+      "t": "Vault Key"
+    },
+    "item.key.witch_tower.lore": {
+      "t": "Opens the witch tower."
+    },
+    "item.key.witch_tower.name": {
+      "t": "Witch Tower Key"
+    },
+    "item.key.woods_gate.lore": {
+      "t": "Opens the cabin and its cellar."
+    },
+    "item.key.woods_gate.name": {
+      "t": "Cabin Key"
+    },
+    "item.list.any-kind": {
+      "t": "any"
+    },
+    "item.list.craftable": {
+      "t": "craftable"
+    },
+    "item.list.found-in-raid": {
+      "t": "found in raid"
+    },
+    "item.list.header": {
+      "t": "Raid » Items (<count>)"
+    },
+    "item.list.line": {
+      "t": "  ↳ <ref>: <name>, <rarity>, <recipe>"
+    },
+    "item.locked-recipe": {
+      "t": "Locked. Needs <requirement> in the hideout.",
+      "d": "actionbar"
+    },
+    "item.loot.cellar_key_102.name": {
+      "t": "Cellar key 102"
+    },
+    "item.loot.cellar_key_105.name": {
+      "t": "Cellar key 105"
+    },
+    "item.loot.cellar_key_110.name": {
+      "t": "Cellar key 110"
+    },
+    "item.loot.cellar_key_113.name": {
+      "t": "Cellar key 113"
+    },
+    "item.loot.cellar_key_201.name": {
+      "t": "Cellar key 201"
+    },
+    "item.loot.cellar_key_205.name": {
+      "t": "Cellar key 205"
+    },
+    "item.loot.cellar_key_207.name": {
+      "t": "Cellar key 207"
+    },
+    "item.loot.cellar_key_209.name": {
+      "t": "Cellar key 209"
+    },
+    "item.med.bandage.lore": {
+      "t": "Hold right-click to patch up."
+    },
+    "item.med.bandage.name": {
+      "t": "Bandage"
+    },
+    "item.med.healing_1.name": {
+      "t": "Healing Potion"
+    },
+    "item.med.medkit.name": {
+      "t": "Medkit"
+    },
+    "item.med.painkillers.lore": {
+      "t": "Takes the edge off."
+    },
+    "item.med.painkillers.name": {
+      "t": "Painkillers"
+    },
+    "item.med.regen_1.name": {
+      "t": "Regeneration Potion"
+    },
+    "item.med.stim.name": {
+      "t": "Stim"
+    },
+    "item.medical.busy": {
+      "t": "Already patching up.",
+      "d": "actionbar"
+    },
+    "item.medical.cooldown": {
+      "t": "Not yet [<seconds>s]",
+      "d": "actionbar"
+    },
+    "item.medical.full": {
+      "t": "You are not hurt.",
+      "d": "actionbar"
+    },
+    "item.medical.healed": {
+      "t": "Patched up [+<hearts>♥]",
+      "d": "actionbar"
+    },
+    "item.medical.interrupted": {
+      "t": "Patching interrupted.",
+      "d": "actionbar"
+    },
+    "item.medical.used": {
+      "t": "Used <item>.",
+      "d": "actionbar"
+    },
+    "item.medical.using": {
+      "t": "Hold still [<seconds>s]",
+      "d": "actionbar"
+    },
+    "item.money.large.name": {
+      "t": "Money Note"
+    },
+    "item.money.medium.name": {
+      "t": "Money Note"
+    },
+    "item.money.note.name": {
+      "t": "Money Note"
+    },
+    "item.money.small.name": {
+      "t": "Money Note"
+    },
+    "item.money.stash.name": {
+      "t": "Money Note"
+    },
+    "item.move.changed": {
+      "t": "That stack changed. Look again before you click.",
+      "d": "actionbar"
+    },
+    "item.move.closed": {
+      "t": "That is not where it was any more.",
+      "d": "actionbar"
+    },
+    "item.move.fixed": {
+      "t": "That stays in your hotbar.",
+      "d": "actionbar"
+    },
+    "item.move.full": {
+      "t": "That slot holds no more of it.",
+      "d": "actionbar"
+    },
+    "item.move.hotbar": {
+      "t": "That does not go in that hotbar slot in a raid.",
+      "d": "actionbar"
+    },
+    "item.move.moved": {
+      "t": "Moved <count> <item> to <to>.",
+      "d": "actionbar"
+    },
+    "item.move.moved-many": {
+      "t": "Moved <count> items to <to>.",
+      "d": "actionbar"
+    },
+    "item.move.no-room": {
+      "t": "No room in <to>.",
+      "d": "actionbar"
+    },
+    "item.move.no-swap": {
+      "t": "<item> cannot go where that came from, so they do not swap.",
+      "d": "actionbar"
+    },
+    "item.move.nothing": {
+      "t": "Nothing to move.",
+      "d": "actionbar"
+    },
+    "item.move.partly": {
+      "t": "Moved <count> <item>; no room in <to> for <left> more.",
+      "d": "actionbar"
+    },
+    "item.move.partly-many": {
+      "t": "Moved <count> items; no room in <to> for <left> more.",
+      "d": "actionbar"
+    },
+    "item.move.placed": {
+      "t": "Put <count> <item> there.",
+      "d": "actionbar"
+    },
+    "item.move.placed-partly": {
+      "t": "Put <count> <item> there; <left> still picked up.",
+      "d": "actionbar"
+    },
+    "item.move.swapped": {
+      "t": "Swapped <item> with <other>.",
+      "d": "actionbar"
+    },
+    "item.move.whole-stack": {
+      "t": "Only a whole stack swaps. Pick up all of it.",
+      "d": "actionbar"
+    },
+    "item.none": {
+      "t": "Raid » No items of kind <kind>."
+    },
+    "item.nugget.copper_nugget.name": {
+      "t": "Raw Copper Nugget"
+    },
+    "item.nugget.diamond_nugget.name": {
+      "t": "Diamond Shard"
+    },
+    "item.nugget.glowstone_shard.name": {
+      "t": "Glowstone Shard"
+    },
+    "item.nugget.gold_nugget.name": {
+      "t": "Raw Gold Nugget"
+    },
+    "item.nugget.iron_nugget.name": {
+      "t": "Raw Iron Nugget"
+    },
+    "item.nugget.lapis_nugget.name": {
+      "t": "Lapis Shard"
+    },
+    "item.pouch.can-take-out": {
+      "t": "You can still take things out."
+    },
+    "item.pouch.chest.hint": {
+      "t": "Click: move · Right: half"
+    },
+    "item.pouch.deposits-open": {
+      "t": "Deposits open"
+    },
+    "item.pouch.into": {
+      "t": "the pouch"
+    },
+    "item.pouch.moved": {
+      "t": "The backpack moved, so its pouch closed.",
+      "d": "actionbar"
+    },
+    "item.pouch.name": {
+      "t": "Pouch"
+    },
+    "item.pouch.no-bags": {
+      "t": "A bag does not go inside a bag.",
+      "d": "actionbar"
+    },
+    "item.pouch.open-bag": {
+      "t": "This is the bag you have open.",
+      "d": "actionbar"
+    },
+    "item.pouch.raid-only": {
+      "t": "Things only go into the pouch in a sector.",
+      "d": "actionbar"
+    },
+    "item.pouch.sector-only": {
+      "t": "Sector only"
+    },
+    "item.pouch.stays-out": {
+      "t": "That stays out of the pouch."
+    },
+    "item.pouch.take-out-only": {
+      "t": "Take out only"
+    },
+    "item.pouch.title": {
+      "t": "Pouch"
+    },
+    "item.pouch.where": {
+      "t": "Backpack"
+    },
+    "item.screen.amount.all": {
+      "t": "All"
+    },
+    "item.screen.amount.all.tip": {
+      "t": "A click moves the whole stack"
+    },
+    "item.screen.amount.half": {
+      "t": "Half"
+    },
+    "item.screen.amount.half.tip": {
+      "t": "A click moves half the stack"
+    },
+    "item.screen.amount.one": {
+      "t": "One"
+    },
+    "item.screen.amount.one.tip": {
+      "t": "A click moves one"
+    },
+    "item.screen.cancel": {
+      "t": "Cancel"
+    },
+    "item.screen.cancel.why": {
+      "t": "Puts it down where it was"
+    },
+    "item.screen.click.pick-up.all": {
+      "t": "Click to pick up all <count>"
+    },
+    "item.screen.click.pick-up.it": {
+      "t": "Click to pick up it"
+    },
+    "item.screen.click.pick-up.one": {
+      "t": "Click to pick up one"
+    },
+    "item.screen.click.pick-up.some": {
+      "t": "Click to pick up <count>"
+    },
+    "item.screen.click.put.all": {
+      "t": "Click to put all <count> in <to>"
+    },
+    "item.screen.click.put.it": {
+      "t": "Click to put it in <to>"
+    },
+    "item.screen.click.put.one": {
+      "t": "Click to put one in <to>"
+    },
+    "item.screen.click.put.some": {
+      "t": "Click to put <count> in <to>"
+    },
+    "item.screen.click.take.all": {
+      "t": "Click to take all <count>"
+    },
+    "item.screen.click.take.it": {
+      "t": "Click to take it"
+    },
+    "item.screen.click.take.one": {
+      "t": "Click to take one"
+    },
+    "item.screen.click.take.some": {
+      "t": "Click to take <count>"
+    },
+    "item.screen.click.then": {
+      "t": "Then click the slot it goes in"
+    },
+    "item.screen.deposit-matching": {
+      "t": "Deposit matching"
+    },
+    "item.screen.deposit-matching.none": {
+      "t": "Nothing you carry matches what is in <to>"
+    },
+    "item.screen.deposit-matching.why": {
+      "t": "Puts what matches a stack in <to> in with it"
+    },
+    "item.screen.hint.place": {
+      "t": "Click a stack, then the slot it goes in."
+    },
+    "item.screen.hint.quick": {
+      "t": "Click a stack to move it across."
+    },
+    "item.screen.holding": {
+      "t": "Holding <count> <item>"
+    },
+    "item.screen.holding.where": {
+      "t": "Click where it goes"
+    },
+    "item.screen.hotbar.food": {
+      "t": "Food slot"
+    },
+    "item.screen.hotbar.gadget": {
+      "t": "Gadget slot"
+    },
+    "item.screen.hotbar.healing": {
+      "t": "Healing slot"
+    },
+    "item.screen.hotbar.tool": {
+      "t": "Tool slot"
+    },
+    "item.screen.hotbar.weapon": {
+      "t": "Weapon slot"
+    },
+    "item.screen.inventory": {
+      "t": "Inventory"
+    },
+    "item.screen.inventory.into": {
+      "t": "your inventory"
+    },
+    "item.screen.mode.place": {
+      "t": "Place"
+    },
+    "item.screen.mode.place.tip": {
+      "t": "A click picks a stack up; the next puts it in the slot you click"
+    },
+    "item.screen.mode.quick": {
+      "t": "Quick"
+    },
+    "item.screen.mode.quick.tip": {
+      "t": "A click moves a stack straight across, into the first slots with room"
+    },
+    "item.screen.move": {
+      "t": "MOVE"
+    },
+    "item.screen.next-page": {
+      "t": "Next page >"
+    },
+    "item.screen.picked-up": {
+      "t": "Picked up: <count>"
+    },
+    "item.screen.picked-up.again": {
+      "t": "Click it again to put it down"
+    },
+    "item.screen.picked-up.all": {
+      "t": "Picked up: all <count>"
+    },
+    "item.screen.place.add": {
+      "t": "Click to add <count> to it"
+    },
+    "item.screen.place.put": {
+      "t": "Click to put <count> here"
+    },
+    "item.screen.place.put-it": {
+      "t": "Click to put it here"
+    },
+    "item.screen.place.room": {
+      "t": "Room for <count>; the rest stays picked up"
+    },
+    "item.screen.place.swap": {
+      "t": "Click to swap them"
+    },
+    "item.screen.plain.move.all": {
+      "t": "Move: All (tap for Half)"
+    },
+    "item.screen.plain.move.half": {
+      "t": "Move: Half (tap for One)"
+    },
+    "item.screen.plain.move.one": {
+      "t": "Move: One (tap for All)"
+    },
+    "item.screen.plain.nothing-in": {
+      "t": "Nothing in <to>."
+    },
+    "item.screen.plain.nothing-in-inventory": {
+      "t": "Nothing in your inventory."
+    },
+    "item.screen.plain.nothing-moves": {
+      "t": "Nothing here moves."
+    },
+    "item.screen.plain.page": {
+      "t": "<side>, page <page> of <pages>"
+    },
+    "item.screen.plain.show": {
+      "t": "Show <side>"
+    },
+    "item.screen.previous-page": {
+      "t": "< Previous page"
+    },
+    "item.screen.quick-move": {
+      "t": "Quick move"
+    },
+    "item.screen.quick-move.why": {
+      "t": "Puts it in <to>, in the first slots with room"
+    },
+    "item.screen.room": {
+      "t": "Room for <count>"
+    },
+    "item.screen.take-all": {
+      "t": "Take all"
+    },
+    "item.screen.take-all.none": {
+      "t": "Nothing to take"
+    },
+    "item.shield.copper.name": {
+      "t": "Copper Shield"
+    },
+    "item.shield.reinforced.lore": {
+      "t": "Stops blasts and grenades."
+    },
+    "item.shield.reinforced.name": {
+      "t": "Reinforced Shield"
+    },
+    "item.shield.standard.lore": {
+      "t": "Blocks everything except explosions."
+    },
+    "item.shield.standard.name": {
+      "t": "Shield"
+    },
+    "item.taunt.cooldown": {
+      "t": "Taunt on cooldown [<seconds>s]",
+      "d": "actionbar"
+    },
+    "item.taunt.laugh.lore": {
+      "t": "Let them hear it."
+    },
+    "item.taunt.laugh.name": {
+      "t": "Taunt: Laugh"
+    },
+    "item.taunt.whistle.name": {
+      "t": "Taunt: Whistle"
+    },
+    "item.tooltip.durability": {
+      "t": "Durability <amount>"
+    },
+    "item.tooltip.more-lines": {
+      "t": "and <count> more lines"
+    },
+    "item.unenchantable.line": {
+      "t": "Cannot be enchanted"
+    },
+    "item.unknown": {
+      "t": "Raid » No item matches <item>."
+    },
+    "item.upgrade.adrenaline.name": {
+      "t": "Adrenaline"
+    },
+    "item.upgrade.athlete.lore": {
+      "t": "Permanent Speed I and Strength I."
+    },
+    "item.upgrade.athlete.name": {
+      "t": "Athlete"
+    },
+    "item.upgrade.charmer.name": {
+      "t": "Charmer"
+    },
+    "item.upgrade.deadpool.lore": {
+      "t": "Permanent Regeneration I."
+    },
+    "item.upgrade.deadpool.name": {
+      "t": "Deadpool"
+    },
+    "item.upgrade.deflected": {
+      "t": "Your upgrade deflected a killing headshot.",
+      "d": "actionbar"
+    },
+    "item.upgrade.duplicate": {
+      "t": "Your backpack already has that upgrade.",
+      "d": "actionbar"
+    },
+    "item.upgrade.extra_gadget.lore": {
+      "t": "Hotbar slot 9 holds a gadget."
+    },
+    "item.upgrade.extra_gadget.name": {
+      "t": "Extra Gadget"
+    },
+    "item.upgrade.extra_healing.lore": {
+      "t": "Hotbar slot 9 holds healing."
+    },
+    "item.upgrade.extra_healing.name": {
+      "t": "Extra Healing"
+    },
+    "item.upgrade.extra_weapon.lore": {
+      "t": "Hotbar slot 9 holds a weapon."
+    },
+    "item.upgrade.extra_weapon.name": {
+      "t": "Extra Weapon"
+    },
+    "item.upgrade.fireproof.lore": {
+      "t": "Permanent Fire Resistance."
+    },
+    "item.upgrade.fireproof.name": {
+      "t": "Fireproof"
+    },
+    "item.upgrade.flex_slot.name": {
+      "t": "Extra Flex Slot"
+    },
+    "item.upgrade.full": {
+      "t": "No free upgrade square.",
+      "d": "actionbar"
+    },
+    "item.upgrade.healthy.lore": {
+      "t": "One extra heart."
+    },
+    "item.upgrade.healthy.name": {
+      "t": "Healthy"
+    },
+    "item.upgrade.healthy_survivor.name": {
+      "t": "Healthy Survivor"
+    },
+    "item.upgrade.infinite_bandages.lore": {
+      "t": "Bandages are never used up."
+    },
+    "item.upgrade.infinite_bandages.name": {
+      "t": "Infinite Bandages"
+    },
+    "item.upgrade.light.lore": {
+      "t": "Falls hurt a quarter as much."
+    },
+    "item.upgrade.light.name": {
+      "t": "Light"
+    },
+    "item.upgrade.metabolism.lore": {
+      "t": "You never lose hunger."
+    },
+    "item.upgrade.metabolism.name": {
+      "t": "Metabolism"
+    },
+    "item.upgrade.needs-backpack": {
+      "t": "Put a backpack on first; upgrades fit onto it.",
+      "d": "actionbar"
+    },
+    "item.upgrade.no-room": {
+      "t": "No room in your inventory for the upgrade.",
+      "d": "actionbar"
+    },
+    "item.upgrade.not-now": {
+      "t": "Upgrades cannot be changed as a scavenger.",
+      "d": "actionbar"
+    },
+    "item.upgrade.one-slot": {
+      "t": "Only one upgrade can give the extra slot.",
+      "d": "actionbar"
+    },
+    "item.upgrade.only-upgrades": {
+      "t": "Only backpack upgrades fit there.",
+      "d": "actionbar"
+    },
+    "item.upgrade.silver_teeth.name": {
+      "t": "Silver Teeth"
+    },
+    "item.upgrade.speedy.lore": {
+      "t": "Permanent Speed I."
+    },
+    "item.upgrade.speedy.name": {
+      "t": "Speedy"
+    },
+    "item.upgrade.strong.lore": {
+      "t": "Permanent Strength I."
+    },
+    "item.upgrade.strong.name": {
+      "t": "Strong"
+    },
+    "item.upgrade.tool_slot.name": {
+      "t": "Tool Slot"
+    },
+    "item.weapon.compound_bow.name": {
+      "t": "Compound Bow"
+    },
+    "item.weapon.eoka.name": {
+      "t": "Eoka"
+    },
+    "item.weapon.eoka_ammo.lore": {
+      "t": "A load of shot for the eoka."
+    },
+    "item.weapon.eoka_ammo.name": {
+      "t": "Eoka Ammo"
+    },
+    "kit.captured": {
+      "t": "Raid » The starter kit is now the <count> stack(s) in that container."
+    },
+    "kit.chest-marked": {
+      "t": "Raid » Starter chest set (<offset> from the hideout centre). Every hideout uses the chest at that spot."
+    },
+    "kit.gave": {
+      "t": "Raid » Gave the starter kit to <player> (<count> stacks)."
+    },
+    "kit.in-chest": {
+      "t": "Raid » Welcome. Your starting gear is waiting in the chest in your hideout."
+    },
+    "kit.in-stash": {
+      "t": "Raid » Welcome. Your starting gear is in your stash. /stash to open it."
+    },
+    "kit.in-stash-partly": {
+      "t": "Raid » Welcome. Your starting gear is in your stash (/stash); what did not fit is in your inventory."
+    },
+    "kit.no-container": {
+      "t": "Raid » Look at a chest, barrel or other container holding the kit."
+    },
+    "kit.not-a-chest": {
+      "t": "Raid » Look at a chest, trapped chest or barrel."
+    },
+    "kit.not-in-hideout": {
+      "t": "Raid » That chest is not in a hideout. Look at the starter chest inside one."
+    },
+    "kit.preview.armour.carried": {
+      "t": "Carried"
+    },
+    "kit.preview.armour.put-on": {
+      "t": "Put on"
+    },
+    "kit.preview.cash.none": {
+      "t": "None"
+    },
+    "kit.preview.chest-title": {
+      "t": "Starter kit"
+    },
+    "kit.preview.edition": {
+      "t": "Edition <edition>"
+    },
+    "kit.preview.fact.armour": {
+      "t": "Armour"
+    },
+    "kit.preview.fact.cash": {
+      "t": "Cash"
+    },
+    "kit.preview.fact.given": {
+      "t": "Given"
+    },
+    "kit.preview.fact.goes-to": {
+      "t": "Goes to"
+    },
+    "kit.preview.fact.items": {
+      "t": "Items"
+    },
+    "kit.preview.fact.stacks": {
+      "t": "Stacks"
+    },
+    "kit.preview.given.first-join": {
+      "t": "First join"
+    },
+    "kit.preview.given.off": {
+      "t": "Off"
+    },
+    "kit.preview.goes-to.hideout-chest": {
+      "t": "Hideout chest"
+    },
+    "kit.preview.goes-to.inventory": {
+      "t": "Inventory"
+    },
+    "kit.preview.hint": {
+      "t": "Lay the kit out in a chest, look at it and run /raid kit capture to change it."
+    },
+    "kit.preview.kit": {
+      "t": "KIT"
+    },
+    "kit.preview.note.empty": {
+      "t": "empty, read-only"
+    },
+    "kit.preview.note.range": {
+      "t": "<from>-<to> of <count>, read-only"
+    },
+    "kit.preview.note.stacks.one": {
+      "t": "<count> stack, read-only"
+    },
+    "kit.preview.note.stacks.other": {
+      "t": "<count> stacks, read-only"
+    },
+    "kit.preview.plain.empty": {
+      "t": "The kit is empty."
+    },
+    "kit.preview.plain.fact": {
+      "t": "<label> <value>"
+    },
+    "kit.preview.plain.page": {
+      "t": "Page <page> of <pages>. Read-only."
+    },
+    "kit.preview.plain.title": {
+      "t": "Starter kit, edition <edition>"
+    },
+    "kit.preview.stack": {
+      "t": "Stack <number> of <count>"
+    },
+    "kit.preview.title": {
+      "t": "Starter kit"
+    },
+    "kit.preview.where": {
+      "t": "What new players get"
+    },
+    "kit.reset": {
+      "t": "Raid » <player> gets the starter kit again on their next join."
+    },
+    "kit.welcome": {
+      "t": "Raid » Welcome. Your starting gear is in your inventory."
+    },
+    "loot.chest.hidden": {
+      "t": "Hidden"
+    },
+    "loot.chest.nothing-seen-yet": {
+      "t": "Nothing seen yet"
+    },
+    "loot.chest.take-all.about": {
+      "t": "Takes every stack seen that fits"
+    },
+    "loot.container-busy": {
+      "t": "Someone is already in this one.",
+      "d": "actionbar"
+    },
+    "loot.container.barrel": {
+      "t": "Barrel"
+    },
+    "loot.container.book_shelf": {
+      "t": "Bookshelf"
+    },
+    "loot.container.campfire_chest": {
+      "t": "Campfire Stash"
+    },
+    "loot.container.chest": {
+      "t": "Chest"
+    },
+    "loot.container.chest_minecart": {
+      "t": "Minecart Chest"
+    },
+    "loot.container.copper_chest": {
+      "t": "Copper Chest"
+    },
+    "loot.container.corpse": {
+      "t": "Body"
+    },
+    "loot.container.dead_body_1": {
+      "t": "Dead Body"
+    },
+    "loot.container.dead_body_2": {
+      "t": "Dead Body"
+    },
+    "loot.container.dead_body_3": {
+      "t": "Dead Body"
+    },
+    "loot.container.dead_scav": {
+      "t": "Dead Scav"
+    },
+    "loot.container.duffel": {
+      "t": "Duffel Bag"
+    },
+    "loot.container.gear_chest": {
+      "t": "Gear Chest"
+    },
+    "loot.container.jacket": {
+      "t": "Jacket"
+    },
+    "loot.container.kelvin_help_loot": {
+      "t": "Supply Drop"
+    },
+    "loot.container.medbox": {
+      "t": "Med Box"
+    },
+    "loot.container.safe": {
+      "t": "Safe"
+    },
+    "loot.container.techno_backpack": {
+      "t": "Duffel Bag"
+    },
+    "loot.container.techno_clothes": {
+      "t": "Black Coat"
+    },
+    "loot.container.techno_clothes_blue": {
+      "t": "Blue Raincoat"
+    },
+    "loot.container.techno_clothes_red": {
+      "t": "Red Jacket"
+    },
+    "loot.container.techno_clothes_yellow": {
+      "t": "Yellow Raincoat"
+    },
+    "loot.container.techno_computer_crate": {
+      "t": "Computer Parts"
+    },
+    "loot.container.techno_corpse1": {
+      "t": "Slumped Soldier"
+    },
+    "loot.container.techno_corpse2": {
+      "t": "Fallen Soldier"
+    },
+    "loot.container.techno_corpse3": {
+      "t": "Dead Soldier"
+    },
+    "loot.container.techno_crafttable_tier_1": {
+      "t": "Tinker's Bench"
+    },
+    "loot.container.techno_crafttable_tier_3": {
+      "t": "Electronics Bench"
+    },
+    "loot.container.techno_crate": {
+      "t": "Supply Crate"
+    },
+    "loot.container.techno_elite_crate": {
+      "t": "Elite Crate"
+    },
+    "loot.container.techno_food_crate": {
+      "t": "Food Crate"
+    },
+    "loot.container.techno_large_safe": {
+      "t": "Large Safe"
+    },
+    "loot.container.techno_locked_safe": {
+      "t": "Locked Safe"
+    },
+    "loot.container.techno_lootbox": {
+      "t": "Lockbox"
+    },
+    "loot.container.techno_medical_crate": {
+      "t": "Medical Crate"
+    },
+    "loot.container.techno_medical_kit": {
+      "t": "First Aid Kit"
+    },
+    "loot.container.techno_medical_workbench_five": {
+      "t": "Trauma Station"
+    },
+    "loot.container.techno_medical_workbench_four": {
+      "t": "Pharmacy Bench"
+    },
+    "loot.container.techno_medical_workbench_one": {
+      "t": "Herbalist's Table"
+    },
+    "loot.container.techno_medical_workbench_three": {
+      "t": "Medical Workbench"
+    },
+    "loot.container.techno_medical_workbench_two": {
+      "t": "Medic's Supply Table"
+    },
+    "loot.container.techno_military_crate": {
+      "t": "Military Crate"
+    },
+    "loot.container.techno_potion_box": {
+      "t": "Potion Box"
+    },
+    "loot.container.techno_rust_cage": {
+      "t": "Rusted Cage"
+    },
+    "loot.container.techno_tool_crate": {
+      "t": "Tool Crate"
+    },
+    "loot.corpse.label": {
+      "t": "corpse"
+    },
+    "loot.done-button": {
+      "t": "Searched"
+    },
+    "loot.interrupted": {
+      "t": "Search interrupted.",
+      "d": "actionbar"
+    },
+    "loot.key-required": {
+      "t": "Locked. Needs <key>.",
+      "d": "actionbar"
+    },
+    "loot.rare-find": {
+      "t": "Loot » <rarity> find: <item>",
+      "d": "chat"
+    },
+    "loot.screen.claimed": {
+      "t": "Claimed <item>.",
+      "d": "actionbar"
+    },
+    "loot.screen.contents": {
+      "t": "Contents"
+    },
+    "loot.screen.free": {
+      "t": "<count> free"
+    },
+    "loot.screen.heading.body": {
+      "t": "Body"
+    },
+    "loot.screen.heading.search": {
+      "t": "Search"
+    },
+    "loot.screen.hint.click-stack": {
+      "t": "Click a stack to take it."
+    },
+    "loot.screen.hint.hidden": {
+      "t": "Everything is hidden until you search it."
+    },
+    "loot.screen.hint.stay-close": {
+      "t": "Stay close: walking off or getting hit stops the search."
+    },
+    "loot.screen.inventory": {
+      "t": "Inventory"
+    },
+    "loot.screen.opened-with": {
+      "t": "Opened with <what>"
+    },
+    "loot.screen.plain.free": {
+      "t": "<count> free slots. Nothing goes back in."
+    },
+    "loot.screen.plain.nothing-left": {
+      "t": "Nothing left."
+    },
+    "loot.screen.plain.searching.one": {
+      "t": "Searching <percent>%. Unsearched: <count> slot."
+    },
+    "loot.screen.plain.searching.other": {
+      "t": "Searching <percent>%. Unsearched: <count> slots."
+    },
+    "loot.screen.plain.unsearched": {
+      "t": "Unsearched: <count> slots. Search to see what is here."
+    },
+    "loot.screen.pouch": {
+      "t": "IN THE BACKPACK"
+    },
+    "loot.screen.pouch.empty": {
+      "t": "Its pouch is empty."
+    },
+    "loot.screen.pouch.more": {
+      "t": "and <count> more"
+    },
+    "loot.screen.pouch.take-backpack": {
+      "t": "Take the backpack to take this"
+    },
+    "loot.screen.reward": {
+      "t": "Click it to claim it.",
+      "d": "actionbar"
+    },
+    "loot.screen.rewards.one": {
+      "t": "<count> reward"
+    },
+    "loot.screen.rewards.other": {
+      "t": "<count> rewards"
+    },
+    "loot.screen.search": {
+      "t": "Search"
+    },
+    "loot.screen.search.tooltip": {
+      "t": "Look through it, slot by slot"
+    },
+    "loot.screen.searched": {
+      "t": "Searched"
+    },
+    "loot.screen.searching": {
+      "t": "Searching <percent>%"
+    },
+    "loot.screen.section.search": {
+      "t": "SEARCH"
+    },
+    "loot.screen.section.take": {
+      "t": "TAKE"
+    },
+    "loot.screen.slot.claim": {
+      "t": "Click to claim"
+    },
+    "loot.screen.slot.not-searched": {
+      "t": "Not searched yet"
+    },
+    "loot.screen.slot.revealing": {
+      "t": "Searching..."
+    },
+    "loot.screen.slot.room-for": {
+      "t": "Room for <count>"
+    },
+    "loot.screen.slot.search-to-see": {
+      "t": "Search to see what is here"
+    },
+    "loot.screen.slot.take-all": {
+      "t": "Click to take all <count>"
+    },
+    "loot.screen.slot.take-it": {
+      "t": "Click to take it"
+    },
+    "loot.screen.slot.take-one": {
+      "t": "Click to take one"
+    },
+    "loot.screen.slot.take-some": {
+      "t": "Click to take <count>"
+    },
+    "loot.screen.stacks.none": {
+      "t": "Empty"
+    },
+    "loot.screen.stacks.one": {
+      "t": "<count> stack"
+    },
+    "loot.screen.stacks.other": {
+      "t": "<count> stacks"
+    },
+    "loot.screen.take-all": {
+      "t": "Take all"
+    },
+    "loot.screen.take-all-revealed": {
+      "t": "Take all revealed"
+    },
+    "loot.screen.take-all.nothing-fits": {
+      "t": "Nothing seen fits"
+    },
+    "loot.screen.take-all.nothing-left": {
+      "t": "Nothing left"
+    },
+    "loot.screen.take-all.search-first": {
+      "t": "Search first"
+    },
+    "loot.screen.take-only": {
+      "t": "Nothing goes back in; it is only taken from.",
+      "d": "actionbar"
+    },
+    "loot.screen.taken": {
+      "t": "Someone took that first.",
+      "d": "actionbar"
+    },
+    "loot.screen.unsearched": {
+      "t": "Unsearched"
+    },
+    "loot.searched": {
+      "t": "Searched.",
+      "d": "actionbar"
+    },
+    "loot.searching": {
+      "t": "Searching [<progress>]",
+      "d": "actionbar"
+    },
+    "loot.searching-button": {
+      "t": "Searching [<percent>%]"
+    },
+    "loot.start-button": {
+      "t": "Start searching"
+    },
+    "loot.subject.a-key": {
+      "t": "a key"
+    },
+    "loot.subject.body": {
+      "t": "Body"
+    },
+    "loot.subject.container": {
+      "t": "Container"
+    },
+    "loot.subject.fell-here": {
+      "t": "Fell in this sector"
+    },
+    "loot.subject.opened-with-key": {
+      "t": "Opened with a key"
+    },
+    "loot.title": {
+      "t": "<container>"
+    },
+    "mail.arrived": {
+      "t": "Raid » Staff sent you <count> item stack(s): open /mail to take them."
+    },
+    "mail.closed": {
+      "t": "Raid » Mail is not open on this server."
+    },
+    "mail.not-here": {
+      "t": "Raid » Your mail opens in your hideout, outside a raid."
+    },
+    "mail.overflow": {
+      "t": "Raid » <count> stack(s) did not fit in your inventory: they wait in your /mail."
+    },
+    "mail.result.empty": {
+      "t": "Raid » Nothing is waiting for you."
+    },
+    "mail.result.failed": {
+      "t": "Raid » Something went wrong; your items are still in your mail."
+    },
+    "mail.result.gone": {
+      "t": "Raid » That was already taken."
+    },
+    "mail.result.make-room": {
+      "t": "Raid » Make room in your inventory first."
+    },
+    "mail.result.not-here": {
+      "t": "Raid » Your mail opens in your hideout, outside a raid."
+    },
+    "mail.result.took": {
+      "t": "Raid » Took <count> stack(s) from your mail."
+    },
+    "mail.result.took-some": {
+      "t": "Raid » Took <count>; <left> did not fit and still wait."
+    },
+    "mail.screen.band": {
+      "t": "Your mail"
+    },
+    "mail.screen.band-detail": {
+      "t": "Items sent to you"
+    },
+    "mail.screen.card.latest": {
+      "t": "Latest"
+    },
+    "mail.screen.card.waiting": {
+      "t": "Waiting"
+    },
+    "mail.screen.hint": {
+      "t": "Click a stack to take it into your inventory, or take all that fit."
+    },
+    "mail.screen.nothing": {
+      "t": "Nothing is waiting for you."
+    },
+    "mail.screen.plain.take": {
+      "t": "Take <item>"
+    },
+    "mail.screen.reading": {
+      "t": "Reading your mail..."
+    },
+    "mail.screen.source.crate": {
+      "t": "From a crate: it did not fit in your inventory"
+    },
+    "mail.screen.source.death-return": {
+      "t": "Given back: lost in a raid on <map>"
+    },
+    "mail.screen.source.other": {
+      "t": "Sent to you by staff"
+    },
+    "mail.screen.source.overflow": {
+      "t": "It did not fit in your inventory"
+    },
+    "mail.screen.take-all": {
+      "t": "Take all"
+    },
+    "mail.screen.tip.click": {
+      "t": "Click to take it."
+    },
+    "mail.screen.tip.from": {
+      "t": "From <sender>, <when>"
+    },
+    "mail.screen.title": {
+      "t": "Mail"
+    },
+    "mail.screen.waiting": {
+      "t": "WAITING"
+    },
+    "mail.screen.where": {
+      "t": "Waiting for you"
+    },
+    "mail.waiting": {
+      "t": "Raid » <count> item stack(s) wait in your /mail."
+    },
+    "map.container.look.block-or-nexo": {
+      "t": "<block> or nexo <nexo>"
+    },
+    "map.container.look.corpse": {
+      "t": "corpse <corpse>"
+    },
+    "map.container.look.nexo": {
+      "t": "nexo <nexo>"
+    },
+    "map.edit.container-type.removed": {
+      "t": "Container type <id> removed"
+    },
+    "map.edit.container-type.saved": {
+      "t": "Container type <id> saved"
+    },
+    "map.edit.container.changed": {
+      "t": "Container <id> changed"
+    },
+    "map.edit.container.changed-many": {
+      "t": "<count> containers changed"
+    },
+    "map.edit.container.placed": {
+      "t": "Container <id> placed"
+    },
+    "map.edit.container.placed-many": {
+      "t": "<count> containers placed"
+    },
+    "map.edit.container.removed": {
+      "t": "Container <id> removed"
+    },
+    "map.edit.door.model-placed": {
+      "t": "Model door <id> placed"
+    },
+    "map.edit.door.moved": {
+      "t": "Door <id> moved"
+    },
+    "map.edit.door.placed": {
+      "t": "Door <id> placed"
+    },
+    "map.edit.door.relock": {
+      "t": "Door <id> relocks after <seconds>s"
+    },
+    "map.edit.door.removed": {
+      "t": "Door <id> removed"
+    },
+    "map.edit.environment": {
+      "t": "Environment <route>: <value>"
+    },
+    "map.edit.extract.always-open": {
+      "t": "Extract <id>: always open"
+    },
+    "map.edit.extract.area": {
+      "t": "Extract <id>: area"
+    },
+    "map.edit.extract.drawn": {
+      "t": "Extract <id> drawn"
+    },
+    "map.edit.extract.hold": {
+      "t": "Extract <id>: hold"
+    },
+    "map.edit.extract.per-raid": {
+      "t": "Extracts per raid: <count>"
+    },
+    "map.edit.extract.removed": {
+      "t": "Extract <id> removed"
+    },
+    "map.edit.loot-table.removed": {
+      "t": "Loot table <id> removed"
+    },
+    "map.edit.loot-table.saved": {
+      "t": "Loot table <id> saved"
+    },
+    "map.edit.max-instances": {
+      "t": "Most instances of <map>: <max>"
+    },
+    "map.edit.mob-profile.added": {
+      "t": "Mob profile <id> added"
+    },
+    "map.edit.mob-profile.pool": {
+      "t": "Mob profile <id>: pool"
+    },
+    "map.edit.mob-profile.removed": {
+      "t": "Mob profile <id> removed"
+    },
+    "map.edit.mob-profile.set": {
+      "t": "Mob profile <id>: <setting> <value>"
+    },
+    "map.edit.mob-spawn.changed": {
+      "t": "Mob spawn <id> changed"
+    },
+    "map.edit.mob-spawn.changed-many": {
+      "t": "<count> mob spawns changed"
+    },
+    "map.edit.mob-spawn.max-alive": {
+      "t": "Every mob spawn: at most <count> alive"
+    },
+    "map.edit.mob-spawn.placed": {
+      "t": "Mob spawn <id> placed"
+    },
+    "map.edit.mob-spawn.removed": {
+      "t": "Mob spawn <id> removed"
+    },
+    "map.edit.mob-spawn.removed-many": {
+      "t": "<count> mob spawns removed"
+    },
+    "map.edit.ore.changed": {
+      "t": "Ore <id> changed"
+    },
+    "map.edit.ore.changed-many": {
+      "t": "<count> ores changed"
+    },
+    "map.edit.ore.placed": {
+      "t": "Ore <id> placed"
+    },
+    "map.edit.ore.placed-many": {
+      "t": "<count> ores placed"
+    },
+    "map.edit.ore.removed": {
+      "t": "Ore <id> removed"
+    },
+    "map.edit.ore.removed-many": {
+      "t": "<count> ores removed"
+    },
+    "map.edit.region.drawn": {
+      "t": "Region <id> drawn"
+    },
+    "map.edit.region.extended": {
+      "t": "Region <id> extended"
+    },
+    "map.edit.region.priority": {
+      "t": "Region <id> priority <priority>"
+    },
+    "map.edit.region.removed": {
+      "t": "Region <id> removed"
+    },
+    "map.edit.region.renamed": {
+      "t": "Region <id> renamed"
+    },
+    "map.edit.region.reshaped": {
+      "t": "Region <id> reshaped"
+    },
+    "map.edit.rotation.in": {
+      "t": "<map> in rotation"
+    },
+    "map.edit.rotation.out": {
+      "t": "<map> out of rotation"
+    },
+    "map.edit.spawn.moved": {
+      "t": "Spawn <id> moved"
+    },
+    "map.edit.spawn.placed": {
+      "t": "Spawn <id> placed"
+    },
+    "map.edit.spawn.removed": {
+      "t": "Spawn <id> removed"
+    },
+    "map.loot-table.saved-stack": {
+      "t": "saved stack"
+    },
+    "map.references.container": {
+      "t": "container <id>"
+    },
+    "map.references.corpses": {
+      "t": "player corpses"
+    },
+    "map.references.loot-table": {
+      "t": "loot table <id>"
+    },
+    "map.references.mob-point": {
+      "t": "mob point <id>"
+    },
+    "map.references.mob-profile": {
+      "t": "mob profile <id>"
+    },
+    "map.references.more": {
+      "t": "<listed> and <count> more"
+    },
+    "map.references.placed-container": {
+      "t": "placed container <id>"
+    },
+    "mob.role.group.melee": {
+      "t": "Any melee weapon (<group>)"
+    },
+    "mob.role.group.other": {
+      "t": "Any  weapon (<group>)"
+    },
+    "mob.role.group.ranged": {
+      "t": "Any ranged weapon (<group>)"
+    },
+    "money.already-redeemed": {
+      "t": "Money » That note was already paid out. The copy is gone."
+    },
+    "money.failed": {
+      "t": "Money » The note could not be paid. You keep it."
+    },
+    "money.forged": {
+      "t": "Money » That note is not genuine."
+    },
+    "money.no-economy": {
+      "t": "Money » There is no economy for notes to pay into."
+    },
+    "money.redeem-in-raid": {
+      "t": "Carry it out first. Notes pay out outside a sector.",
+      "d": "actionbar"
+    },
+    "money.redeemed": {
+      "t": "Money » Paid <amount> into your balance."
+    },
+    "money.withdraw.cooldown": {
+      "t": "Money » Wait [<seconds>s] before the next note."
+    },
+    "money.withdraw.disabled": {
+      "t": "Money » Writing money notes is switched off."
+    },
+    "money.withdraw.done": {
+      "t": "Money » Wrote a note for <amount>."
+    },
+    "money.withdraw.in-raid": {
+      "t": "Money » Not inside a sector."
+    },
+    "money.withdraw.invalid": {
+      "t": "Money » <amount> is not an amount a note can carry."
+    },
+    "money.withdraw.no-item": {
+      "t": "Money » No note item is set up. See items/money.yml."
+    },
+    "money.withdraw.no-room": {
+      "t": "Money » Make room in your inventory first."
+    },
+    "money.withdraw.too-big": {
+      "t": "Money » A note is worth at most <max>."
+    },
+    "money.withdraw.too-poor": {
+      "t": "Money » You do not have <amount>."
+    },
+    "money.withdraw.too-small": {
+      "t": "Money » A note is worth at least <min>."
+    },
+    "network.raid-hold": {
+      "t": "You are in a raid. Extract or die before you leave."
+    },
+    "ore.wrong-tool": {
+      "t": "That takes the right tool.",
+      "d": "actionbar"
+    },
+    "ore.wrong-tool.gold": {
+      "t": "Gold ore takes an iron pickaxe or better."
+    },
+    "party.failed": {
+      "t": "Party » <reason>"
+    },
+    "party.failed.unknown": {
+      "t": "That did not work."
+    },
+    "party.invited": {
+      "t": "Party » You invited <player>."
+    },
+    "party.left": {
+      "t": "Party » You left the party."
+    },
+    "party.menu.candidate.click": {
+      "t": "Click to invite"
+    },
+    "party.menu.candidate.free": {
+      "t": "Free"
+    },
+    "party.menu.candidate.in-sector": {
+      "t": "In a sector"
+    },
+    "party.menu.declined": {
+      "t": "Party » Invitation turned down."
+    },
+    "party.menu.invite-prompt": {
+      "t": "Party » Type the survivor's name in chat."
+    },
+    "party.menu.invite.accept": {
+      "t": "Click to accept"
+    },
+    "party.menu.invite.decline": {
+      "t": "Shift-click to turn it down"
+    },
+    "party.menu.invite.expires": {
+      "t": "Expires in <seconds>s"
+    },
+    "party.menu.invite.squad": {
+      "t": "Squad <size>/<max>"
+    },
+    "party.menu.invites-off": {
+      "t": "Party » Squad invitations are off. Nobody can ask you in."
+    },
+    "party.menu.invites-on": {
+      "t": "Party » Squad invitations are on."
+    },
+    "party.menu.invites.closed": {
+      "t": "closed"
+    },
+    "party.menu.invites.open": {
+      "t": "open"
+    },
+    "party.menu.member.elsewhere": {
+      "t": "Elsewhere"
+    },
+    "party.menu.member.hand-over": {
+      "t": "Click to hand over the party"
+    },
+    "party.menu.member.here": {
+      "t": "Here"
+    },
+    "party.menu.member.leader": {
+      "t": "Party leader"
+    },
+    "party.menu.member.member": {
+      "t": "Member"
+    },
+    "party.menu.member.remove": {
+      "t": "Shift-click to remove them"
+    },
+    "party.menu.seat.ask": {
+      "t": "Click to ask someone in"
+    },
+    "party.menu.seat.empty": {
+      "t": "Empty seat"
+    },
+    "party.menu.seat.empty.closed": {
+      "t": "Empty seat"
+    },
+    "party.menu.seat.leader-asks": {
+      "t": "Only the leader asks people in"
+    },
+    "party.menu.seat.room": {
+      "t": "Room for one more survivor."
+    },
+    "party.menu.standing.alone": {
+      "t": "You are on your own"
+    },
+    "party.menu.standing.leader": {
+      "t": "You lead this squad"
+    },
+    "party.menu.standing.member": {
+      "t": "In <leader>'s squad"
+    },
+    "party.player-not-found": {
+      "t": "Party » <player> is not online."
+    },
+    "party.you-joined": {
+      "t": "Party » You joined <player>'s squad."
+    },
+    "profile.back": {
+      "t": "Back"
+    },
+    "profile.board.on-the-board": {
+      "t": "#<place> on the board"
+    },
+    "profile.board.plain.empty": {
+      "t": "Nobody is on this board yet."
+    },
+    "profile.board.plain.own": {
+      "t": "You: <value>, #<place>"
+    },
+    "profile.board.plain.own-unplaced": {
+      "t": "You: <value>, not in the top <size>"
+    },
+    "profile.board.plain.you-line": {
+      "t": "#<place> <name>: <value> (you)"
+    },
+    "profile.board.rebuilt-every": {
+      "t": "Rebuilt every <every>"
+    },
+    "profile.board.top": {
+      "t": "Top <size>"
+    },
+    "profile.board.top-updated": {
+      "t": "Top <size>, updated <updated>"
+    },
+    "profile.board.you": {
+      "t": "You"
+    },
+    "profile.boards.click-board": {
+      "t": "Click to see the board"
+    },
+    "profile.boards.empty": {
+      "t": "Nobody is on this board yet"
+    },
+    "profile.boards.led-by": {
+      "t": "Led by <name> with <value>"
+    },
+    "profile.boards.nobody": {
+      "t": "Nobody yet"
+    },
+    "profile.boards.none": {
+      "t": "No boards are kept."
+    },
+    "profile.boards.plain.head": {
+      "t": "Updated <updated>, rebuilt every <every>. Page <page> of <pages>."
+    },
+    "profile.boards.plain.head-unbuilt": {
+      "t": "Not built yet, rebuilt every <every>. Page <page> of <pages>."
+    },
+    "profile.boards.plain.nobody": {
+      "t": "<category>: nobody yet"
+    },
+    "profile.boards.rebuilt": {
+      "t": "Updated <updated>, rebuilt every <every>"
+    },
+    "profile.boards.rebuilt-unbuilt": {
+      "t": "Not built yet, rebuilt every <every>"
+    },
+    "profile.boards.title": {
+      "t": "Leaderboards"
+    },
+    "profile.boards.unknown-player": {
+      "t": "Unknown"
+    },
+    "profile.boards.where": {
+      "t": "Play / Record / Boards"
+    },
+    "profile.chest.click-board": {
+      "t": "Click for the board"
+    },
+    "profile.chest.click-see-board": {
+      "t": "Click to see the board"
+    },
+    "profile.chest.nobody": {
+      "t": "Nobody yet"
+    },
+    "profile.chest.rank": {
+      "t": "Rank #<place>"
+    },
+    "profile.chest.top": {
+      "t": "Top <name> - <value>"
+    },
+    "profile.chest.unranked": {
+      "t": "Rank #0 (unranked)"
+    },
+    "profile.chest.you-have": {
+      "t": "You have <value>"
+    },
+    "profile.page.next": {
+      "t": "Next page >"
+    },
+    "profile.page.previous": {
+      "t": "< Previous page"
+    },
+    "profile.record.about": {
+      "t": "Played <played>"
+    },
+    "profile.record.about-sectors": {
+      "t": "Played <played>, <sectors> in sectors"
+    },
+    "profile.record.best-place": {
+      "t": "Best place"
+    },
+    "profile.record.click-board": {
+      "t": "Click for the board"
+    },
+    "profile.record.figure.deaths": {
+      "t": "Deaths"
+    },
+    "profile.record.figure.extracts": {
+      "t": "Extracts"
+    },
+    "profile.record.figure.kd": {
+      "t": "K/D"
+    },
+    "profile.record.figure.kills": {
+      "t": "Kills"
+    },
+    "profile.record.figure.raids": {
+      "t": "Raids"
+    },
+    "profile.record.figure.survived": {
+      "t": "Survived"
+    },
+    "profile.record.not-in-top": {
+      "t": "Not in the top <size>"
+    },
+    "profile.record.nothing": {
+      "t": "Nothing is counted yet."
+    },
+    "profile.record.place-of-top": {
+      "t": "#<place> of the top <size>"
+    },
+    "profile.record.plain.best": {
+      "t": "Best place <place>"
+    },
+    "profile.record.plain.page": {
+      "t": "Page <page> of <pages>. Pick one for its board."
+    },
+    "profile.record.plain.title": {
+      "t": "<name>'s record"
+    },
+    "profile.record.title": {
+      "t": "Your record"
+    },
+    "profile.record.where": {
+      "t": "Play / Record"
+    },
+    "profile.record.you-have": {
+      "t": "You have <value>"
+    },
+    "profile.time.hours-ago": {
+      "t": "<count> h ago"
+    },
+    "profile.time.just-now": {
+      "t": "just now"
+    },
+    "profile.time.minutes": {
+      "t": "<count> min"
+    },
+    "profile.time.minutes-ago": {
+      "t": "<count> min ago"
+    },
+    "profile.time.seconds": {
+      "t": "<count> s"
+    },
+    "profile.wipe.on-the-network": {
+      "t": "Wipes are the network's now: /wipe husk shows the plan (what is reset, how many rows) and a code to confirm it; /wipe husk player <name> wipes one player. Needs cubeclash.wipe."
+    },
+    "profile.wipe.part.cash": {
+      "t": "Husk money (<currency>), back to the starting balance"
+    },
+    "profile.wipe.part.hideouts": {
+      "t": "hideouts and their stash: slot, module levels, station jobs and wear, locker contents"
+    },
+    "profile.wipe.part.inventories": {
+      "t": "what players carry on Husk servers (inventory, ender chest, levels) and what stand-ins hold for them"
+    },
+    "profile.wipe.part.profiles": {
+      "t": "each profile starts new: kills, deaths, extracts, quests, trader levels, cooldowns, Husk settings"
+    },
+    "profile.wipe.part.raid-history": {
+      "t": "every raid and raid event on record"
+    },
+    "profile.wipe.part.traders": {
+      "t": "trader stock bought since the last restock; every trader restocks"
+    },
+    "prone.airborne": {
+      "t": "Get your feet on solid ground first.",
+      "d": "actionbar"
+    },
+    "prone.down": {
+      "t": "▼ Prone - jump or use it again to get up",
+      "d": "actionbar"
+    },
+    "prone.moving": {
+      "t": "Stand still to go prone.",
+      "d": "actionbar"
+    },
+    "prone.no-room": {
+      "t": "No room to stand up here.",
+      "d": "actionbar"
+    },
+    "prone.status": {
+      "t": "▼ Prone - you take double damage",
+      "d": "actionbar"
+    },
+    "prone.up": {
+      "t": "▲ Standing",
+      "d": "actionbar"
+    },
+    "quest.accepted": {
+      "t": "Quest » Taken on <quest>."
+    },
+    "quest.already-active": {
+      "t": "Quest » You are already on <quest>."
+    },
+    "quest.already-done": {
+      "t": "Quest » <quest> is done already."
+    },
+    "quest.complete": {
+      "t": "Quest » Quest complete - <quest>",
+      "d": "chat"
+    },
+    "quest.complete.subtitle": {
+      "t": "<quest>"
+    },
+    "quest.editor.mob-prompt": {
+      "t": "Quest » Type the mob id in chat, like zombie."
+    },
+    "quest.editor.region-prompt": {
+      "t": "Quest » Type the region id in chat."
+    },
+    "quest.given": {
+      "t": "Quest » <player> is now on <quest>."
+    },
+    "quest.hand-in.box.empty": {
+      "t": "Put in what the quest wants first."
+    },
+    "quest.hand-in.box.hint": {
+      "t": "Put in what you give"
+    },
+    "quest.hand-in.cancel": {
+      "t": "Take it all back"
+    },
+    "quest.hand-in.cancel.lore": {
+      "t": "Closes the box; everything in it comes back."
+    },
+    "quest.hand-in.confirm": {
+      "t": "Hand in"
+    },
+    "quest.hand-in.confirm.lore-1": {
+      "t": "The trader takes what the quest still needs."
+    },
+    "quest.hand-in.confirm.lore-2": {
+      "t": "Anything else comes back to you."
+    },
+    "quest.hand-in.heading": {
+      "t": "Hand in: <quest>"
+    },
+    "quest.hand-in.info": {
+      "t": "What the quest wants"
+    },
+    "quest.hand-in.info.enough": {
+      "t": "<objective> [<offered>/<left>]"
+    },
+    "quest.hand-in.info.header": {
+      "t": "Put in what you want to give:"
+    },
+    "quest.hand-in.info.nothing-left": {
+      "t": "Nothing left to hand in."
+    },
+    "quest.hand-in.info.short": {
+      "t": "<objective> [<offered>/<left>]"
+    },
+    "quest.handed-in": {
+      "t": "Quest » Handed in for <quest>. The rest is still open."
+    },
+    "quest.list.header": {
+      "t": "Quest » Quests (<count>)"
+    },
+    "quest.list.line": {
+      "t": "  ↳ <id> <quest> [<objectives> objectives]"
+    },
+    "quest.log.daily": {
+      "t": "Daily"
+    },
+    "quest.log.days-hours": {
+      "t": "<days>d <hours>h"
+    },
+    "quest.log.empty": {
+      "t": "No quests running"
+    },
+    "quest.log.empty.about": {
+      "t": "Traders hand them out"
+    },
+    "quest.log.empty.how": {
+      "t": "Talk to the traders in the Trader Hall to take a quest on. Today's and this week's quests start on their own."
+    },
+    "quest.log.finish.bring": {
+      "t": "Bring the items to <from>."
+    },
+    "quest.log.finish.by-itself": {
+      "t": "Finishes by itself once every goal is done."
+    },
+    "quest.log.finish.done": {
+      "t": "Done."
+    },
+    "quest.log.finish.go-back": {
+      "t": "Then go back to <from>."
+    },
+    "quest.log.finish.ready": {
+      "t": "Ready: go back to <from> to finish it."
+    },
+    "quest.log.gives": {
+      "t": "Gives"
+    },
+    "quest.log.heading": {
+      "t": "Quests"
+    },
+    "quest.log.periodic.done": {
+      "t": "Done"
+    },
+    "quest.log.periodic.done.about": {
+      "t": "Done. A new one comes when this one resets."
+    },
+    "quest.log.periodic.none": {
+      "t": "None today"
+    },
+    "quest.log.periodic.none.about": {
+      "t": "No quest yet. One comes when this one resets."
+    },
+    "quest.log.periodic.off": {
+      "t": "Off for now"
+    },
+    "quest.log.periodic.off.daily": {
+      "t": "There is no daily quest at the moment."
+    },
+    "quest.log.periodic.off.weekly": {
+      "t": "There is no weekly quest at the moment."
+    },
+    "quest.log.random": {
+      "t": "+<count> random"
+    },
+    "quest.log.ready": {
+      "t": "Ready"
+    },
+    "quest.log.resets": {
+      "t": "Changes in <time>"
+    },
+    "quest.log.running.one": {
+      "t": "<count> quest running"
+    },
+    "quest.log.running.other": {
+      "t": "<count> quests running"
+    },
+    "quest.log.tab.active": {
+      "t": "Active"
+    },
+    "quest.log.tab.periodic": {
+      "t": "Daily & weekly"
+    },
+    "quest.log.weekly": {
+      "t": "Weekly"
+    },
+    "quest.log.where": {
+      "t": "Quest log"
+    },
+    "quest.menu.action.complete": {
+      "t": "Click to complete quest."
+    },
+    "quest.menu.action.finish-first": {
+      "t": "Finish the objectives, then click to complete quest."
+    },
+    "quest.menu.action.hand-in": {
+      "t": "Click to hand items in."
+    },
+    "quest.menu.done-for-now": {
+      "t": "Done for now"
+    },
+    "quest.menu.none": {
+      "t": "none"
+    },
+    "quest.menu.objective.done": {
+      "t": "<objective> [<current>/<target>]"
+    },
+    "quest.menu.objective.open": {
+      "t": "<objective> [<current>/<target>]"
+    },
+    "quest.missing": {
+      "t": "Quest » You need <need> x <item>, you carry <have>."
+    },
+    "quest.none-left": {
+      "t": "Quest » This trader has nothing more for you right now."
+    },
+    "quest.not-next": {
+      "t": "Quest » <quest> comes later; finish the earlier ones first."
+    },
+    "quest.nothing-active": {
+      "t": "Quest » You have no quest on for this trader."
+    },
+    "quest.nothing-fits": {
+      "t": "Nothing in the box counts for this quest.",
+      "d": "actionbar"
+    },
+    "quest.objective-reset": {
+      "t": "<quest> - progress lost, start that objective over"
+    },
+    "quest.objective.any": {
+      "t": "any <thing>"
+    },
+    "quest.objective.anything": {
+      "t": "anything"
+    },
+    "quest.objective.collect": {
+      "t": "Bring <subject>"
+    },
+    "quest.objective.collect-fir": {
+      "t": "Bring <subject> found in raid"
+    },
+    "quest.objective.craft": {
+      "t": "Craft <subject>"
+    },
+    "quest.objective.enchant-any": {
+      "t": "any enchantment <level>"
+    },
+    "quest.objective.except": {
+      "t": "<wanted> except <except>"
+    },
+    "quest.objective.extract": {
+      "t": "Extract<how><where>"
+    },
+    "quest.objective.how.airborne": {
+      "t": " while <blocks>+ blocks in the air"
+    },
+    "quest.objective.how.build-limit": {
+      "t": " at the build limit"
+    },
+    "quest.objective.how.direct-hit": {
+      "t": " with a gadget that hits them directly"
+    },
+    "quest.objective.how.distance-max": {
+      "t": " from within <blocks> blocks"
+    },
+    "quest.objective.how.distance-min": {
+      "t": " from <blocks>+ blocks away"
+    },
+    "quest.objective.how.distinct": {
+      "t": ", each one different"
+    },
+    "quest.objective.how.effect": {
+      "t": " under <effects>"
+    },
+    "quest.objective.how.enchant": {
+      "t": " enchanted with <enchants> or higher"
+    },
+    "quest.objective.how.fallen": {
+      "t": " after falling <blocks>+ blocks"
+    },
+    "quest.objective.how.headshot": {
+      "t": " with a headshot"
+    },
+    "quest.objective.how.killer-outside": {
+      "t": " from outside <regions>"
+    },
+    "quest.objective.how.mob-tier": {
+      "t": " of tier <tier> or higher"
+    },
+    "quest.objective.how.naked": {
+      "t": " wearing no armor"
+    },
+    "quest.objective.how.offhand": {
+      "t": " holding <items> in your offhand"
+    },
+    "quest.objective.how.one-hit": {
+      "t": " in one hit"
+    },
+    "quest.objective.how.projectile": {
+      "t": " shot or thrown as <items>"
+    },
+    "quest.objective.how.prone": {
+      "t": " while prone"
+    },
+    "quest.objective.how.target-wearing": {
+      "t": " wearing <items>"
+    },
+    "quest.objective.how.thrown": {
+      "t": " within <seconds>s of throwing <item>"
+    },
+    "quest.objective.how.victim-in-extract": {
+      "t": " standing in an extract"
+    },
+    "quest.objective.how.weapon": {
+      "t": " with <items>"
+    },
+    "quest.objective.how.wearing": {
+      "t": " while you wear <items>"
+    },
+    "quest.objective.how.with-enemy": {
+      "t": " beside a survivor of another party"
+    },
+    "quest.objective.how.zipline": {
+      "t": " while riding a zipline"
+    },
+    "quest.objective.kill-mob": {
+      "t": "Kill <subject><how><where>"
+    },
+    "quest.objective.kill-monsters": {
+      "t": "Kill monsters<how><where>"
+    },
+    "quest.objective.kill-players": {
+      "t": "Kill players<how><where>"
+    },
+    "quest.objective.kill-scavengers": {
+      "t": "Kill scavengers<how><where>"
+    },
+    "quest.objective.kill-survivors": {
+      "t": "Kill survivors<how><where>"
+    },
+    "quest.objective.list.and": {
+      "t": " and "
+    },
+    "quest.objective.list.comma": {
+      "t": ", "
+    },
+    "quest.objective.list.or": {
+      "t": " or "
+    },
+    "quest.objective.loot-containers": {
+      "t": "Open containers<where>"
+    },
+    "quest.objective.mine": {
+      "t": "Mine <subject><where>"
+    },
+    "quest.objective.or-better": {
+      "t": "<tier> or better"
+    },
+    "quest.objective.plant": {
+      "t": "Plant <subject><where>"
+    },
+    "quest.objective.potion": {
+      "t": "<item> of <potion>"
+    },
+    "quest.objective.potion-type": {
+      "t": "<potion> potion"
+    },
+    "quest.objective.recycle": {
+      "t": "Recycle <subject> at Trashy"
+    },
+    "quest.objective.reset.damage": {
+      "t": " without taking damage"
+    },
+    "quest.objective.reset.death": {
+      "t": " without dying"
+    },
+    "quest.objective.reset.kill": {
+      "t": " without killing a survivor"
+    },
+    "quest.objective.reset.raid": {
+      "t": " in a single raid"
+    },
+    "quest.objective.smelt": {
+      "t": "Smelt <subject>"
+    },
+    "quest.objective.survive": {
+      "t": "Survive seconds<where>"
+    },
+    "quest.objective.unlock": {
+      "t": "Unlock something locked<where>"
+    },
+    "quest.objective.visit": {
+      "t": "Visit<where>"
+    },
+    "quest.objective.where": {
+      "t": " in <map>"
+    },
+    "quest.objective.where-region": {
+      "t": " in <map>/<region>"
+    },
+    "quest.pending": {
+      "t": "<quest> - extract to keep it",
+      "d": "actionbar"
+    },
+    "quest.potion.extended": {
+      "t": "<potion> (extended)"
+    },
+    "quest.potion.harming": {
+      "t": "instant damage"
+    },
+    "quest.potion.healing": {
+      "t": "instant health"
+    },
+    "quest.potion.leaping": {
+      "t": "jump boost"
+    },
+    "quest.potion.level-1": {
+      "t": "<effect> I"
+    },
+    "quest.potion.level-2": {
+      "t": "<effect> II"
+    },
+    "quest.potion.swiftness": {
+      "t": "speed"
+    },
+    "quest.progress": {
+      "t": "<quest> [<current>/<target>]",
+      "d": "actionbar"
+    },
+    "quest.ready": {
+      "t": "Quest » <quest> is ready - hand it in to <trader>",
+      "d": "chat"
+    },
+    "quest.ready.subtitle": {
+      "t": "<quest> is ready - hand it in to <trader>"
+    },
+    "quest.reloaded": {
+      "t": "Quest » Reloaded <count> quest file(s)."
+    },
+    "quest.reset": {
+      "t": "Quest » Reset <quest> for <player>."
+    },
+    "quest.reset.everything": {
+      "t": "everything"
+    },
+    "quest.rewarded": {
+      "t": "Quest » Rewards: $<cash>, <items>."
+    },
+    "quest.rewarded.item": {
+      "t": "<count> x <item>"
+    },
+    "quest.rewarded.separator": {
+      "t": ", "
+    },
+    "quest.unknown": {
+      "t": "Quest » No quest called <id>."
+    },
+    "queue.already": {
+      "t": "Queue » You are already queued. Run /queue again to leave."
+    },
+    "queue.bar.soon": {
+      "t": "soon"
+    },
+    "queue.closed": {
+      "t": "Queue » The queue is closed right now. No new raids until it reopens."
+    },
+    "queue.closed-out": {
+      "t": "Queue » The queue was closed, so you are out of it. Queue again once it reopens."
+    },
+    "queue.dropped-not-ready": {
+      "t": "Queue » Out of the queue: a hotbar in your group no longer fits the raid layout. Fix it and queue again."
+    },
+    "queue.eta.minutes": {
+      "t": "<minutes>m"
+    },
+    "queue.eta.minutes-seconds": {
+      "t": "<minutes>m <seconds>s"
+    },
+    "queue.eta.seconds": {
+      "t": "<seconds>s"
+    },
+    "queue.eta.unknown": {
+      "t": "?"
+    },
+    "queue.failed": {
+      "t": "Queue » The raid could not start. You keep your place in the queue."
+    },
+    "queue.found-loading": {
+      "t": "Loading your raid<dots>",
+      "d": "actionbar"
+    },
+    "queue.halls.click-to-go": {
+      "t": "Click to go"
+    },
+    "queue.halls.heading": {
+      "t": "Halls"
+    },
+    "queue.halls.none-open": {
+      "t": "No hall is open right now."
+    },
+    "queue.halls.where": {
+      "t": "Play / Halls"
+    },
+    "queue.hotbar-not-ready": {
+      "t": "Queue » Your hotbar does not fit the raid layout: <slots>. Move those items and queue again."
+    },
+    "queue.hub.contracts": {
+      "t": "Contracts"
+    },
+    "queue.hub.contracts.about": {
+      "t": "Trader jobs"
+    },
+    "queue.hub.contracts.running": {
+      "t": "<count> running"
+    },
+    "queue.hub.gear": {
+      "t": "Go in with your own gear."
+    },
+    "queue.hub.halls": {
+      "t": "Halls"
+    },
+    "queue.hub.halls.about": {
+      "t": "Trade between runs"
+    },
+    "queue.hub.halls.none-open": {
+      "t": "No hall is open"
+    },
+    "queue.hub.heading": {
+      "t": "Play"
+    },
+    "queue.hub.party": {
+      "t": "Party"
+    },
+    "queue.hub.party.about": {
+      "t": "Deploy together"
+    },
+    "queue.hub.party.size": {
+      "t": "<size>/<max>"
+    },
+    "queue.hub.pick-sector": {
+      "t": "Pick a sector"
+    },
+    "queue.hub.place-label": {
+      "t": "<name> - <about>"
+    },
+    "queue.hub.raid": {
+      "t": "Raid"
+    },
+    "queue.hub.raid-label": {
+      "t": "Raid - pick a sector"
+    },
+    "queue.hub.record": {
+      "t": "Your record"
+    },
+    "queue.hub.record.about": {
+      "t": "K/D <kd>, <extracts> extracts"
+    },
+    "queue.hub.scavenger": {
+      "t": "Scavenger"
+    },
+    "queue.hub.scavenger.about": {
+      "t": "Play as a mob"
+    },
+    "queue.hub.scavenger.cooling": {
+      "t": "Cooling down"
+    },
+    "queue.hub.scavenger.ready": {
+      "t": "Ready"
+    },
+    "queue.hub.status": {
+      "t": "<live> live"
+    },
+    "queue.hub.upgrades": {
+      "t": "Upgrades"
+    },
+    "queue.hub.upgrades.about": {
+      "t": "Build your hideout"
+    },
+    "queue.hub.upgrades.no-hideout": {
+      "t": "No hideout yet"
+    },
+    "queue.hub.where": {
+      "t": "Husk"
+    },
+    "queue.in-raid": {
+      "t": "Queue » You are in a raid. Extract or die."
+    },
+    "queue.joined": {
+      "t": "Queue » Queued for <map>."
+    },
+    "queue.left": {
+      "t": "Queue » You left the queue."
+    },
+    "queue.left-behind": {
+      "t": "Queue » Queued without <players>: they are still in a raid."
+    },
+    "queue.level-too-low": {
+      "t": "Queue » <map> needs level <level>. You are level <current>."
+    },
+    "queue.map-closed": {
+      "t": "Queue » <map> is closed right now."
+    },
+    "queue.maps.lore.click": {
+      "t": "Click to queue"
+    },
+    "queue.maps.lore.join-window": {
+      "t": "Scavengers may join for <minutes>m after the start"
+    },
+    "queue.maps.lore.live": {
+      "t": "Sectors live <live>"
+    },
+    "queue.maps.lore.live-of": {
+      "t": "Sectors live <live>/<max>"
+    },
+    "queue.maps.lore.next-opens": {
+      "t": "Next opens in about <eta>"
+    },
+    "queue.maps.lore.queued": {
+      "t": "Survivors queued <count>"
+    },
+    "queue.maps.lore.spin": {
+      "t": "Click to spin the wheel"
+    },
+    "queue.maps.lore.takes": {
+      "t": "Takes <min>-<max>"
+    },
+    "queue.maps.lore.takes-groups": {
+      "t": "Takes <groups> groups (solo, duo or trio)"
+    },
+    "queue.maps.wait-off": {
+      "t": "off"
+    },
+    "queue.maps.wait-on": {
+      "t": "on"
+    },
+    "queue.mode.ready": {
+      "t": "ready"
+    },
+    "queue.no-maps": {
+      "t": "Queue » No sector is open yet."
+    },
+    "queue.no-sectors": {
+      "t": "Queue » No sector is open yet. Ask an admin to publish a map."
+    },
+    "queue.not-queued": {
+      "t": "Queue » You are not queued."
+    },
+    "queue.only-leader": {
+      "t": "Queue » Only the party leader can queue the party."
+    },
+    "queue.party-left": {
+      "t": "Queue » Out of the queue: your party changed, or a member went offline or into a raid. The leader can queue again."
+    },
+    "queue.party-level-too-low": {
+      "t": "Queue » <map> needs level <level>. Not there yet: <players>"
+    },
+    "queue.party-not-ready": {
+      "t": "Queue » Not everyone in your party has their hotbar ready yet."
+    },
+    "queue.party-too-big": {
+      "t": "Queue » Your party is too big for that sector. At most <size>."
+    },
+    "queue.rows-not-ready": {
+      "t": "Queue » You are carrying more than fits in a raid. Only the top <rows> inventory row(s) come with you, more with a backpack. Store the rest and queue again."
+    },
+    "queue.sectors.all-running": {
+      "t": "Every sector is running. The next opens in about <eta>."
+    },
+    "queue.sectors.live": {
+      "t": "<count> live"
+    },
+    "queue.sectors.none-open": {
+      "t": "No sector is open right now."
+    },
+    "queue.sectors.queued": {
+      "t": "<count> queued"
+    },
+    "queue.sectors.raid": {
+      "t": "Raid"
+    },
+    "queue.sectors.raid.action": {
+      "t": "Queue"
+    },
+    "queue.sectors.scavenger": {
+      "t": "Scavenger"
+    },
+    "queue.sectors.scavenger.action": {
+      "t": "Spin the wheel"
+    },
+    "queue.sectors.stat.join-window": {
+      "t": "Join in the first"
+    },
+    "queue.sectors.stat.live": {
+      "t": "Sectors live"
+    },
+    "queue.sectors.stat.queued": {
+      "t": "Survivors queued"
+    },
+    "queue.sectors.stat.takes": {
+      "t": "Takes"
+    },
+    "queue.sectors.stat.takes.groups": {
+      "t": "<groups> groups"
+    },
+    "queue.sectors.stat.takes.players": {
+      "t": "<min>-<max> players"
+    },
+    "queue.sectors.wait-fuller": {
+      "t": "Wait for a fuller sector"
+    },
+    "queue.sectors.where": {
+      "t": "Play / Sectors"
+    },
+    "queue.settings.section": {
+      "t": "Raids"
+    },
+    "queue.settings.wait-fuller.about": {
+      "t": "Your raids hold out for more teams before they start"
+    },
+    "queue.status.chest.balancing": {
+      "t": "every sector live, about <eta>"
+    },
+    "queue.status.chest.not-queued": {
+      "t": "not queued"
+    },
+    "queue.status.chest.starting": {
+      "t": "starting in <seconds>s"
+    },
+    "queue.status.chest.waiting": {
+      "t": "waiting for survivors"
+    },
+    "queue.status.estimated": {
+      "t": "Estimated"
+    },
+    "queue.status.every-sector-live": {
+      "t": "Every sector live"
+    },
+    "queue.status.heading": {
+      "t": "Queue"
+    },
+    "queue.status.in-queue": {
+      "t": "In the queue"
+    },
+    "queue.status.leave": {
+      "t": "Leave the queue"
+    },
+    "queue.status.not-queued": {
+      "t": "Not queued"
+    },
+    "queue.status.position": {
+      "t": "Position"
+    },
+    "queue.status.starting": {
+      "t": "Starting in <seconds>s"
+    },
+    "queue.status.state": {
+      "t": "Status"
+    },
+    "queue.status.waiting": {
+      "t": "Waiting for survivors"
+    },
+    "queue.status.where": {
+      "t": "Play"
+    },
+    "queue.too-long": {
+      "t": "Queue » Every <map> sector is full and the wait is over <max>. Try another sector."
+    },
+    "queue.unknown-map": {
+      "t": "Queue » No sector named <map>."
+    },
+    "queue.wait-larger-off": {
+      "t": "Queue » Not waiting for larger queues. Your raids start with whoever is queued."
+    },
+    "queue.wait-larger-on": {
+      "t": "Queue » Waiting for larger queues. Your raids wait for 5 teams, at most 3 minutes."
+    },
+    "raid.away.back": {
+      "t": "Raid » You are back in the raid. You pick up where your stand-in stood."
+    },
+    "raid.away.killed": {
+      "t": "Raid » Your stand-in was killed while you were away. <cause>"
+    },
+    "raid.away.missing": {
+      "t": "Raid » The raid ended while you were away. Missing in action; your gear stayed behind."
+    },
+    "raid.command-blocked": {
+      "t": "Raid » Not in a sector. Allowed here: <commands>."
+    },
+    "raid.countdown": {
+      "t": "<seconds>s until the sector opens",
+      "d": "actionbar"
+    },
+    "raid.denied.break": {
+      "t": "No breaking here.",
+      "d": "actionbar"
+    },
+    "raid.denied.bucket": {
+      "t": "The liquids stay where they are.",
+      "d": "actionbar"
+    },
+    "raid.denied.drop": {
+      "t": "Nothing gets dropped here.",
+      "d": "actionbar"
+    },
+    "raid.denied.entity": {
+      "t": "Leave it be.",
+      "d": "actionbar"
+    },
+    "raid.denied.fire": {
+      "t": "No fire in the sector.",
+      "d": "actionbar"
+    },
+    "raid.denied.hit": {
+      "t": "No hitting that here.",
+      "d": "actionbar"
+    },
+    "raid.denied.interact": {
+      "t": "That stays as it is.",
+      "d": "actionbar"
+    },
+    "raid.denied.item": {
+      "t": "That is not usable here.",
+      "d": "actionbar"
+    },
+    "raid.denied.place": {
+      "t": "No building here.",
+      "d": "actionbar"
+    },
+    "raid.denied.sleep": {
+      "t": "No sleeping in a sector.",
+      "d": "actionbar"
+    },
+    "raid.died": {
+      "t": "Raid » You died in the raid. Your gear stays behind."
+    },
+    "raid.door.locked": {
+      "t": "Locked. Needs <key>.",
+      "d": "actionbar"
+    },
+    "raid.door.party-only": {
+      "t": "Locked. Another party holds the key to this one.",
+      "d": "actionbar"
+    },
+    "raid.door.unlocked": {
+      "t": "Unlocked with <key>.",
+      "d": "actionbar"
+    },
+    "raid.door.unlocked-party": {
+      "t": "Unlocked <door> for your party.",
+      "d": "actionbar"
+    },
+    "raid.ended": {
+      "t": "Raid » The raid is over (<reason>). Heading home."
+    },
+    "raid.extracted": {
+      "t": "Raid » You extracted. Heading home."
+    },
+    "raid.final-bar": {
+      "t": "Extract or die <seconds>s"
+    },
+    "raid.final-countdown": {
+      "t": "<seconds>s to extract or die",
+      "d": "actionbar"
+    },
+    "raid.final-countdown-last": {
+      "t": "<seconds>",
+      "d": "title"
+    },
+    "raid.final-countdown-last.subtitle": {
+      "t": "Extract or die!"
+    },
+    "raid.final-warning": {
+      "t": "Raid » One minute left. Extract within <seconds>s or die!",
+      "d": "chat"
+    },
+    "raid.final-warning.subtitle": {
+      "t": "Extract within <seconds>s or die!"
+    },
+    "raid.final-warning.title": {
+      "t": "EXTRACT NOW"
+    },
+    "raid.found-in-raid.lost-stacking": {
+      "t": "Raid » You stacked a found in raid item with a non-found in raid item, so the stack lost the tag."
+    },
+    "raid.gear-penalty.charged": {
+      "t": "Raid » You died with under $<under> of gear: $<amount> was taken."
+    },
+    "raid.gear-penalty.warning": {
+      "t": "Raid » You brought under $<under> of gear: dying this raid costs $<costs>."
+    },
+    "raid.not-in-raid": {
+      "t": "Raid » You are not in a raid."
+    },
+    "raid.ore.none": {
+      "t": "none"
+    },
+    "raid.ore.noun": {
+      "t": "placed ores"
+    },
+    "raid.ore.state.depleted": {
+      "t": "depleted"
+    },
+    "raid.ore.state.standing": {
+      "t": "standing"
+    },
+    "raid.ore.state.template": {
+      "t": "template"
+    },
+    "raid.ore.wand.left": {
+      "t": "Left click a pile: its ores are removed."
+    },
+    "raid.ore.wand.name": {
+      "t": "Pile wand: <ore>"
+    },
+    "raid.ore.wand.right": {
+      "t": "Right click a pile: every block of it becomes <ore>."
+    },
+    "raid.playground.died": {
+      "t": "Raid » You died in the playground. You keep what you carried."
+    },
+    "raid.playground.empty": {
+      "t": "Raid » Nobody is in the playground, so there is nothing to place again."
+    },
+    "raid.playground.entered": {
+      "t": "Raid » You are in the playground. Every raid item works here. Your inventory goes back to what it is now when you leave, so nothing found here leaves. /raid playground leave takes you home."
+    },
+    "raid.playground.failed": {
+      "t": "Raid » The playground world <world> could not be opened."
+    },
+    "raid.playground.left": {
+      "t": "Raid » Left the playground. Heading home."
+    },
+    "raid.playground.not-in": {
+      "t": "Raid » You are not in the playground."
+    },
+    "raid.playground.not-kept": {
+      "t": "Raid » Your inventory could not be kept safe, so the playground stays off for you. See the console."
+    },
+    "raid.playground.not-restored": {
+      "t": "Raid » Your inventory from before the playground could not be put back. It is still on disk; see the console."
+    },
+    "raid.playground.refreshed": {
+      "t": "Raid » Playground containers, bodies and ores placed again."
+    },
+    "raid.playground.reward-skipped": {
+      "t": "Raid » A real raid would run <command> here."
+    },
+    "raid.reasons.admin": {
+      "t": "called off"
+    },
+    "raid.reasons.empty": {
+      "t": "everyone is out"
+    },
+    "raid.reasons.shutdown": {
+      "t": "sector going down"
+    },
+    "raid.reasons.timeout": {
+      "t": "time ran out"
+    },
+    "raid.restart.kept": {
+      "t": "Raid » Your raid ended when our server restarted. It counts as an extraction: you kept everything you carried."
+    },
+    "raid.started": {
+      "t": "Raid » Raid <id> has started on <map>. Extract or die."
+    },
+    "raid.survivors-gone": {
+      "t": "Raid » The last survivor is gone. The sector closes in <time>.",
+      "d": "chat"
+    },
+    "raid.time-left": {
+      "t": "Raid » <time> left in the sector.",
+      "d": "chat"
+    },
+    "raid.worlds.header": {
+      "t": "Raid » Worlds (<count>)"
+    },
+    "raid.worlds.in-raid": {
+      "t": "Raid » You are in a raid. Extract or die first."
+    },
+    "raid.worlds.info.border": {
+      "t": "<size> at <x> <z>"
+    },
+    "raid.worlds.info.header": {
+      "t": "Raid » World <world> [<kind>]"
+    },
+    "raid.worlds.info.label.border": {
+      "t": "Border"
+    },
+    "raid.worlds.info.label.chunks": {
+      "t": "Chunks"
+    },
+    "raid.worlds.info.label.entities": {
+      "t": "Entities"
+    },
+    "raid.worlds.info.label.extracts": {
+      "t": "Extracts open"
+    },
+    "raid.worlds.info.label.map-item": {
+      "t": "Map item"
+    },
+    "raid.worlds.info.label.players": {
+      "t": "Players"
+    },
+    "raid.worlds.info.label.raid": {
+      "t": "Raid"
+    },
+    "raid.worlds.info.label.running": {
+      "t": "Running"
+    },
+    "raid.worlds.info.label.saving": {
+      "t": "Saving"
+    },
+    "raid.worlds.info.label.state": {
+      "t": "State"
+    },
+    "raid.worlds.info.label.time": {
+      "t": "Time"
+    },
+    "raid.worlds.info.line": {
+      "t": "  ↳ <label> <value>"
+    },
+    "raid.worlds.info.map-item.no-map": {
+      "t": "no map"
+    },
+    "raid.worlds.info.map-item.off": {
+      "t": "off in map.yml"
+    },
+    "raid.worlds.info.map-item.on": {
+      "t": "on, hotbar slot <slot>"
+    },
+    "raid.worlds.info.minutes": {
+      "t": "<minutes>m"
+    },
+    "raid.worlds.info.nobody": {
+      "t": "nobody"
+    },
+    "raid.worlds.info.off": {
+      "t": "off"
+    },
+    "raid.worlds.info.on": {
+      "t": "on"
+    },
+    "raid.worlds.info.raid": {
+      "t": "#<id> on <map> (snapshot <snapshot>)"
+    },
+    "raid.worlds.kind.hall": {
+      "t": "hall <hall>"
+    },
+    "raid.worlds.kind.hall-template": {
+      "t": "hall template of <hall>"
+    },
+    "raid.worlds.kind.hideout": {
+      "t": "hideout"
+    },
+    "raid.worlds.kind.hub": {
+      "t": "hub"
+    },
+    "raid.worlds.kind.map-template": {
+      "t": "map template of <map>"
+    },
+    "raid.worlds.kind.other": {
+      "t": "not Husk's"
+    },
+    "raid.worlds.kind.pooled": {
+      "t": "raid copy of <map>, waiting in the pool"
+    },
+    "raid.worlds.kind.raid": {
+      "t": "raid <map> #<id>, <players> inside"
+    },
+    "raid.worlds.line": {
+      "t": "  ↳ <world> [<kind>] <players> here, <chunks> chunks, <entities> entities"
+    },
+    "raid.worlds.teleported": {
+      "t": "Raid » Standing in <world> [<kind>]"
+    },
+    "raid.worlds.unknown": {
+      "t": "Raid » No world called <world> is loaded."
+    },
+    "raid.zone.countdown": {
+      "t": "<zone>: <seconds>s"
+    },
+    "raid.zone.entered": {
+      "t": "Raid » Extracting at <zone> in <seconds>s. Stay inside."
+    },
+    "raid.zone.extracting": {
+      "t": "Raid » Already extracting at <zone>. <seconds>s left."
+    },
+    "raid.zone.item-lost": {
+      "t": "Raid » Extraction cancelled. You no longer carry <item>."
+    },
+    "raid.zone.left": {
+      "t": "Raid » Extraction cancelled. You left <zone>."
+    },
+    "raid.zone.needs-item": {
+      "t": "Raid » <zone> needs <item> to get out. Carry it in your inventory."
+    },
+    "raid.zone.none": {
+      "t": "Raid » No extraction zone here. Nearest: <zone>, <distance> blocks away."
+    },
+    "raid.zone.not-yours": {
+      "t": "Raid » <zone> is not one of your ways out this raid. Yours: <yours>"
+    },
+    "raid.zone.team-elsewhere": {
+      "t": "Raid » Your squad is extracting at <zone>. Use the same one."
+    },
+    "scavenger.briefing.ability": {
+      "t": "  • <ability>"
+    },
+    "scavenger.briefing.ability.night-vision": {
+      "t": "Sees in the dark"
+    },
+    "scavenger.briefing.ability.no-fall-damage": {
+      "t": "Takes no fall damage"
+    },
+    "scavenger.briefing.ability.wall-climb": {
+      "t": "Climbs walls"
+    },
+    "scavenger.briefing.bare-hands": {
+      "t": "  • You cannot use weapons, only your fists"
+    },
+    "scavenger.briefing.detonate": {
+      "t": "  • Right-click <item> to explode after <seconds>s (<hearts> hearts, <radius> blocks)"
+    },
+    "scavenger.briefing.header": {
+      "t": "Scavenger » Playing as <role>:"
+    },
+    "scavenger.briefing.health": {
+      "t": "  • Health <hearts> hearts"
+    },
+    "scavenger.briefing.items": {
+      "t": "  • Can use <items>"
+    },
+    "scavenger.briefing.limits": {
+      "t": "  • Only find-and-bring-back quests count while you are a mob."
+    },
+    "scavenger.briefing.list-separator": {
+      "t": ", "
+    },
+    "scavenger.briefing.melee-weapons": {
+      "t": "melee weapons"
+    },
+    "scavenger.briefing.no-armor": {
+      "t": "  • Cannot wear armour"
+    },
+    "scavenger.briefing.no-melee": {
+      "t": "  • You cannot use melee weapons"
+    },
+    "scavenger.briefing.no-ranged": {
+      "t": "  • You cannot use ranged weapons"
+    },
+    "scavenger.briefing.no-weapons": {
+      "t": "  • You cannot use weapons"
+    },
+    "scavenger.briefing.pearls": {
+      "t": "  • Takes no ender pearl damage"
+    },
+    "scavenger.briefing.punch": {
+      "t": "  • Punches hit for <hearts> hearts"
+    },
+    "scavenger.briefing.punch-bonus": {
+      "t": "  • Your fists do bonus damage (<hearts> hearts a punch)"
+    },
+    "scavenger.briefing.ranged-weapons": {
+      "t": "bows and crossbows"
+    },
+    "scavenger.briefing.recharge": {
+      "t": "  • Your <item> recharges <seconds>s after you use it"
+    },
+    "scavenger.briefing.reward": {
+      "t": "<count>x <item>"
+    },
+    "scavenger.briefing.rewards": {
+      "t": "  • Extract to earn <items>"
+    },
+    "scavenger.cooldown": {
+      "t": "Scavenger » Scavenger run on cooldown [<remaining>]."
+    },
+    "scavenger.detonating": {
+      "t": "Detonating in <seconds>s",
+      "d": "actionbar"
+    },
+    "scavenger.detonator": {
+      "t": "Detonate (right-click)"
+    },
+    "scavenger.fireballs.item": {
+      "t": "Fireballs (right-click to shoot <count>)"
+    },
+    "scavenger.haul-dropped": {
+      "t": "Scavenger » Your inventory is full: <count> stack(s) from your scavenger run are at your feet."
+    },
+    "scavenger.joined": {
+      "t": "Scavenger » You are a <role> in <map>. Extract with what you find."
+    },
+    "scavenger.left-queue": {
+      "t": "Scavenger » You left the survivor queue to run as a scavenger."
+    },
+    "scavenger.lootbox": {
+      "t": "Scavenger » The mobs bring you a lootbox: <items>."
+    },
+    "scavenger.moving": {
+      "t": "Scavenger » Taking you to the sector..."
+    },
+    "scavenger.no-roles": {
+      "t": "Scavenger » No roles are set up to play."
+    },
+    "scavenger.no-sector": {
+      "t": "Scavenger » No <map> sector is open to scavengers right now."
+    },
+    "scavenger.none-live": {
+      "t": "Scavenger » No sector is live for scavengers right now."
+    },
+    "scavenger.opens-in": {
+      "t": "Scavenger » No <map> sector is open to scavengers right now. The next one opens in <time>."
+    },
+    "scavenger.run-over": {
+      "t": "Scavenger » Scavenger run over. Next in <minutes>m."
+    },
+    "scavenger.skin.failed": {
+      "t": "Scavenger » Skin <id> could not be read. Is the player online, or the file a JSON with value and signature?"
+    },
+    "scavenger.skin.imported": {
+      "t": "Scavenger » Skin <id> saved to skins.yml."
+    },
+    "scavenger.skin.no-url": {
+      "t": "Scavenger » Importing from a URL is not available yet. Save the skin as a JSON file and import that."
+    },
+    "scavenger.squad.going": {
+      "t": "Scavenger » Scavenging with <leader>'s party: you land together."
+    },
+    "scavenger.squad.left": {
+      "t": "Scavenger » <player> stays behind: <why>."
+    },
+    "scavenger.squad.left.elsewhere": {
+      "t": "Scavenger » <player> stays behind: they are on another server."
+    },
+    "scavenger.squad.member-failed": {
+      "t": "Scavenger » <player> could not come along this time."
+    },
+    "scavenger.squad.moving": {
+      "t": "Scavenger » <leader> takes the party scavenging. Taking you to the sector..."
+    },
+    "scavenger.squad.no-room": {
+      "t": "Scavenger » No <map> sector can take <count> scavengers together right now."
+    },
+    "scavenger.squad.why.cooldown": {
+      "t": "scavenger cooldown [<remaining>]"
+    },
+    "scavenger.squad.why.in-raid": {
+      "t": "in a raid already"
+    },
+    "scavenger.squad.why.level": {
+      "t": "below level <level> (<current>)"
+    },
+    "scavenger.squad.without-you": {
+      "t": "Scavenger » <leader> took the party scavenging without you: <why>."
+    },
+    "scavenger.start-items": {
+      "t": "Scavenger » The shrine sends you in with <count> item(s)."
+    },
+    "scavenger.toggle.item": {
+      "t": "<effect> (right-click to turn on or off)"
+    },
+    "scavenger.toggle.off": {
+      "t": "<effect> off."
+    },
+    "scavenger.toggle.on": {
+      "t": "<effect> on."
+    },
+    "scavenger.traitor-marked": {
+      "t": "TRAITOR",
+      "d": "title"
+    },
+    "scavenger.traitor-marked.subtitle": {
+      "t": "Every mob in the sector wants you."
+    },
+    "scavenger.weapon-blocked": {
+      "t": "A <role> can't hold <item>.",
+      "d": "actionbar"
+    },
+    "scavenger.wheel-result": {
+      "t": "<tier>",
+      "d": "title"
+    },
+    "scavenger.wheel-result.subtitle": {
+      "t": "<role>"
+    },
+    "scavenger.wheel.heading": {
+      "t": "Scavenger"
+    },
+    "scavenger.wheel.landed": {
+      "t": "Landed."
+    },
+    "scavenger.wheel.spinning": {
+      "t": "Spinning..."
+    },
+    "scavenger.wheel.spinning-lore": {
+      "t": "Spinning..."
+    },
+    "scavenger.wheel.where": {
+      "t": "Wheel"
+    },
+    "screen.back": {
+      "t": "Back"
+    },
+    "screen.close": {
+      "t": "Close"
+    },
+    "screen.switch-label.off": {
+      "t": "[off] <label>"
+    },
+    "screen.switch-label.on": {
+      "t": "[on] <label>"
+    },
+    "staff.butcher-usage": {
+      "t": "Raid » Usage: /butcher [radius]"
+    },
+    "staff.butchered": {
+      "t": "Raid » Removed <count> hostile mob(s) within <radius> blocks."
+    },
+    "staff.cleared": {
+      "t": "Raid » Inventory cleared."
+    },
+    "staff.cleared-other": {
+      "t": "Raid » Cleared the inventory of <player>."
+    },
+    "staff.enchant-nothing": {
+      "t": "Raid » Hold the item to enchant."
+    },
+    "staff.enchant-usage": {
+      "t": "Raid » Usage: /enchant <enchantment> [level]"
+    },
+    "staff.enchanted": {
+      "t": "Raid » Enchanted with <enchant> <level>."
+    },
+    "staff.fed": {
+      "t": "Raid » Fed."
+    },
+    "staff.fed-other": {
+      "t": "Raid » Fed <player>."
+    },
+    "staff.fly-off": {
+      "t": "Raid » Flight off."
+    },
+    "staff.fly-off-other": {
+      "t": "Raid » Flight off for <player>."
+    },
+    "staff.fly-on": {
+      "t": "Raid » Flight on."
+    },
+    "staff.fly-on-other": {
+      "t": "Raid » Flight on for <player>."
+    },
+    "staff.fly-speed": {
+      "t": "Raid » Fly speed set to <speed>."
+    },
+    "staff.fly-speed-other": {
+      "t": "Raid » Fly speed of <player> set to <speed>."
+    },
+    "staff.gamemode": {
+      "t": "Raid » Gamemode set to <mode>."
+    },
+    "staff.gamemode-other": {
+      "t": "Raid » <player> is now in <mode>."
+    },
+    "staff.gamemode-usage": {
+      "t": "Raid » Usage: /gamemode <0-3|s|c|a|sp> [player]"
+    },
+    "staff.god-off": {
+      "t": "Raid » God mode off."
+    },
+    "staff.god-off-other": {
+      "t": "Raid » God mode off for <player>."
+    },
+    "staff.god-on": {
+      "t": "Raid » God mode on."
+    },
+    "staff.god-on-other": {
+      "t": "Raid » God mode on for <player>."
+    },
+    "staff.healed": {
+      "t": "Raid » Healed."
+    },
+    "staff.healed-other": {
+      "t": "Raid » Healed <player>."
+    },
+    "staff.invsee-usage": {
+      "t": "Raid » Usage: /invsee <player>"
+    },
+    "staff.item-given": {
+      "t": "Raid » Giving you <amount> <item>."
+    },
+    "staff.item-usage": {
+      "t": "Raid » Usage: /item <item> [amount]"
+    },
+    "staff.max-players": {
+      "t": "Raid » Max players: <max>, <online> online. /maxplayers <number> changes it."
+    },
+    "staff.max-players-set": {
+      "t": "Raid » Max players set to <max>. Lasts until the next restart, which uses server.properties again."
+    },
+    "staff.max-players-usage": {
+      "t": "Raid » Usage: /maxplayers [number]"
+    },
+    "staff.speed-usage": {
+      "t": "Raid » Usage: /speed <0-10> [player]"
+    },
+    "staff.teleport-across": {
+      "t": "Raid » <target> is on <server>; taking <player> there."
+    },
+    "staff.teleport-gone": {
+      "t": "Raid » The player you followed left this server before you got here."
+    },
+    "staff.teleported": {
+      "t": "Raid » Teleporting to <target>."
+    },
+    "staff.teleported-coords": {
+      "t": "Raid » Teleporting <player> to <x> <y> <z>."
+    },
+    "staff.teleported-here": {
+      "t": "Raid » Bringing <player> to you."
+    },
+    "staff.teleported-other": {
+      "t": "Raid » Teleporting <player> to <target>."
+    },
+    "staff.tp-usage": {
+      "t": "Raid » Usage: /tp <player> | <player> <player> | [player] <x> <y> <z>"
+    },
+    "staff.tphere-usage": {
+      "t": "Raid » Usage: /tphere <player>"
+    },
+    "staff.unknown-enchant": {
+      "t": "Raid » No enchantment called <enchant>."
+    },
+    "staff.unknown-gamemode": {
+      "t": "Raid » That is not a gamemode. Use 0-3, s, c, a, sp or the full name."
+    },
+    "staff.unknown-item": {
+      "t": "Raid » No item called <item>."
+    },
+    "staff.vanish-off": {
+      "t": "Raid » You are visible again."
+    },
+    "staff.vanish-off-other": {
+      "t": "Raid » <player> is visible again."
+    },
+    "staff.vanish-on": {
+      "t": "Raid » You are vanished."
+    },
+    "staff.vanish-on-other": {
+      "t": "Raid » <player> is vanished."
+    },
+    "staff.walk-speed": {
+      "t": "Raid » Walk speed set to <speed>."
+    },
+    "staff.walk-speed-other": {
+      "t": "Raid » Walk speed of <player> set to <speed>."
+    },
+    "station.closed": {
+      "t": "Booth » This booth was changed by an admin. Back out you go."
+    },
+    "station.countdown": {
+      "t": "<seconds>",
+      "d": "title"
+    },
+    "station.countdown-cancelled": {
+      "t": "Countdown cancelled · your partner stepped off",
+      "d": "actionbar"
+    },
+    "station.countdown.subtitle": {
+      "t": "Hold still · trading with <partner>"
+    },
+    "station.ended-by-admin": {
+      "t": "Booth » An admin ended this trade. Back out you go."
+    },
+    "station.grace-over": {
+      "t": "Booth » The booth has closed. Back out you go."
+    },
+    "station.hold-still": {
+      "t": "Hold still · the countdown starts over",
+      "d": "actionbar"
+    },
+    "station.left": {
+      "t": "Booth » You left the booth."
+    },
+    "station.locked-in": {
+      "t": "Locked in on pad <side> · waiting for someone on the other pad",
+      "d": "actionbar"
+    },
+    "station.not-in-booth": {
+      "t": "Booth » You are not in a trading booth."
+    },
+    "station.partner-left": {
+      "t": "Booth » <partner> left the booth. You have <time> to pick up your things."
+    },
+    "station.preview": {
+      "t": "Preview · in a copy of the hall both would be sent in now",
+      "d": "actionbar"
+    },
+    "station.private": {
+      "t": "Booth » <station> is private while a trade runs. Back to the hall you go."
+    },
+    "station.problem.inside-area": {
+      "t": "<point> inside the area"
+    },
+    "station.problem.missing": {
+      "t": "missing <point>"
+    },
+    "station.problem.outside-area": {
+      "t": "<point> outside the area"
+    },
+    "station.started": {
+      "t": "Booth » You are in <station> with <partner>. You have <time>: drop what you are trading and pick up what is yours. /hall leave walks out early."
+    },
+    "station.time-up": {
+      "t": "Booth » Time is up. Back out you go."
+    },
+    "station.time-warning": {
+      "t": "Booth » <time> left in the booth."
+    },
+    "station.voice-group": {
+      "t": "Trade"
+    },
+    "station.voice-private": {
+      "t": "Booth » Voice is private in here: only <partner> hears you, and nobody outside does."
+    },
+    "trade.cancelled": {
+      "t": "Raid » Trade with <player> called off. <reason> Nothing changed hands."
+    },
+    "trade.cancelled.all.booth": {
+      "t": "You are no longer in the booth together."
+    },
+    "trade.cancelled.all.closed": {
+      "t": "The trade was closed."
+    },
+    "trade.cancelled.all.disabled": {
+      "t": "Trading was switched off."
+    },
+    "trade.cancelled.them.apart": {
+      "t": "You moved too far apart."
+    },
+    "trade.cancelled.them.closed": {
+      "t": "<player> closed the trade."
+    },
+    "trade.cancelled.them.died": {
+      "t": "<player> died."
+    },
+    "trade.cancelled.them.left": {
+      "t": "<player> left."
+    },
+    "trade.cancelled.them.raid": {
+      "t": "<player> is heading into a raid."
+    },
+    "trade.cancelled.them.unable": {
+      "t": "<player> can no longer trade here."
+    },
+    "trade.cancelled.them.world": {
+      "t": "<player> went to another world."
+    },
+    "trade.cancelled.you.apart": {
+      "t": "You moved too far apart."
+    },
+    "trade.cancelled.you.closed": {
+      "t": "You closed the trade."
+    },
+    "trade.cancelled.you.died": {
+      "t": "You died."
+    },
+    "trade.cancelled.you.left": {
+      "t": "You left."
+    },
+    "trade.cancelled.you.raid": {
+      "t": "You are heading into a raid."
+    },
+    "trade.cancelled.you.unable": {
+      "t": "You can no longer trade here."
+    },
+    "trade.cancelled.you.world": {
+      "t": "You went to another world."
+    },
+    "trade.disabled": {
+      "t": "Raid » Trading is switched off right now."
+    },
+    "trade.done": {
+      "t": "Raid » Traded with <player>. You gave <gave> and got <got>."
+    },
+    "trade.failed": {
+      "t": "Raid » The trade did not go through. <reason> Nothing moved; get ready again when it is right."
+    },
+    "trade.failed.them.changed": {
+      "t": "Something <player> offered changed in their inventory."
+    },
+    "trade.failed.them.gone": {
+      "t": "<player> could not finish it."
+    },
+    "trade.failed.them.money": {
+      "t": "<player> does not have the cash they offered."
+    },
+    "trade.failed.them.room": {
+      "t": "<player> has no room for everything they would get."
+    },
+    "trade.failed.you.changed": {
+      "t": "Something you offered changed in your inventory."
+    },
+    "trade.failed.you.gone": {
+      "t": "You could not finish it."
+    },
+    "trade.failed.you.money": {
+      "t": "You do not have the cash you offered."
+    },
+    "trade.failed.you.room": {
+      "t": "You have no room for everything you would get."
+    },
+    "trade.offer.dropped": {
+      "t": "Raid » A stack you offered changed in your inventory, so it came off your offer."
+    },
+    "trade.offer.full": {
+      "t": "Raid » You can offer at most <max> stacks in one trade."
+    },
+    "trade.refused.them.busy": {
+      "t": "Raid » <player> is already trading with someone."
+    },
+    "trade.refused.them.dead": {
+      "t": "Raid » <player> is dead."
+    },
+    "trade.refused.them.far": {
+      "t": "Raid » <player> is too far away. Stand closer to trade."
+    },
+    "trade.refused.them.gamemode": {
+      "t": "Raid » <player> is not in survival or adventure mode."
+    },
+    "trade.refused.them.level": {
+      "t": "Raid » <player> is below level <level>, the level needed to trade."
+    },
+    "trade.refused.them.place": {
+      "t": "Raid » <player> cannot trade on this server."
+    },
+    "trade.refused.them.queue": {
+      "t": "Raid » <player> is queued for a raid."
+    },
+    "trade.refused.them.raid": {
+      "t": "Raid » <player> is in a raid."
+    },
+    "trade.refused.them.world": {
+      "t": "Raid » <player> is not in your world."
+    },
+    "trade.refused.you.booth": {
+      "t": "Raid » Trades only happen inside a trading booth. Step onto a booth's two pads together, then ask again once you are both inside."
+    },
+    "trade.refused.you.busy": {
+      "t": "Raid » Finish the trade you are in first."
+    },
+    "trade.refused.you.dead": {
+      "t": "Raid » You cannot trade while dead."
+    },
+    "trade.refused.you.gamemode": {
+      "t": "Raid » You can only trade in survival or adventure mode."
+    },
+    "trade.refused.you.level": {
+      "t": "Raid » You need to be level <level> to trade."
+    },
+    "trade.refused.you.place": {
+      "t": "Raid » Trades only happen in the trading booths of the Flea Market. [Go to the Flea Market]"
+    },
+    "trade.refused.you.queue": {
+      "t": "Raid » You are queued for a raid. Leave the queue to trade."
+    },
+    "trade.refused.you.raid": {
+      "t": "Raid » No trading in a raid."
+    },
+    "trade.request.accept": {
+      "t": "[Accept]"
+    },
+    "trade.request.accept.hover": {
+      "t": "Open the trade with <player>"
+    },
+    "trade.request.already": {
+      "t": "Raid » You already asked <player>. Wait for an answer."
+    },
+    "trade.request.denied": {
+      "t": "Raid » You turned down <player>'s trade."
+    },
+    "trade.request.deny": {
+      "t": "[Deny]"
+    },
+    "trade.request.deny.hover": {
+      "t": "Turn down <player>'s request"
+    },
+    "trade.request.expired": {
+      "t": "Raid » Your trade request to <player> ran out."
+    },
+    "trade.request.none": {
+      "t": "Raid » No trade request from <player> is waiting."
+    },
+    "trade.request.off": {
+      "t": "Raid » <player> is not taking trade requests."
+    },
+    "trade.request.received": {
+      "t": "Raid » <player> wants to trade with you. <accept> <deny> (<seconds>s)"
+    },
+    "trade.request.sent": {
+      "t": "Raid » Asked <player> to trade. They have <seconds>s to answer."
+    },
+    "trade.request.turned-down": {
+      "t": "Raid » <player> turned down your trade."
+    },
+    "trade.screen.band": {
+      "t": "Trading with you"
+    },
+    "trade.screen.cancel": {
+      "t": "Cancel"
+    },
+    "trade.screen.card.cash": {
+      "t": "Your cash"
+    },
+    "trade.screen.card.get": {
+      "t": "You get"
+    },
+    "trade.screen.card.give": {
+      "t": "You give"
+    },
+    "trade.screen.card.nothing": {
+      "t": "nothing yet"
+    },
+    "trade.screen.card.stacks": {
+      "t": "<count> stack(s)"
+    },
+    "trade.screen.card.stacks-and-cash": {
+      "t": "<count> stack(s) + <cash>"
+    },
+    "trade.screen.cash": {
+      "t": "Cash"
+    },
+    "trade.screen.inventory": {
+      "t": "YOUR INVENTORY"
+    },
+    "trade.screen.money.bad": {
+      "t": "That is not an amount of cash."
+    },
+    "trade.screen.money.input": {
+      "t": "Cash to offer"
+    },
+    "trade.screen.money.set": {
+      "t": "Set cash"
+    },
+    "trade.screen.money.too-much": {
+      "t": "You only have <cash>."
+    },
+    "trade.screen.not-ready": {
+      "t": "Not ready"
+    },
+    "trade.screen.over": {
+      "t": "This trade is over."
+    },
+    "trade.screen.per-click": {
+      "t": "OFFER PER CLICK"
+    },
+    "trade.screen.plain.amount": {
+      "t": "Per click: <amount>"
+    },
+    "trade.screen.plain.offer": {
+      "t": "Offer: <item>"
+    },
+    "trade.screen.plain.take-back": {
+      "t": "Take back: <item> x<amount>"
+    },
+    "trade.screen.plain.their-stack": {
+      "t": "They offer: <item> x<amount>"
+    },
+    "trade.screen.ready": {
+      "t": "Ready"
+    },
+    "trade.screen.ready-button": {
+      "t": "Ready"
+    },
+    "trade.screen.state.counting": {
+      "t": "Both ready: trading in <seconds>s. Any change stops it."
+    },
+    "trade.screen.state.open": {
+      "t": "Pick what you offer, then press Ready. Any change takes both sides' Ready back."
+    },
+    "trade.screen.state.they-ready": {
+      "t": "<player> is ready. Check their offer, then press Ready."
+    },
+    "trade.screen.state.waiting": {
+      "t": "You are ready. Waiting for <player>..."
+    },
+    "trade.screen.theirs": {
+      "t": "THEIR OFFER"
+    },
+    "trade.screen.tip.cannot": {
+      "t": "This cannot be traded: empty it first."
+    },
+    "trade.screen.tip.offer": {
+      "t": "Click to offer <amount>."
+    },
+    "trade.screen.tip.offered": {
+      "t": "Offering <amount> of <count>."
+    },
+    "trade.screen.tip.take-back": {
+      "t": "Click to take it back."
+    },
+    "trade.screen.title": {
+      "t": "Trade"
+    },
+    "trade.screen.unready": {
+      "t": "Not ready"
+    },
+    "trade.screen.where": {
+      "t": "with <player>"
+    },
+    "trade.screen.yours": {
+      "t": "YOUR OFFER"
+    },
+    "trade.self": {
+      "t": "Raid » You cannot trade with yourself."
+    },
+    "trade.summary.money": {
+      "t": "<money>"
+    },
+    "trade.summary.nothing": {
+      "t": "nothing"
+    },
+    "trade.summary.separator": {
+      "t": ", "
+    },
+    "trade.summary.stack": {
+      "t": "<amount>x <item>"
+    },
+    "trade.toggle.off": {
+      "t": "Raid » Trade requests are off. Nobody can ask you to trade until you turn them on again."
+    },
+    "trade.toggle.on": {
+      "t": "Raid » Trade requests are on."
+    },
+    "trader.board-moved": {
+      "t": "Trader » The board of <trader> now sits <x> <y> <z> from their feet, moved in <boards> world(s)."
+    },
+    "trader.board-not-here": {
+      "t": "Trader » <trader> does not stand in this world. Go where they stand, or give the offset as <x> <y> <z>."
+    },
+    "trader.bought": {
+      "t": "Trader » Bought <item> for $<price>."
+    },
+    "trader.cannot-afford": {
+      "t": "Trader » You are short of $<price>."
+    },
+    "trader.daily-already": {
+      "t": "Trader » You already took today's deal. A new one comes at midnight."
+    },
+    "trader.daily-bought": {
+      "t": "Trader » Today's deal: <item> for $<price>."
+    },
+    "trader.daily-line": {
+      "t": "  ↳ <trader> (level <level>): <item> $<price>"
+    },
+    "trader.daily-none": {
+      "t": "Trader » No trader has a daily pool."
+    },
+    "trader.daily-rotated": {
+      "t": "Trader » Rolled a new daily deal for <count> trader(s)."
+    },
+    "trader.daily-usage": {
+      "t": "Trader » Usage: /raid trader daily rotate [trader]|show [trader]"
+    },
+    "trader.despawned": {
+      "t": "Trader » <trader> has left."
+    },
+    "trader.editor.hold-item": {
+      "t": "Trader » Drop the item into the slot or hold it in your main hand first."
+    },
+    "trader.heal-full": {
+      "t": "Trader » You are already in one piece."
+    },
+    "trader.healed": {
+      "t": "Trader » Patched up to full health and fed for $<price>."
+    },
+    "trader.item-name.enchanted-book": {
+      "t": "<item> (<enchants>)"
+    },
+    "trader.item-name.potion": {
+      "t": "<item> of <potion>"
+    },
+    "trader.level-set": {
+      "t": "Trader » <player> now has standing <level> with <trader>."
+    },
+    "trader.level-up": {
+      "t": "<trader>",
+      "d": "title"
+    },
+    "trader.level-up.subtitle": {
+      "t": "Level <level>"
+    },
+    "trader.list.header": {
+      "t": "Trader » Traders (<count>)"
+    },
+    "trader.list.line": {
+      "t": "  ↳ <id> <trader> [<levels> levels, <offers> offers]"
+    },
+    "trader.loading": {
+      "t": "Trader » Your past trades are still loading. Try again in a moment."
+    },
+    "trader.locked": {
+      "t": "Trader » That needs standing <level> with this trader."
+    },
+    "trader.menu.buy-hint": {
+      "t": "Click to buy one, shift-click for <count>."
+    },
+    "trader.menu.buys-back": {
+      "t": "Sells for $<price> at the Goblin"
+    },
+    "trader.menu.daily": {
+      "t": "Daily deal"
+    },
+    "trader.menu.daily-bought": {
+      "t": "Bought. Come back tomorrow."
+    },
+    "trader.menu.daily-buy": {
+      "t": "Click to buy. One per player."
+    },
+    "trader.menu.daily-next": {
+      "t": "A new deal in <hours>h"
+    },
+    "trader.menu.locked": {
+      "t": "Locked"
+    },
+    "trader.menu.locked.see": {
+      "t": "<trader> to see this."
+    },
+    "trader.menu.locked.standing": {
+      "t": "Reach standing <required> with"
+    },
+    "trader.menu.price": {
+      "t": "Price $<price>"
+    },
+    "trader.menu.sold-out": {
+      "t": "Sold out for now."
+    },
+    "trader.menu.stock": {
+      "t": "Stock <count>"
+    },
+    "trader.menu.stock-plenty": {
+      "t": "Stock plenty"
+    },
+    "trader.no-location": {
+      "t": "Trader » <trader> has no loaded world in its file."
+    },
+    "trader.no-npc": {
+      "t": "Trader » No NPC provider is running, so traders cannot be placed."
+    },
+    "trader.no-spot": {
+      "t": "Trader » <trader> has nowhere to stand yet. Walk to the spot and use /raid trader move <id>."
+    },
+    "trader.not-in-a-hall": {
+      "t": "Trader » Stand in the hall you want to take <trader> out of."
+    },
+    "trader.not-in-this-hall": {
+      "t": "Trader » <trader> does not stand in <hall>."
+    },
+    "trader.not-recyclable": {
+      "t": "Trader » That cannot be broken down here."
+    },
+    "trader.nothing-to-sell": {
+      "t": "Trader » This trader does not buy what you hold."
+    },
+    "trader.out-of-stock": {
+      "t": "Trader » Sold out for now."
+    },
+    "trader.placed-here": {
+      "t": "Trader » Moved <trader> to where you stand in <world>."
+    },
+    "trader.placed-in-hall": {
+      "t": "Trader » Moved <trader> to where you stand in <hall>, in <worlds> world(s)."
+    },
+    "trader.placed-in-hall-later": {
+      "t": "Trader » Moved <trader> to where you stand in <hall>. They will be there when the hall is next built."
+    },
+    "trader.placed-not-standing": {
+      "t": "Trader » Saved the spot for <trader> in <world>, but no NPC provider is running to stand there."
+    },
+    "trader.placement.the-halls": {
+      "t": "the halls"
+    },
+    "trader.recycled": {
+      "t": "Trader » Recycled <item> into <yield>."
+    },
+    "trader.recycler-hint": {
+      "t": "Hold what you want broken down · sneak to do the whole stack",
+      "d": "actionbar"
+    },
+    "trader.reloaded": {
+      "t": "Trader » Reloaded <count> trader file(s)."
+    },
+    "trader.restocked": {
+      "t": "Trader » Restocked <trader>."
+    },
+    "trader.restocked.every-trader": {
+      "t": "every trader"
+    },
+    "trader.screen.hand-in": {
+      "t": "Hand in"
+    },
+    "trader.screen.hand-in.carry": {
+      "t": "You carry <carried>, it still wants <needed>"
+    },
+    "trader.screen.hand-in.done": {
+      "t": "Done"
+    },
+    "trader.screen.hand-in.hint": {
+      "t": "Items come from your inventory: what fits the quest goes, the rest stays with you."
+    },
+    "trader.screen.hand-in.nothing-fits": {
+      "t": "Nothing you carry fits"
+    },
+    "trader.screen.hand-in.nothing-wanted": {
+      "t": "The quest wants nothing more handed in."
+    },
+    "trader.screen.hand-in.still-wanted": {
+      "t": "Still wanted"
+    },
+    "trader.screen.quests": {
+      "t": "Quests"
+    },
+    "trader.screen.quests.accept": {
+      "t": "Accept"
+    },
+    "trader.screen.quests.complete": {
+      "t": "Complete"
+    },
+    "trader.screen.quests.done": {
+      "t": "<done> of <total> quests done"
+    },
+    "trader.screen.quests.finish-first": {
+      "t": "Finish the objectives first"
+    },
+    "trader.screen.quests.in-progress": {
+      "t": "In progress"
+    },
+    "trader.screen.quests.none": {
+      "t": "Nothing to do right now"
+    },
+    "trader.screen.quests.none-from": {
+      "t": "No quest from <trader> for now. Come back as your standing rises."
+    },
+    "trader.screen.quests.on-offer": {
+      "t": "On offer"
+    },
+    "trader.screen.quests.ready": {
+      "t": "Ready to hand over"
+    },
+    "trader.screen.recycle": {
+      "t": "Recycle"
+    },
+    "trader.screen.recycle.all": {
+      "t": "All <count>"
+    },
+    "trader.screen.recycle.carry": {
+      "t": "You carry <count>"
+    },
+    "trader.screen.recycle.empty": {
+      "t": "Nothing you carry breaks down here."
+    },
+    "trader.screen.recycle.gives": {
+      "t": "ONE GIVES"
+    },
+    "trader.screen.recycle.hint": {
+      "t": "What breaks down here is on the left; how much comes back grows with your standing."
+    },
+    "trader.screen.recycle.one": {
+      "t": "Recycle one"
+    },
+    "trader.screen.recycle.parts": {
+      "t": "It opens up into its parts."
+    },
+    "trader.screen.recycle.pick": {
+      "t": "Pick what to break down"
+    },
+    "trader.screen.recycle.recyclable": {
+      "t": "Recyclable"
+    },
+    "trader.screen.sell": {
+      "t": "Sell"
+    },
+    "trader.screen.sell.confirm": {
+      "t": "Sell everything?"
+    },
+    "trader.screen.sell.confirm.cancel": {
+      "t": "Cancel"
+    },
+    "trader.screen.sell.confirm.count": {
+      "t": "<count> stacks for <price>"
+    },
+    "trader.screen.sell.confirm.hint": {
+      "t": "Every stack on the left goes to the trader. Check the list before you confirm."
+    },
+    "trader.screen.sell.confirm.list": {
+      "t": "To sell"
+    },
+    "trader.screen.sell.confirm.yes": {
+      "t": "Sell all · <price>"
+    },
+    "trader.screen.sell.each": {
+      "t": "<price> each"
+    },
+    "trader.screen.sell.each-all": {
+      "t": "<each> each, <all> for all"
+    },
+    "trader.screen.sell.empty": {
+      "t": "Nothing you carry sells here."
+    },
+    "trader.screen.sell.everything": {
+      "t": "Sell everything · <price>"
+    },
+    "trader.screen.sell.for": {
+      "t": "Sell for <price>"
+    },
+    "trader.screen.sell.hint": {
+      "t": "What this trader buys from you is on the left. Hover one for its price."
+    },
+    "trader.screen.sell.pick": {
+      "t": "Pick what to sell"
+    },
+    "trader.screen.sell.sellable": {
+      "t": "Sellable"
+    },
+    "trader.screen.services": {
+      "t": "Services"
+    },
+    "trader.screen.services.backpack.detail": {
+      "t": "A bigger bag to take into raids"
+    },
+    "trader.screen.services.backpack.locked": {
+      "t": "Reach a higher standing"
+    },
+    "trader.screen.services.backpack.locked-why": {
+      "t": "Reach a higher standing with the trader"
+    },
+    "trader.screen.services.heal": {
+      "t": "Heal"
+    },
+    "trader.screen.services.heal.detail": {
+      "t": "Back to full health and hunger, fire put out"
+    },
+    "trader.screen.services.heal.full": {
+      "t": "You are at full health and fed"
+    },
+    "trader.screen.services.none": {
+      "t": "This trader offers no services."
+    },
+    "trader.screen.services.open": {
+      "t": "Open"
+    },
+    "trader.screen.services.recycle.detail": {
+      "t": "Break items down into parts"
+    },
+    "trader.screen.services.sell": {
+      "t": "Sell items"
+    },
+    "trader.screen.services.sell-held": {
+      "t": "Sell what you hold"
+    },
+    "trader.screen.services.sell-held.hold": {
+      "t": "Hold what you want to sell"
+    },
+    "trader.screen.services.sell-held.refused": {
+      "t": "The trader does not buy what you hold"
+    },
+    "trader.screen.services.sell.detail": {
+      "t": "Pick what to sell from your inventory"
+    },
+    "trader.screen.shop": {
+      "t": "Shop"
+    },
+    "trader.screen.shop.buy-bulk": {
+      "t": "<count> for <price>"
+    },
+    "trader.screen.shop.buy-one": {
+      "t": "Buy one"
+    },
+    "trader.screen.shop.buys-back": {
+      "t": "Sells for <price> at the Goblin."
+    },
+    "trader.screen.shop.daily": {
+      "t": "Daily deal"
+    },
+    "trader.screen.shop.daily-bought": {
+      "t": "Bought: come back tomorrow"
+    },
+    "trader.screen.shop.daily-next": {
+      "t": "A new deal in <hours>h."
+    },
+    "trader.screen.shop.daily-one": {
+      "t": "Daily deal: one per player."
+    },
+    "trader.screen.shop.empty": {
+      "t": "Nothing on sale for you yet."
+    },
+    "trader.screen.shop.locked-hint": {
+      "t": "Locked items open up as your standing with the trader rises."
+    },
+    "trader.screen.shop.pick": {
+      "t": "Pick something to see its price"
+    },
+    "trader.screen.shop.reach": {
+      "t": "Reach standing <level>"
+    },
+    "trader.screen.shop.reach-with": {
+      "t": "Reach standing <level> with the trader"
+    },
+    "trader.screen.shop.sold-out": {
+      "t": "Sold out for now"
+    },
+    "trader.screen.shop.stock": {
+      "t": "<count> in stock."
+    },
+    "trader.screen.shop.stock-plenty": {
+      "t": "Plenty in stock."
+    },
+    "trader.screen.standing": {
+      "t": "Standing <level> of <max>"
+    },
+    "trader.screen.standing-quests": {
+      "t": "Standing <level> of <max>  ·  <done>/<needed> quests"
+    },
+    "trader.screen.where": {
+      "t": "Trader"
+    },
+    "trader.screen.where-hand-in": {
+      "t": "Trader / Hand in"
+    },
+    "trader.screen.where-recycle": {
+      "t": "Trader / Recycle"
+    },
+    "trader.screen.where-sell": {
+      "t": "Trader / Sell"
+    },
+    "trader.sell-all-changed": {
+      "t": "Trader » Your inventory changed, so nothing was sold. Check the new list and confirm again."
+    },
+    "trader.sell-box.cancel": {
+      "t": "Take it all back"
+    },
+    "trader.sell-box.cancel.lore": {
+      "t": "Closes the box; everything in it comes back."
+    },
+    "trader.sell-box.confirm": {
+      "t": "Sell for $<price>"
+    },
+    "trader.sell-box.confirm.comes-back": {
+      "t": "Anything the trader will not buy comes back to you."
+    },
+    "trader.sell-box.confirm.put-in": {
+      "t": "Put in what you want to sell."
+    },
+    "trader.sell-box.fill": {
+      "t": "Put in everything that sells"
+    },
+    "trader.sell-box.fill.confirm": {
+      "t": "Nothing sells until you press Sell."
+    },
+    "trader.sell-box.fill.full": {
+      "t": "Trader » The box is full. Sell what is in it, then put in the rest."
+    },
+    "trader.sell-box.fill.lore": {
+      "t": "Moves every stack this trader buys into the box."
+    },
+    "trader.sell-box.title": {
+      "t": "Sell to <trader>"
+    },
+    "trader.sellprice.buy-all": {
+      "t": "<trader> buy-all"
+    },
+    "trader.sellprice.catalog": {
+      "t": "<trader> level <level>"
+    },
+    "trader.sellprice.cleared": {
+      "t": "Trader » <item> no longer sells (<places>)"
+    },
+    "trader.sellprice.failed": {
+      "t": "Trader » The price for <item> could not be saved. See the console."
+    },
+    "trader.sellprice.no-item": {
+      "t": "Trader » Hold the item you want to price."
+    },
+    "trader.sellprice.nowhere": {
+      "t": "Trader » No trader sells <item> and none has buy-all on, so there is nowhere to put the price."
+    },
+    "trader.sellprice.set": {
+      "t": "Trader » <item> now sells for $<price> (<places>)"
+    },
+    "trader.sold": {
+      "t": "Trader » Sold <item> for $<price>."
+    },
+    "trader.sold-all": {
+      "t": "Trader » Sold <count> stacks for $<price>."
+    },
+    "trader.spawned": {
+      "t": "Trader » <trader> is standing where the file says."
+    },
+    "trader.taken-from-hall": {
+      "t": "Trader » Took <trader> out of <hall>."
+    },
+    "trader.unavailable": {
+      "t": "Trader » Not offered by this trader."
+    },
+    "trader.unknown": {
+      "t": "Trader » No trader called <id>."
+    },
+    "tutorial.link": {
+      "t": "Raid » The tutorial: <link>"
+    },
+    "tutorial.link.hover": {
+      "t": "Opens <url>"
+    },
+    "tutorial.link.label": {
+      "t": "watch it in your browser"
+    },
+    "tutorial.npc.board.about": {
+      "t": "New down here? Start with me."
+    },
+    "tutorial.npc.board.click": {
+      "t": "▶ Right-click to watch the tutorial"
+    },
+    "tutorial.npc.board.name": {
+      "t": "The Guide"
+    },
+    "tutorial.npc.body": {
+      "t": "Want to watch the Husk gamemode tutorial?"
+    },
+    "tutorial.npc.close": {
+      "t": "Not now"
+    },
+    "tutorial.npc.title": {
+      "t": "The tutorial"
+    },
+    "tutorial.npc.watch": {
+      "t": "Watch it"
+    },
+    "tutorial.npc.where": {
+      "t": "Guide"
+    },
+    "tutorial.prompt.body": {
+      "t": "Want to watch the Husk gamemode tutorial?"
+    },
+    "tutorial.prompt.no": {
+      "t": "I know how to play"
+    },
+    "tutorial.prompt.title": {
+      "t": "The tutorial"
+    },
+    "tutorial.prompt.where": {
+      "t": "Welcome, survivor"
+    },
+    "tutorial.prompt.yes": {
+      "t": "Yes"
+    },
+    "weapon.boss.raid-only": {
+      "t": "That only works in a sector."
+    },
+    "weapon.compound-bow.charged": {
+      "t": "Fully charged. Let it fly.",
+      "d": "actionbar"
+    },
+    "weapon.compound-bow.charging": {
+      "t": "Charging <percent>%",
+      "d": "actionbar"
+    },
+    "weapon.compound-bow.snapped": {
+      "t": "Your compound bow snapped.",
+      "d": "actionbar"
+    },
+    "weapon.compound-bow.straining": {
+      "t": "The string is straining your bow.",
+      "d": "actionbar"
+    },
+    "weapon.eoka.already-loaded": {
+      "t": "Already loaded."
+    },
+    "weapon.eoka.broke": {
+      "t": "Your eoka fell apart.",
+      "d": "actionbar"
+    },
+    "weapon.eoka.head": {
+      "t": "Head!",
+      "d": "actionbar"
+    },
+    "weapon.eoka.loaded": {
+      "t": "Eoka loaded."
+    },
+    "weapon.eoka.loading": {
+      "t": "Loading the eoka..."
+    },
+    "weapon.eoka.misfire": {
+      "t": "*tink* The flint didn't catch.",
+      "d": "actionbar"
+    },
+    "weapon.eoka.no-ammo": {
+      "t": "No eoka ammo.",
+      "d": "actionbar"
+    },
+    "weapon.eoka.not-loaded": {
+      "t": "Not loaded. Left click to load eoka ammo."
+    },
+    "weapon.evoker-staff.cooling": {
+      "t": "The staff needs <seconds>s more."
+    },
+    "weapon.evoker-staff.popped": {
+      "t": "Your Evoker Staff crumbled to dust with you."
+    },
+    "weapon.evoker-staff.saved": {
+      "t": "Your Evoker Staff took the blow and crumbled to dust."
+    },
+    "weapon.nailgun.ammo": {
+      "t": "<ammo> <loaded>/<magazine> · <reserve> carried"
+    },
+    "weapon.nailgun.broke": {
+      "t": "Raid » Your nailgun fell apart."
+    },
+    "weapon.nailgun.empty": {
+      "t": "Empty · no nails to load"
+    },
+    "weapon.nailgun.no-more": {
+      "t": "No more <ammo> · hold other nails in your off hand to switch"
+    },
+    "weapon.nailgun.no-nails": {
+      "t": "No nails to load · <kinds>"
+    },
+    "weapon.nailgun.reloading": {
+      "t": "Reloading <ammo>..."
+    },
+    "weapon.stimmer.cooling": {
+      "t": "The Stimmer needs <seconds>s more."
+    },
+    "weapon.stimmer.injecting": {
+      "t": "Injecting..."
+    }
+  }
+}

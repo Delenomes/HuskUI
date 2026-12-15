@@ -1,0 +1,5 @@
+{
+  "url": "https://YOUR.SERVER.IP:8443/upload",
+  "key": "PASTE_THE_SAME_SECRET_AS_CL_KEY",
+  "servers": ["your.game.server.address"]
+}

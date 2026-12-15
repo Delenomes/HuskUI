@@ -1,0 +1,211 @@
+{
+ "formatVersion": 1,
+ "generated": "2026-11-29T04:11:23.066643328Z",
+ "containers": {
+  "Barrel": {
+   "model": "item:minecraft:barrel",
+   "verified": false,
+   "source": "server name of barrel"
+  },
+  "Bookshelf": {
+   "model": "model:nexo:book_shelf",
+   "verified": false,
+   "source": "server name of book_shelf"
+  },
+  "Campfire Stash": {
+   "model": "model:nexo:campfire_chest",
+   "verified": false,
+   "source": "server name of campfire_chest"
+  },
+  "Chest": {
+   "model": "item:minecraft:chest",
+   "verified": false,
+   "source": "server name of chest"
+  },
+  "Minecart Chest": {
+   "model": "item:minecraft:chest_minecart",
+   "verified": false,
+   "source": "server name of chest_minecart"
+  },
+  "Copper Chest": {
+   "model": "item:minecraft:copper_chest",
+   "verified": false,
+   "source": "server name of copper_chest"
+  },
+  "Dead Body": {
+   "model": "model:nexo:dead_body_1",
+   "verified": false,
+   "source": "server name of dead_body_1"
+  },
+  "Dead Scav": {
+   "model": "model:nexo:dead_scav",
+   "verified": false,
+   "source": "server name of dead_scav"
+  },
+  "Duffel Bag": {
+   "model": "model:nexo:duffel",
+   "verified": false,
+   "source": "server name of duffel"
+  },
+  "Gear Chest": {
+   "model": "model:nexo:gear_chest",
+   "verified": false,
+   "source": "server name of gear_chest"
+  },
+  "Jacket": {
+   "model": "model:nexo:jacket",
+   "verified": false,
+   "source": "server name of jacket"
+  },
+  "Supply Drop": {
+   "model": "model:nexo:kelvin_help_loot",
+   "verified": false,
+   "source": "server name of kelvin_help_loot"
+  },
+  "Med Box": {
+   "model": "model:nexo:medbox",
+   "verified": false,
+   "source": "server name of medbox"
+  },
+  "Safe": {
+   "model": "model:nexo:safe",
+   "verified": false,
+   "source": "server name of safe"
+  },
+  "Black Coat": {
+   "model": "model:nexo:techno_clothes",
+   "verified": false,
+   "source": "server name of techno_clothes"
+  },
+  "Blue Raincoat": {
+   "model": "model:nexo:techno_clothes_blue",
+   "verified": false,
+   "source": "server name of techno_clothes_blue"
+  },
+  "Red Jacket": {
+   "model": "model:nexo:techno_clothes_red",
+   "verified": false,
+   "source": "server name of techno_clothes_red"
+  },
+  "Yellow Raincoat": {
+   "model": "model:nexo:techno_clothes_yellow",
+   "verified": false,
+   "source": "server name of techno_clothes_yellow"
+  },
+  "Computer Parts": {
+   "model": "model:nexo:techno_computer_crate",
+   "verified": false,
+   "source": "server name of techno_computer_crate"
+  },
+  "Slumped Soldier": {
+   "model": "model:nexo:techno_corpse1",
+   "verified": false,
+   "source": "server name of techno_corpse1"
+  },
+  "Fallen Soldier": {
+   "model": "model:nexo:techno_corpse2",
+   "verified": false,
+   "source": "server name of techno_corpse2"
+  },
+  "Dead Soldier": {
+   "model": "model:nexo:techno_corpse3",
+   "verified": false,
+   "source": "server name of techno_corpse3"
+  },
+  "Tinker's Bench": {
+   "model": "model:nexo:techno_crafttable_tier_1",
+   "verified": false,
+   "source": "server name of techno_crafttable_tier_1"
+  },
+  "Electronics Bench": {
+   "model": "model:nexo:techno_crafttable_tier_3",
+   "verified": false,
+   "source": "server name of techno_crafttable_tier_3"
+  },
+  "Supply Crate": {
+   "model": "model:nexo:techno_crate",
+   "verified": false,
+   "source": "server name of techno_crate"
+  },
+  "Elite Crate": {
+   "model": "model:nexo:techno_elite_crate",
+   "verified": false,
+   "source": "server name of techno_elite_crate"
+  },
+  "Food Crate": {
+   "model": "model:nexo:techno_food_crate",
+   "verified": false,
+   "source": "server name of techno_food_crate"
+  },
+  "Large Safe": {
+   "model": "model:nexo:techno_large_safe",
+   "verified": false,
+   "source": "server name of techno_large_safe"
+  },
+  "Locked Safe": {
+   "model": "model:nexo:techno_locked_safe",
+   "verified": false,
+   "source": "server name of techno_locked_safe"
+  },
+  "Lockbox": {
+   "model": "model:nexo:techno_lootbox",
+   "verified": false,
+   "source": "server name of techno_lootbox"
+  },
+  "Medical Crate": {
+   "model": "model:nexo:techno_medical_crate",
+   "verified": false,
+   "source": "server name of techno_medical_crate"
+  },
+  "First Aid Kit": {
+   "model": "model:nexo:techno_medical_kit",
+   "verified": false,
+   "source": "server name of techno_medical_kit"
+  },
+  "Trauma Station": {
+   "model": "model:nexo:techno_medical_workbench_five",
+   "verified": false,
+   "source": "server name of techno_medical_workbench_five"
+  },
+  "Pharmacy Bench": {
+   "model": "model:nexo:techno_medical_workbench_four",
+   "verified": false,
+   "source": "server name of techno_medical_workbench_four"
+  },
+  "Herbalist's Table": {
+   "model": "model:nexo:techno_medical_workbench_one",
+   "verified": false,
+   "source": "server name of techno_medical_workbench_one"
+  },
+  "Medical Workbench": {
+   "model": "model:nexo:techno_medical_workbench_three",
+   "verified": false,
+   "source": "server name of techno_medical_workbench_three"
+  },
+  "Medic's Supply Table": {
+   "model": "model:nexo:techno_medical_workbench_two",
+   "verified": false,
+   "source": "server name of techno_medical_workbench_two"
+  },
+  "Military Crate": {
+   "model": "model:nexo:techno_military_crate",
+   "verified": false,
+   "source": "server name of techno_military_crate"
+  },
+  "Potion Box": {
+   "model": "model:nexo:techno_potion_box",
+   "verified": false,
+   "source": "server name of techno_potion_box"
+  },
+  "Rusted Cage": {
+   "model": "model:nexo:techno_rust_cage",
+   "verified": false,
+   "source": "server name of techno_rust_cage"
+  },
+  "Tool Crate": {
+   "model": "model:nexo:techno_tool_crate",
+   "verified": false,
+   "source": "server name of techno_tool_crate"
+  }
+ }
+}

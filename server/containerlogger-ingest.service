@@ -1,0 +1,17 @@
+[Unit]
+Description=ContainerLogger ingest server
+After=network.target
+
+[Service]
+User=clingest
+EnvironmentFile=/etc/containerlogger/env
+ExecStart=/usr/bin/python3 /opt/containerlogger/ingest_server.py
+Restart=always
+StateDirectory=containerlogger
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/containerlogger
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

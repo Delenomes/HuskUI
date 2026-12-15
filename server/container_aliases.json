@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "aliases": {
+    "barrel": "Barrel",
+    "chest": "Chest",
+    "Computer Par...": "Computer Parts",
+    "chest minecart": "Minecart Chest",
+    "Slumped Soldi...": "Slumped Soldier",
+    "techno clothes blue": "Blue Raincoat",
+    "techno clothes yellow": "Yellow Raincoat",
+    "techno elite crate": "Elite Crate",
+    "techno food crate": "Food Crate",
+    "techno medical crate": "Medical Crate",
+    "techno military crate": "Military Crate",
+    "techno tool crate": "Tool Crate",
+    "techno large safe": "Large Safe",
+    "techno locked safe": "Locked Safe",
+    "techno corpse1": "Slumped Soldier",
+    "techno corpse2": "Fallen Soldier",
+    "techno backpack": "Duffel Bag",
+    "techno crate": "Supply Crate",
+    "techno lootbox": "Lockbox",
+    "techno computer crate": "Computer Parts",
+    "techno corpse3": "Dead Soldier",
+    "techno rust cage": "Rusted Cage",
+    "techno medical kit": "First Aid Kit"
+  }
+}

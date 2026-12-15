@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "huskui",
+  "version": "${version}",
+  "name": "HuskUI",
+  "description": "Utility mod for CubeClash's new Husk gamemode. Provides QoL features such as command macro buttons in your inventory, loot and container loot table info with drop chances, and easy to use tracking features to guide you.",
+  "authors": ["Delenomes"],
+  "license": "LGPL-3.0-only",
+  "icon": "assets/huskui/icon.png",
+  "environment": "client",
+  "accessWidener": "huskui.accesswidener",
+  "mixins": ["huskui.mixins.json"],
+  "entrypoints": {
+    "client": ["dev.delenomes.huskui.HuskUIClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

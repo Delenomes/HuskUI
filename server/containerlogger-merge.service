@@ -1,0 +1,8 @@
+[Unit]
+Description=ContainerLogger daily merge (uploads -> merged/collective.json)
+
+[Service]
+Type=oneshot
+User=clingest
+ExecStart=/opt/containerlogger/merge.sh
+Nice=10

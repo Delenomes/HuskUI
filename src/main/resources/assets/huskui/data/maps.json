@@ -1,0 +1,714 @@
+{
+ "formatVersion": 1,
+ "generated": "2026-11-29T04:11:23.066643328Z",
+ "maps": {
+  "nether": {
+   "name": "The Nether",
+   "centerX": 0.0,
+   "centerZ": 0.0,
+   "width": 500.0,
+   "extracts": [
+    {
+     "id": "cinderceller",
+     "name": "Cinderceller",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      140.0,
+      58.0,
+      114.0,
+      143.0,
+      69.0,
+      118.0
+     ]
+    },
+    {
+     "id": "blackmouth",
+     "name": "Blackmouth",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      121.0,
+      57.0,
+      -158.0,
+      141.0,
+      78.0,
+      -138.0
+     ]
+    },
+    {
+     "id": "fortress-overlook",
+     "name": "Fortress Overlook",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -131.0,
+      70.0,
+      -120.0,
+      -123.0,
+      76.0,
+      -112.0
+     ]
+    },
+    {
+     "id": "ember-arch",
+     "name": "Ember Arch",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -118.0,
+      57.0,
+      121.0,
+      -94.0,
+      77.0,
+      144.0
+     ]
+    }
+   ],
+   "regions": []
+  },
+  "stronghold": {
+   "name": "The Stronghold",
+   "centerX": -150.5,
+   "centerZ": -150.5,
+   "width": 301.0,
+   "extracts": [
+    {
+     "id": "book_drop",
+     "name": "Book Drop",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -23.0,
+      70.0,
+      -154.0,
+      -18.0,
+      79.0,
+      -147.0
+     ]
+    },
+    {
+     "id": "dead_garden",
+     "name": "Dead Garden",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -6.0,
+      64.0,
+      -294.0,
+      -2.0,
+      73.0,
+      -287.0
+     ]
+    },
+    {
+     "id": "motherload",
+     "name": "Motherload",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -240.0,
+      70.0,
+      -13.0,
+      -235.0,
+      75.0,
+      -8.0
+     ]
+    },
+    {
+     "id": "up_and_out",
+     "name": "Up And Out",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -299.0,
+      81.0,
+      -299.0,
+      -295.0,
+      88.0,
+      -295.0
+     ]
+    },
+    {
+     "id": "behind_bars",
+     "name": "Behind Bars",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -299.0,
+      70.0,
+      -93.0,
+      -295.0,
+      76.0,
+      -88.0
+     ]
+    },
+    {
+     "id": "crawlspace",
+     "name": "Crawlspace",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      -41.0,
+      70.0,
+      -5.0,
+      -34.0,
+      78.0,
+      0.0
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "vault",
+     "name": "The Vault",
+     "color": 16749632,
+     "priority": 50,
+     "centre": [
+      0.5,
+      55.5,
+      0.5
+     ],
+     "bounds": [
+      -16.0,
+      48.0,
+      -16.0,
+      17.0,
+      63.0,
+      17.0
+     ],
+     "parts": [
+      [
+       -16.0,
+       48.0,
+       -16.0,
+       17.0,
+       63.0,
+       17.0
+      ]
+     ]
+    },
+    {
+     "id": "keep",
+     "name": "The Keep",
+     "color": 14270596,
+     "priority": 30,
+     "centre": [
+      0.5,
+      79.5,
+      0.5
+     ],
+     "bounds": [
+      -20.0,
+      66.0,
+      -20.0,
+      21.0,
+      93.0,
+      21.0
+     ],
+     "parts": [
+      [
+       -20.0,
+       66.0,
+       -20.0,
+       21.0,
+       93.0,
+       21.0
+      ]
+     ]
+    },
+    {
+     "id": "courtyard",
+     "name": "Courtyard",
+     "color": 14270596,
+     "priority": 20,
+     "centre": [
+      0.5,
+      71.5,
+      0.5
+     ],
+     "bounds": [
+      -32.0,
+      62.0,
+      -32.0,
+      33.0,
+      81.0,
+      33.0
+     ],
+     "parts": [
+      [
+       -32.0,
+       62.0,
+       -32.0,
+       33.0,
+       81.0,
+       33.0
+      ]
+     ]
+    },
+    {
+     "id": "outer_ward",
+     "name": "Outer Ward",
+     "color": 8022613,
+     "priority": 10,
+     "centre": [
+      0.5,
+      72.5,
+      0.5
+     ],
+     "bounds": [
+      -80.0,
+      48.0,
+      -80.0,
+      81.0,
+      97.0,
+      81.0
+     ],
+     "parts": [
+      [
+       -80.0,
+       48.0,
+       -80.0,
+       81.0,
+       97.0,
+       81.0
+      ]
+     ]
+    }
+   ]
+  },
+  "woods": {
+   "name": "The Woods",
+   "centerX": 309.0,
+   "centerZ": 309.0,
+   "width": 840.0,
+   "extracts": [
+    {
+     "id": "train_tunnel",
+     "name": "Train Tunnel",
+     "color": 9224530,
+     "holdSeconds": 12.0,
+     "alwaysActive": false,
+     "box": [
+      98.0,
+      -40.0,
+      63.0,
+      112.0,
+      -27.0,
+      73.0
+     ]
+    },
+    {
+     "id": "hollow_stump",
+     "name": "Hollow Stump",
+     "color": 14270596,
+     "holdSeconds": 5.0,
+     "alwaysActive": false,
+     "requires": "husk:key/woods_gate",
+     "box": [
+      235.0,
+      -39.0,
+      172.0,
+      251.0,
+      -28.0,
+      189.0
+     ]
+    },
+    {
+     "id": "fence_gap",
+     "name": "Fence Gap",
+     "color": 9224530,
+     "holdSeconds": 12.0,
+     "alwaysActive": false,
+     "box": [
+      551.0,
+      -45.0,
+      434.0,
+      555.0,
+      -37.0,
+      439.0
+     ]
+    },
+    {
+     "id": "ladder",
+     "name": "Ladder",
+     "color": 9224530,
+     "holdSeconds": 12.0,
+     "alwaysActive": false,
+     "box": [
+      57.0,
+      -28.0,
+      401.0,
+      67.0,
+      -13.0,
+      409.0
+     ]
+    },
+    {
+     "id": "bunk_house",
+     "name": "Bunk House",
+     "color": 9224530,
+     "holdSeconds": 12.0,
+     "alwaysActive": false,
+     "box": [
+      554.0,
+      -80.0,
+      225.0,
+      557.0,
+      -38.0,
+      228.0
+     ]
+    },
+    {
+     "id": "convoy-tunnel",
+     "name": "Convoy Tunnel",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      463.0,
+      -40.0,
+      -43.0,
+      478.0,
+      -24.0,
+      -34.0
+     ]
+    },
+    {
+     "id": "rockfall-tunnel",
+     "name": "Rockfall Tunnel",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      167.0,
+      -40.0,
+      -54.0,
+      182.0,
+      -25.0,
+      -45.0
+     ]
+    },
+    {
+     "id": "spore-passage",
+     "name": "Spore Passage",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      52.0,
+      -54.0,
+      665.0,
+      65.0,
+      -40.0,
+      674.0
+     ]
+    },
+    {
+     "id": "old-tollgate",
+     "name": "Old Tollgate",
+     "color": 14270596,
+     "holdSeconds": 15.0,
+     "alwaysActive": false,
+     "box": [
+      406.0,
+      -40.0,
+      694.0,
+      421.0,
+      -24.0,
+      703.0
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "id": "deep_woods",
+     "name": "Deep Woods",
+     "color": 6060618,
+     "priority": 10,
+     "centre": [
+      138.5,
+      -24.5,
+      166.5
+     ],
+     "bounds": [
+      79.0,
+      -40.0,
+      77.0,
+      198.0,
+      -9.0,
+      256.0
+     ],
+     "parts": [
+      [
+       79.0,
+       -40.0,
+       77.0,
+       198.0,
+       -9.0,
+       256.0
+      ]
+     ]
+    },
+    {
+     "id": "pine_ridge",
+     "name": "Pine Ridge",
+     "color": 6060618,
+     "priority": 10,
+     "centre": [
+      310.0,
+      -28.5,
+      307.5
+     ],
+     "bounds": [
+      64.0,
+      -39.0,
+      254.0,
+      556.0,
+      -18.0,
+      361.0
+     ],
+     "parts": [
+      [
+       64.0,
+       -39.0,
+       254.0,
+       556.0,
+       -18.0,
+       361.0
+      ]
+     ]
+    },
+    {
+     "id": "river_bend",
+     "name": "River Bend",
+     "color": 7245736,
+     "priority": 15,
+     "centre": [
+      344.5,
+      -32.0,
+      438.5
+     ],
+     "bounds": [
+      135.0,
+      -40.0,
+      323.0,
+      554.0,
+      -24.0,
+      554.0
+     ],
+     "parts": [
+      [
+       135.0,
+       -40.0,
+       323.0,
+       554.0,
+       -24.0,
+       554.0
+      ]
+     ]
+    },
+    {
+     "id": "logging_camp",
+     "name": "Logging Camp",
+     "color": 14270596,
+     "priority": 30,
+     "centre": [
+      56.5,
+      80.5,
+      -7.5
+     ],
+     "bounds": [
+      -16.0,
+      60.0,
+      -64.0,
+      129.0,
+      101.0,
+      49.0
+     ],
+     "parts": [
+      [
+       -16.0,
+       60.0,
+       -64.0,
+       129.0,
+       101.0,
+       49.0
+      ]
+     ]
+    },
+    {
+     "id": "hunters_cabin",
+     "name": "Hunter's Cabin",
+     "color": 14270596,
+     "priority": 40,
+     "centre": [
+      132.0,
+      -30.5,
+      408.5
+     ],
+     "bounds": [
+      107.0,
+      -39.0,
+      360.0,
+      157.0,
+      -22.0,
+      457.0
+     ],
+     "parts": [
+      [
+       107.0,
+       -39.0,
+       360.0,
+       157.0,
+       -22.0,
+       457.0
+      ]
+     ]
+    },
+    {
+     "id": "caves",
+     "name": "Caves",
+     "color": 8024416,
+     "priority": 30,
+     "centre": [
+      442.0,
+      -45.5,
+      460.0
+     ],
+     "bounds": [
+      315.0,
+      -59.0,
+      113.0,
+      497.0,
+      -35.0,
+      530.0
+     ],
+     "parts": [
+      [
+       387.0,
+       -56.0,
+       390.0,
+       497.0,
+       -35.0,
+       530.0
+      ],
+      [
+       315.0,
+       -59.0,
+       113.0,
+       441.0,
+       -35.0,
+       231.0
+      ]
+     ]
+    },
+    {
+     "id": "mineshaft",
+     "name": "Mineshaft",
+     "color": 8024416,
+     "priority": 35,
+     "centre": [
+      294.5,
+      -41.5,
+      326.0
+     ],
+     "bounds": [
+      278.0,
+      -48.0,
+      302.0,
+      311.0,
+      -35.0,
+      350.0
+     ],
+     "parts": [
+      [
+       278.0,
+       -48.0,
+       302.0,
+       311.0,
+       -35.0,
+       350.0
+      ]
+     ]
+    },
+    {
+     "id": "compound",
+     "name": "Compound",
+     "color": 14270596,
+     "priority": 30,
+     "centre": [
+      316.69136496514506,
+      -15.199123004272543,
+      306.2743422532044
+     ],
+     "bounds": [
+      278.0,
+      -48.0,
+      259.0,
+      364.0,
+      18.0,
+      350.0
+     ],
+     "parts": [
+      [
+       279.0,
+       -37.0,
+       259.0,
+       364.0,
+       18.0,
+       345.0
+      ],
+      [
+       278.0,
+       -48.0,
+       302.0,
+       311.0,
+       -35.0,
+       350.0
+      ]
+     ]
+    },
+    {
+     "id": "compound_roof",
+     "name": "Compound Roof",
+     "color": 14270596,
+     "priority": 40,
+     "centre": [
+      306.0,
+      4.5,
+      297.0
+     ],
+     "bounds": [
+      295.0,
+      -9.0,
+      275.0,
+      317.0,
+      18.0,
+      319.0
+     ],
+     "parts": [
+      [
+       295.0,
+       -9.0,
+       275.0,
+       317.0,
+       18.0,
+       319.0
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

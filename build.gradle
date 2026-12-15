@@ -1,0 +1,111 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/huskui.accesswidener")
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+jar {
+	from('LICENSE')
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.register('deployMod') {
+	group = 'build'
+	description = 'Copies the remapped jar into the mods folder set by huskuiDeployDir'
+	dependsOn tasks.named('remapJar')
+	def deployDir = project.findProperty('huskuiDeployDir')
+	def target = deployDir ? file(deployDir) : null
+	def jarFile = tasks.named('remapJar').flatMap { it.archiveFile }
+	def prefix = project.archives_base_name
+	doLast {
+		if (target == null) {
+			logger.lifecycle('deployMod: huskuiDeployDir not set, skipping')
+			return
+		}
+		if (!target.isDirectory()) {
+			logger.warn("deployMod: ${target} not found, skipping")
+			return
+		}
+		target.listFiles({ f -> f.name.startsWith(prefix + '-') && f.name.endsWith('.jar') } as FileFilter)?.each { it.delete() }
+		copy {
+			from jarFile
+			into target
+		}
+		logger.lifecycle("deployMod: copied ${jarFile.get().asFile.name} to ${target}")
+	}
+}
+
+tasks.named('build') { finalizedBy 'deployMod' }
+
+def latestJson = layout.buildDirectory.file('latest.json')
+def publishedMark = layout.buildDirectory.file('latest-published.txt')
+tasks.register('publishLatest') {
+	group = 'publishing'
+	description = 'Writes latest.json for this version and uploads it to the VPS over SSH'
+	def version = project.mod_version
+	def target = project.findProperty('huskuiSsh')
+	def remote = project.findProperty('huskuiLatestPath') ?: '/var/lib/containerlogger/latest.json'
+	def url = project.findProperty('huskuiDownloadUrl') ?: 'https://www.curseforge.com/minecraft/mc-mods/huskui'
+	def notesFile = file('release-notes.txt')
+	def onBuild = gradle.startParameter.taskNames.every { !it.contains('publishLatest') }
+	doLast {
+		if (!target) {
+			if (onBuild) { logger.lifecycle('publishLatest: huskuiSsh not set, skipping'); return }
+			throw new GradleException('publishLatest: set huskuiSsh=user@host in ~/.gradle/gradle.properties')
+		}
+		def mark = publishedMark.get().asFile
+		if (onBuild && mark.exists() && mark.text.trim() == version) {
+			logger.lifecycle("publishLatest: ${version} already published, skipping")
+			return
+		}
+		def notes = notesFile.exists() ? notesFile.getText('UTF-8').trim() : ''
+		def data = [version: version, url: url, changelog: notes,
+				published: new Date().format("yyyy-MM-dd'T'HH:mm:ssXXX")]
+		def local = latestJson.get().asFile
+		local.parentFile.mkdirs()
+		local.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)), 'UTF-8')
+		def cmd = "cat > '${remote}.tmp' && mv '${remote}.tmp' '${remote}'"
+		def proc = new ProcessBuilder('ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', target.toString(), cmd)
+				.redirectInput(local).redirectErrorStream(true).start()
+		def out = proc.inputStream.getText('UTF-8')
+		if (proc.waitFor() != 0) throw new GradleException("publishLatest: ssh failed: ${out}")
+		mark.setText(version, 'UTF-8')
+		logger.lifecycle("publishLatest: ${target}:${remote} now says ${version}")
+	}
+}
+if ((project.findProperty('huskuiPublishOnBuild') ?: 'false').toString() == 'true') {
+	tasks.named('build') { finalizedBy 'publishLatest' }
+}

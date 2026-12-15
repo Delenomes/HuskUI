@@ -1,0 +1,874 @@
+{
+ "formatVersion": 1,
+ "generated": "2026-11-29T04:11:23.066643328Z",
+ "items": {
+  "armor/wooden_boots": {
+   "name": "Wooden Boots",
+   "rarity": "COMMON",
+   "category": "ARMOR",
+   "type": "ARMOR",
+   "stack": 1,
+   "material": "minecraft:leather_boots",
+   "model": "nexo:husk_wooden_boots"
+  },
+  "armor/wooden_chestplate": {
+   "name": "Wooden Chestplate",
+   "rarity": "COMMON",
+   "category": "ARMOR",
+   "type": "ARMOR",
+   "stack": 1,
+   "material": "minecraft:leather_chestplate",
+   "model": "nexo:husk_wooden_chestplate"
+  },
+  "armor/wooden_helmet": {
+   "name": "Wooden Helmet",
+   "rarity": "COMMON",
+   "category": "ARMOR",
+   "type": "ARMOR",
+   "stack": 1,
+   "material": "minecraft:leather_helmet",
+   "model": "nexo:husk_wooden_helmet"
+  },
+  "armor/wooden_leggings": {
+   "name": "Wooden Leggings",
+   "rarity": "COMMON",
+   "category": "ARMOR",
+   "type": "ARMOR",
+   "stack": 1,
+   "material": "minecraft:leather_leggings",
+   "model": "nexo:husk_wooden_leggings"
+  },
+  "backpack/1": {
+   "name": "Small Backpack",
+   "rarity": "COMMON",
+   "category": "ITEM",
+   "type": "BACKPACK",
+   "stack": 1,
+   "material": "minecraft:leather_chestplate",
+   "model": "nexo:techno_small_backpack_normal",
+   "soldBy": [
+    {
+     "price": 300.0,
+     "trader": "goblin",
+     "level": 1
+    }
+   ]
+  },
+  "backpack/2": {
+   "name": "Field Backpack",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "BACKPACK",
+   "stack": 1,
+   "material": "minecraft:leather_chestplate",
+   "model": "nexo:techno_medium_backpack_normal",
+   "soldBy": [
+    {
+     "price": 1500.0,
+     "trader": "goblin",
+     "level": 3
+    }
+   ]
+  },
+  "backpack/3": {
+   "name": "Raider Backpack",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "BACKPACK",
+   "stack": 1,
+   "material": "minecraft:leather_chestplate",
+   "model": "nexo:techno_large_backpack_normal",
+   "soldBy": [
+    {
+     "price": 9000.0,
+     "trader": "goblin",
+     "level": 5
+    }
+   ]
+  },
+  "boss/evoker_staff": {
+   "name": "Evoker Staff",
+   "rarity": "LEGENDARY",
+   "category": "WEAPON",
+   "type": "WEAPON",
+   "stack": 1,
+   "material": "minecraft:blaze_rod"
+  },
+  "boss/stimmer": {
+   "name": "The Stimmer",
+   "rarity": "LEGENDARY",
+   "category": "WEAPON",
+   "type": "WEAPON",
+   "stack": 1,
+   "material": "minecraft:iron_axe"
+  },
+  "boss/welding_mask": {
+   "name": "Welding Mask",
+   "rarity": "LEGENDARY",
+   "category": "ARMOR",
+   "type": "ARMOR",
+   "stack": 1,
+   "material": "minecraft:iron_helmet",
+   "maxDurability": 10
+  },
+  "gadget/barricade": {
+   "name": "Barricade",
+   "rarity": "COMMON",
+   "category": "BLOCK",
+   "type": "GADGET",
+   "stack": 8,
+   "material": "minecraft:oak_fence",
+   "model": "nexo:techno_wood_barricade",
+   "soldBy": [
+    {
+     "price": 120.0,
+     "trader": "gadget",
+     "level": 1
+    }
+   ]
+  },
+  "gadget/bear_trap": {
+   "name": "Bear Trap",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "GADGET",
+   "stack": 4,
+   "material": "minecraft:iron_trapdoor",
+   "model": "nexo:techno_bear_trap_open",
+   "soldBy": [
+    {
+     "price": 300.0,
+     "trader": "gadget",
+     "level": 1
+    }
+   ]
+  },
+  "gadget/f1_grenade": {
+   "name": "F1 Grenade",
+   "rarity": "UNCOMMON",
+   "category": "WEAPON",
+   "type": "GADGET",
+   "stack": 3,
+   "material": "minecraft:firework_star",
+   "model": "nexo:grenade",
+   "soldBy": [
+    {
+     "price": 250.0,
+     "trader": "gadget",
+     "level": 1
+    }
+   ]
+  },
+  "gadget/impact_grenade": {
+   "name": "Impact Grenade",
+   "rarity": "RARE",
+   "category": "WEAPON",
+   "type": "GADGET",
+   "stack": 1,
+   "material": "minecraft:firework_star",
+   "model": "nexo:techno_rgo"
+  },
+  "gadget/paste": {
+   "name": "Paste",
+   "rarity": "COMMON",
+   "category": "BLOCK",
+   "type": "GADGET",
+   "stack": 32,
+   "material": "minecraft:moss_block",
+   "soldBy": [
+    {
+     "price": 40.0,
+     "trader": "gadget",
+     "level": 1
+    }
+   ]
+  },
+  "gadget/piss_nuke": {
+   "name": "Piss Nuke",
+   "rarity": "EXOTIC",
+   "category": "WEAPON",
+   "type": "GADGET",
+   "stack": 1,
+   "material": "minecraft:splash_potion",
+   "cooldownSeconds": 0.0
+  },
+  "gadget/primed_tnt": {
+   "name": "Primed TNT",
+   "rarity": "UNCOMMON",
+   "category": "WEAPON",
+   "type": "GADGET",
+   "stack": 3,
+   "material": "minecraft:tnt"
+  },
+  "gadget/scanner": {
+   "name": "Scanner",
+   "rarity": "RARE",
+   "category": "TOOL",
+   "type": "GADGET",
+   "stack": 3,
+   "material": "minecraft:recovery_compass",
+   "cooldownSeconds": 0.0,
+   "durationSeconds": 10.0
+  },
+  "gadget/sticky_grenade": {
+   "name": "Sticky Grenade",
+   "rarity": "UNCOMMON",
+   "category": "WEAPON",
+   "type": "GADGET",
+   "stack": 3,
+   "material": "minecraft:firework_star",
+   "model": "nexo:sticky_granade",
+   "soldBy": [
+    {
+     "price": 400.0,
+     "trader": "gadget",
+     "level": 2
+    }
+   ]
+  },
+  "gadget/trauma_pack": {
+   "name": "Trauma Pack",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "GADGET",
+   "stack": 2,
+   "material": "minecraft:rabbit_hide",
+   "uses": 1,
+   "healHearts": 10.0,
+   "useSeconds": 3.0,
+   "cooldownSeconds": 30.0
+  },
+  "gadget/zipline": {
+   "name": "Zipline",
+   "rarity": "UNCOMMON",
+   "category": "TOOL",
+   "type": "GADGET",
+   "stack": 1,
+   "material": "minecraft:crossbow",
+   "model": "nexo:zipline",
+   "soldBy": [
+    {
+     "price": 600.0,
+     "trader": "gadget",
+     "level": 2
+    }
+   ]
+  },
+  "gun/nailgun": {
+   "name": "Nailgun",
+   "rarity": "EPIC",
+   "category": "WEAPON",
+   "type": "WEAPON",
+   "stack": 1,
+   "material": "minecraft:iron_horse_armor",
+   "model": "nexo:husk_nailgun",
+   "maxDurability": 300
+  },
+  "head/player": {
+   "name": "Survivor's Head",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "HEAD",
+   "stack": 16,
+   "material": "minecraft:player_head"
+  },
+  "key/bedroom": {
+   "name": "Bedroom Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_2d_key_diamond",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/computer_lab": {
+   "name": "Computer Lab Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_key_diamond",
+   "keyMode": "SINGLE"
+  },
+  "key/gear_room": {
+   "name": "Gear Room Key",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "keyMode": "SINGLE",
+   "opens": [
+    "gear_chest",
+    "door:gear_room"
+   ]
+  },
+  "key/keep": {
+   "name": "Keep Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "keyMode": "COUNTED",
+   "keyUses": 3
+  },
+  "key/safe": {
+   "name": "Safe Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_key_gold",
+   "keyMode": "COUNTED",
+   "keyUses": 1,
+   "opens": [
+    "safe"
+   ]
+  },
+  "key/safehouse": {
+   "name": "Safehouse Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_2d_key_iron",
+   "keyMode": "SINGLE"
+  },
+  "key/spire": {
+   "name": "Spire Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "keyMode": "COUNTED",
+   "keyUses": 3
+  },
+  "key/stronghold_prison_1": {
+   "name": "Cellar Key 201",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_prison_2": {
+   "name": "Cellar Key 205",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_prison_3": {
+   "name": "Cellar Key 209",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_prison_4": {
+   "name": "Cellar Key 102",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_prison_5": {
+   "name": "Cellar Key 105",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_prison_6": {
+   "name": "Cellar Key 110",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_prison_7": {
+   "name": "Cellar Key 207",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_prison_8": {
+   "name": "Cellar Key 113",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:trial_key",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_special_1": {
+   "name": "Infirmary Key",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_key_emerald",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/stronghold_special_2": {
+   "name": "Armory Key",
+   "rarity": "LEGENDARY",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_key_iron",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/tower": {
+   "name": "Tower Key",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_2d_key_amethyst",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/vault": {
+   "name": "Vault Key",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "keyMode": "COUNTED",
+   "keyUses": 2
+  },
+  "key/witch_tower": {
+   "name": "Witch Tower Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "model": "nexo:fv_2d_key_stone",
+   "keyMode": "COUNTED",
+   "keyUses": 1
+  },
+  "key/woods_gate": {
+   "name": "Cabin Key",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "KEY",
+   "stack": 1,
+   "material": "minecraft:tripwire_hook",
+   "keyMode": "COUNTED",
+   "keyUses": 3
+  },
+  "med/bandage": {
+   "name": "Bandage",
+   "rarity": "COMMON",
+   "category": "ITEM",
+   "type": "MEDICAL",
+   "stack": 16,
+   "material": "minecraft:paper",
+   "model": "nexo:techno_rust_bandages",
+   "uses": 1,
+   "healHearts": 1.0,
+   "useSeconds": 2.0,
+   "cooldownSeconds": 0.0
+  },
+  "med/medkit": {
+   "name": "Medkit",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "MEDICAL",
+   "stack": 1,
+   "material": "minecraft:book",
+   "uses": 3,
+   "healHearts": 8.0,
+   "useSeconds": 5.0,
+   "cooldownSeconds": 3.0
+  },
+  "med/painkillers": {
+   "name": "Painkillers",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "MEDICAL",
+   "stack": 8,
+   "material": "minecraft:sugar",
+   "uses": 1,
+   "healHearts": 0.0,
+   "useSeconds": 1.2,
+   "cooldownSeconds": 15.0
+  },
+  "med/stim": {
+   "name": "Stim",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "MEDICAL",
+   "stack": 4,
+   "material": "minecraft:blaze_rod",
+   "uses": 1,
+   "healHearts": 2.0,
+   "useSeconds": 0.0,
+   "cooldownSeconds": 20.0
+  },
+  "money/large": {
+   "name": "Money Note",
+   "rarity": "RARE",
+   "category": "CURRENCY",
+   "type": "MONEY",
+   "stack": 1,
+   "material": "minecraft:paper"
+  },
+  "money/medium": {
+   "name": "Money Note",
+   "rarity": "UNCOMMON",
+   "category": "CURRENCY",
+   "type": "MONEY",
+   "stack": 1,
+   "material": "minecraft:paper"
+  },
+  "money/note": {
+   "name": "Money Note",
+   "rarity": "UNCOMMON",
+   "category": "CURRENCY",
+   "type": "MONEY",
+   "stack": 1,
+   "material": "minecraft:paper"
+  },
+  "money/small": {
+   "name": "Money Note",
+   "rarity": "COMMON",
+   "category": "CURRENCY",
+   "type": "MONEY",
+   "stack": 1,
+   "material": "minecraft:paper"
+  },
+  "money/stash": {
+   "name": "Money Note",
+   "rarity": "EPIC",
+   "category": "CURRENCY",
+   "type": "MONEY",
+   "stack": 1,
+   "material": "minecraft:paper"
+  },
+  "nugget/copper_nugget": {
+   "name": "Raw Copper Nugget",
+   "rarity": "COMMON",
+   "category": "ITEM",
+   "type": "NUGGET",
+   "stack": 64,
+   "material": "minecraft:copper_nugget",
+   "model": "nexo:common_nugget_material_1"
+  },
+  "nugget/diamond_nugget": {
+   "name": "Diamond Shard",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "NUGGET",
+   "stack": 64,
+   "material": "minecraft:diamond",
+   "model": "nexo:common_nugget_material_4"
+  },
+  "nugget/glowstone_shard": {
+   "name": "Glowstone Shard",
+   "rarity": "COMMON",
+   "category": "ITEM",
+   "type": "NUGGET",
+   "stack": 64,
+   "material": "minecraft:glowstone_dust",
+   "model": "nexo:common_nugget_material_6"
+  },
+  "nugget/gold_nugget": {
+   "name": "Raw Gold Nugget",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "NUGGET",
+   "stack": 64,
+   "material": "minecraft:gold_nugget",
+   "model": "nexo:common_nugget_material_3"
+  },
+  "nugget/iron_nugget": {
+   "name": "Raw Iron Nugget",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "NUGGET",
+   "stack": 64,
+   "material": "minecraft:iron_nugget",
+   "model": "nexo:common_nugget_material_2"
+  },
+  "nugget/lapis_nugget": {
+   "name": "Lapis Shard",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "NUGGET",
+   "stack": 64,
+   "material": "minecraft:lapis_lazuli",
+   "model": "nexo:common_nugget_material_5"
+  },
+  "shield/copper": {
+   "name": "Copper Shield",
+   "rarity": "COMMON",
+   "category": "WEAPON",
+   "type": "SHIELD",
+   "stack": 1,
+   "material": "minecraft:shield",
+   "model": "nexo:copper_shield"
+  },
+  "shield/reinforced": {
+   "name": "Reinforced Shield",
+   "rarity": "RARE",
+   "category": "WEAPON",
+   "type": "SHIELD",
+   "stack": 1,
+   "material": "minecraft:shield",
+   "model": "nexo:iron_shield"
+  },
+  "shield/standard": {
+   "name": "Shield",
+   "rarity": "UNCOMMON",
+   "category": "WEAPON",
+   "type": "SHIELD",
+   "stack": 1,
+   "material": "minecraft:shield"
+  },
+  "taunt/laugh": {
+   "name": "Taunt: Laugh",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "TAUNT",
+   "stack": 1,
+   "material": "minecraft:name_tag",
+   "cooldownSeconds": 10.0
+  },
+  "taunt/whistle": {
+   "name": "Taunt: Whistle",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "TAUNT",
+   "stack": 1,
+   "material": "minecraft:name_tag",
+   "cooldownSeconds": 10.0
+  },
+  "upgrade/adrenaline": {
+   "name": "Adrenaline",
+   "rarity": "LEGENDARY",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_adrenaline"
+  },
+  "upgrade/athlete": {
+   "name": "Athlete",
+   "rarity": "EXOTIC",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_athlete"
+  },
+  "upgrade/charmer": {
+   "name": "Charmer",
+   "rarity": "EXOTIC",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_charmer"
+  },
+  "upgrade/deadpool": {
+   "name": "Deadpool",
+   "rarity": "EXOTIC",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_deadpool"
+  },
+  "upgrade/extra_gadget": {
+   "name": "Extra Gadget",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_extra_gadget"
+  },
+  "upgrade/extra_healing": {
+   "name": "Extra Healing",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_extra_healing"
+  },
+  "upgrade/extra_weapon": {
+   "name": "Extra Weapon",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_extra_weapon"
+  },
+  "upgrade/fireproof": {
+   "name": "Fireproof",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_fireproof"
+  },
+  "upgrade/flex_slot": {
+   "name": "Extra Flex Slot",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_flex_slot"
+  },
+  "upgrade/healthy": {
+   "name": "Healthy",
+   "rarity": "LEGENDARY",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_healthy"
+  },
+  "upgrade/healthy_survivor": {
+   "name": "Healthy Survivor",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_healthy_survivor"
+  },
+  "upgrade/infinite_bandages": {
+   "name": "Infinite Bandages",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_infinite_bandages"
+  },
+  "upgrade/light": {
+   "name": "Light",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_light"
+  },
+  "upgrade/metabolism": {
+   "name": "Metabolism",
+   "rarity": "RARE",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_metabolism"
+  },
+  "upgrade/silver_teeth": {
+   "name": "Silver Teeth",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_silver_teeth"
+  },
+  "upgrade/speedy": {
+   "name": "Speedy",
+   "rarity": "EPIC",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_speedy"
+  },
+  "upgrade/strong": {
+   "name": "Strong",
+   "rarity": "LEGENDARY",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_strong"
+  },
+  "upgrade/tool_slot": {
+   "name": "Tool Slot",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "UPGRADE",
+   "stack": 1,
+   "material": "minecraft:heart_of_the_sea",
+   "model": "nexo:husk_perk_tool_slot"
+  },
+  "weapon/compound_bow": {
+   "name": "Compound Bow",
+   "rarity": "EPIC",
+   "category": "WEAPON",
+   "type": "WEAPON",
+   "stack": 1,
+   "material": "minecraft:bow",
+   "maxDurability": 100
+  },
+  "weapon/eoka": {
+   "name": "Eoka",
+   "rarity": "RARE",
+   "category": "WEAPON",
+   "type": "WEAPON",
+   "stack": 1,
+   "material": "minecraft:golden_horse_armor",
+   "model": "nexo:husk_eoka",
+   "maxDurability": 25
+  },
+  "weapon/eoka_ammo": {
+   "name": "Eoka Ammo",
+   "rarity": "UNCOMMON",
+   "category": "ITEM",
+   "type": "AMMO",
+   "stack": 64,
+   "material": "minecraft:firework_star"
+  }
+ }
+}
