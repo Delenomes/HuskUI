@@ -26,6 +26,7 @@ final class ContainerSpots {
 		int misses;
 		boolean tracked;
 		boolean revealed;
+		boolean done;
 		String bestSig;
 		int colour = 0xFFD257;
 

@@ -21,6 +21,7 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.Registries;
 import net.minecraft.state.property.Properties;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.AffineTransformation;
 import net.minecraft.util.math.BlockPos;
@@ -47,6 +48,7 @@ final class SpotGhosts {
 	private static ClientWorld lastWorld;
 	private static int nextId = -3_000_000, tickN;
 	private static boolean warned;
+	private static Object warnedRaid;
 
 	private SpotGhosts() {}
 
@@ -79,7 +81,7 @@ final class SpotGhosts {
 		for (Map.Entry<Long, ContainerSpots.Spot> en : Minimap.pendingSpots()) {
 			ContainerSpots.Spot sp = en.getValue();
 			if (!sp.tracked || sp.kind == ContainerSpots.CART) continue;
-			if (sp.revealed) continue;
+			if (sp.revealed || sp.done) continue;
 			double dx = sp.x - px, dy = sp.y - py, dz = sp.z - pz;
 			if (dx * dx + dy * dy + dz * dz > r2) continue;
 			keep.add(en.getKey());
@@ -118,11 +120,25 @@ final class SpotGhosts {
 		for (int i = 0; i < 4; i++) particle(w, ParticleTypes.LARGE_SMOKE, cx, cy, cz, 0.35, 0.03);
 		for (int i = 0; i < 12; i++) particle(w, ParticleTypes.SMOKE, cx, cy, cz, 0.45, 0.05);
 		puffs.add(new Puff(cx, cy, cz));
+		boolean placed = false;
 		try {
-			placeSign(client, w, sp, name);
+			placed = placeSign(client, w, sp, name);
 		} catch (Throwable t) {
 			System.err.println("[HuskUI] could not place the sign of a vanished fake container: " + t);
 		}
+		if (placed) signNotice(client);
+	}
+
+	private static void signNotice(MinecraftClient client) {
+		if (client.player == null) return;
+		client.player.sendMessage(Text.literal("Sign placed at empty container spot"), true);
+		Object raid = RaidSession.current() != null ? RaidSession.current() : client.world;
+		if (!Tracking.emptySpotWarning() || raid == warnedRaid) return;
+		warnedRaid = raid;
+		client.player.sendMessage(Text.literal("[HuskUI]").formatted(Formatting.GOLD)
+				.append(Text.literal(" \u00BB ").formatted(Formatting.DARK_GRAY))
+				.append(Text.literal("Potential container spot ended up being empty. The container was replaced with a sign to indicate the spot container could have spawned at.").formatted(Formatting.WHITE))
+				.append(Text.literal("\nDisable this warning in settings.").formatted(Formatting.GRAY)), false);
 	}
 
 	static boolean isFakeSign(long blockKey) { return !signs.isEmpty() && signs.contains(blockKey); }
@@ -142,8 +158,8 @@ final class SpotGhosts {
 				z + (RNG.nextDouble() - 0.5) * 2 * spread, 0, rise * (0.5 + RNG.nextDouble()), 0);
 	}
 
-	private static void placeSign(MinecraftClient client, ClientWorld w, ContainerSpots.Spot sp, String name) {
-		if (name == null || name.isBlank()) return;
+	private static boolean placeSign(MinecraftClient client, ClientWorld w, ContainerSpots.Spot sp, String name) {
+		if (name == null || name.isBlank()) return false;
 		BlockPos o = BlockPos.ofFloored(sp.x, sp.y, sp.z), best = null;
 		double bd = Double.MAX_VALUE;
 		int bdy = 0;
@@ -153,7 +169,7 @@ final class SpotGhosts {
 			double ex = p.getX() + 0.5 - sp.x, ey = p.getY() + 0.5 - sp.y, ez = p.getZ() + 0.5 - sp.z, d = ex * ex + ey * ey + ez * ez;
 			if (best == null || d < bd - 1e-6 || (d < bd + 1e-6 && dy > bdy)) { best = p; bd = d; bdy = dy; }
 		}
-		if (best == null) return;
+		if (best == null) return false;
 		float yaw = client.player != null ? client.player.getYaw() : 0f;
 		BlockState st = Blocks.OAK_SIGN.getDefaultState().with(Properties.ROTATION, RotationPropertyHelper.fromYaw(yaw + 180f));
 		w.setBlockState(best, st, Block.NOTIFY_LISTENERS | Block.FORCE_STATE);
@@ -166,6 +182,7 @@ final class SpotGhosts {
 		}
 		sign.setText(signText(client, name), true);
 		signs.add(best.asLong());
+		return true;
 	}
 
 	private static SignText signText(MinecraftClient client, String name) {
@@ -177,10 +194,11 @@ final class SpotGhosts {
 			else cur = next;
 		}
 		if (!cur.isEmpty()) lines.add(cur);
-		int start = lines.size() >= 3 ? 0 : 1;
+		while (lines.size() > 3) lines.remove(lines.size() - 1);
+		int start = lines.size() + 1 >= 3 ? 0 : 1;
 		SignText t = new SignText();
-		for (int i = 0; i < lines.size() && start + i < 4; i++) t = t.withMessage(start + i, Text.literal(lines.get(i)));
-		return t;
+		for (int i = 0; i < lines.size(); i++) t = t.withMessage(start + i, Text.literal(lines.get(i)));
+		return t.withMessage(start + lines.size(), Text.literal("Potential spot").formatted(Formatting.DARK_GRAY));
 	}
 
 	static void removeAll(ClientWorld w) {

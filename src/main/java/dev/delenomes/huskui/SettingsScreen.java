@@ -16,7 +16,7 @@ public class SettingsScreen extends Screen {
 	private static final int ROW = 22, CTRL = 120;
 	private int W;
 	private static String selected = "Minimap";
-	private static final String[] FEATURES = { "Minimap", "Catalogue", "Stash", "Raid Planner" };
+	private static final String[] FEATURES = { "Minimap", "Catalogue", "Stash", "Raid Planner", "Tracker" };
 	private static final String MISC = "Miscellaneous";
 	private static final int LEFT_W = 150;
 
@@ -70,7 +70,7 @@ public class SettingsScreen extends Screen {
 	}
 
 	private static int optionCount(String feature) {
-		return switch (feature) { case "Minimap" -> 6; case "Catalogue" -> 2; case "Stash" -> 1; case "Raid Planner" -> 1; case "Miscellaneous" -> 3; default -> 0; };
+		return switch (feature) { case "Minimap" -> 6; case "Catalogue" -> 2; case "Stash" -> 1; case "Raid Planner" -> 1; case "Tracker" -> 1; case "Miscellaneous" -> 3; default -> 0; };
 	}
 
 	private int px0() { return 10; }
@@ -149,6 +149,9 @@ public class SettingsScreen extends Screen {
 			}
 			case "Raid Planner" -> {
 				y = toggle(x, y, "Enter Raid Planner upon opening queue menu", Tracking::plannerOnQueueMenu, Tracking::setPlannerOnQueueMenu);
+			}
+			case "Tracker" -> {
+				y = toggle(x, y, "Show a warning when tracking leads to an empty spot", Tracking::emptySpotWarning, Tracking::setEmptySpotWarning);
 			}
 			case "Miscellaneous" -> {
 				y = toggle(x, y, "Return to Hideout when put in spectator", Tracking::autoSpawn, Tracking::setAutoSpawn);

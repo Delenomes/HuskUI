@@ -291,11 +291,11 @@ final class Minimap {
 			if (!(e instanceof DisplayEntity.ItemDisplayEntity d) || d.getId() < 0) continue;
 			long k = key(d.getX(), d.getY(), d.getZ());
 			ContainerSpots.Spot sp = pending.get(k);
-			if (sp == null || sp.kind != ContainerSpots.FURNITURE || !sp.tracked || sp.revealed) continue;
+			if (sp == null || sp.kind != ContainerSpots.FURNITURE || !sp.tracked || sp.revealed || sp.done) continue;
 			ItemStack s = IconCapture.rawStack(d);
 			if (s == null || s.isEmpty()) continue;
 			String sig = sigOf(client, d, s);
-			if (!isTrackedSig(sig)) { SpotGhosts.drop(w, k); pending.remove(k); continue; }
+			if (!isTrackedSig(sig)) { SpotGhosts.drop(w, k); sp.done = true; continue; }
 			sp.revealed = true;
 			sp.bestSig = sig;
 			sp.yaw = d.getYaw();
@@ -316,14 +316,13 @@ final class Minimap {
 			ItemStack s = IconCapture.rawStack(d);
 			if (s != null && !s.isEmpty()) shown.add(key(d.getX(), d.getY(), d.getZ()));
 		}
-		for (var it = pending.entrySet().iterator(); it.hasNext(); ) {
-			var en = it.next();
+		for (var en : pending.entrySet()) {
 			long k = en.getKey();
 			ContainerSpots.Spot sp = en.getValue();
-			if (!sp.tracked) continue;
+			if (!sp.tracked || sp.done) continue;
 			boolean block = sp.kind != ContainerSpots.FURNITURE;
 			BlockPos bp = BlockPos.ofFloored(sp.x, sp.y, sp.z);
-			if (sp.kind == ContainerSpots.BLOCK && ContainerWorld.isSearchedBlock(bp.asLong())) { SpotGhosts.drop(w, k); it.remove(); continue; }
+			if (sp.kind == ContainerSpots.BLOCK && ContainerWorld.isSearchedBlock(bp.asLong())) { SpotGhosts.drop(w, k); sp.done = true; continue; }
 			if (!block && shown.contains(k)) { sp.misses = 0; continue; }
 			double dx = sp.x - px, dz = sp.z - pz;
 			boolean inView = dx * look.x + (sp.y + 0.5 - eye.y) * look.y + dz * look.z > -0.2 * Math.sqrt(dx * dx + dz * dz + (sp.y + 0.5 - eye.y) * (sp.y + 0.5 - eye.y));
@@ -333,12 +332,12 @@ final class Minimap {
 				String real = realSig(client, sp, bp);
 				if (real != null) {
 					sp.misses = 0;
-					if (!isTrackedSig(real)) { SpotGhosts.drop(w, k); it.remove(); }
+					if (!isTrackedSig(real)) { SpotGhosts.drop(w, k); sp.done = true; }
 					else if (!sp.revealed) { sp.revealed = true; SpotGhosts.drop(w, k); }
 					continue;
 				}
 			}
-			if (++sp.misses >= SPOT_MISSES) { SpotGhosts.vanish(client, k, sp, nameOf(sp.bestSig)); it.remove(); }
+			if (++sp.misses >= SPOT_MISSES) { SpotGhosts.vanish(client, k, sp, nameOf(sp.bestSig)); sp.done = true; }
 		}
 	}
 
@@ -351,7 +350,8 @@ final class Minimap {
 				if (e.getUuid().equals(entity)) { k = key(e.getX(), e.getY(), e.getZ()); break; }
 			}
 		}
-		if (k != Long.MIN_VALUE && pending.remove(k) != null) SpotGhosts.drop(client.world, k);
+		ContainerSpots.Spot sp = k == Long.MIN_VALUE ? null : pending.get(k);
+		if (sp != null) { sp.done = true; SpotGhosts.drop(client.world, k); }
 	}
 
 	static java.util.Set<Map.Entry<Long, ContainerSpots.Spot>> pendingSpots() { return pending.entrySet(); }
@@ -396,22 +396,14 @@ final class Minimap {
 	private static void scan(MinecraftClient client) {
 		if (indexAge-- <= 0 || trackedVersion != Tracking.version()) rebuildIndex();
 		if (sigToName.isEmpty() && sigNames.isEmpty()) return;
-		double px = client.player.getX(), pz = client.player.getZ();
-		Set<Long> live = new HashSet<>();
-		Map<Long, DisplayEntity.ItemDisplayEntity> shownEnt = new HashMap<>();
-		Map<Long, String> shownSig = new HashMap<>();
 		for (Entity e : client.world.getEntities()) {
 			if (!(e instanceof DisplayEntity.ItemDisplayEntity d)) continue;
-			if (Math.abs(d.getX() - px) < SPOT_RANGE && Math.abs(d.getZ() - pz) < SPOT_RANGE) live.add(key(d.getX(), d.getY(), d.getZ()));
 			ItemStack s = IconCapture.rawStack(d);
 			if (s == null || s.isEmpty()) continue;
-			shownEnt.put(key(d.getX(), d.getY(), d.getZ()), d);
 			String sig = sigOf(client, d, s);
-			shownSig.put(key(d.getX(), d.getY(), d.getZ()), sig);
 			String name = sig == null ? null : sigToName.get(sig);
 			if (name != null) seen.put(key(d.getX(), d.getY(), d.getZ()), new Pt(d.getX(), d.getY(), d.getZ(), name));
 		}
-		seen.entrySet().removeIf(en -> Math.abs(en.getValue().x() - px) < 40 && Math.abs(en.getValue().z() - pz) < 40 && !live.contains(en.getKey()));
 	}
 
 	static long spotKey(double x, double y, double z) { return key(x, y, z); }

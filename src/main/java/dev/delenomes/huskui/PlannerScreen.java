@@ -38,7 +38,8 @@ public class PlannerScreen extends Screen {
 	private static final int CARD_BG = 0xFF1B1B2B, CARD_EDGE = 0xFF2A2A40, CARD_HOVER = 0xFF22223A, SEL_BG = 0xFF2A2410, SEL_EDGE = 0xFF6B5A2A;
 	private static final String LOCKED = "Play one raid on this map to unlock planning";
 
-	private final boolean openMenu;
+	private final boolean openMenu, inRaid;
+	private RaidMenu.State saved;
 	private boolean started, closing, handover, backdropDrawn;
 
 	private int side, panelW, lx, mapX, mapY, rx, top, bottom;
@@ -48,6 +49,7 @@ public class PlannerScreen extends Screen {
 	private static boolean hiRes = true;
 	private final List<SpotView> spots = new ArrayList<>();
 	private final List<Mark> marks = new ArrayList<>();
+	private final Map<Long, Integer> markSel = new HashMap<>();
 	private final Map<String, Integer> typeCounts = new LinkedHashMap<>();
 	private final Set<String> keysHeld = new HashSet<>();
 	private int heldTick;
@@ -77,12 +79,15 @@ public class PlannerScreen extends Screen {
 	PlannerScreen(boolean openMenu) {
 		super(Text.literal("Raid Planner"));
 		this.openMenu = openMenu;
+		this.inRaid = RaidSession.map() != null;
 	}
 
 	static void openFromKey(MinecraftClient c) {
-		if (c.currentScreen != null || c.player == null || RaidSession.map() != null || !HuskGate.display()) return;
-		c.setScreen(new PlannerScreen(true));
+		if (c.currentScreen != null || c.player == null || !HuskGate.display()) return;
+		c.setScreen(new PlannerScreen(RaidSession.map() == null));
 	}
+
+	private RaidMenu.State menu() { return inRaid ? saved : RaidMenu.raid(); }
 
 	boolean isClosing() { return closing; }
 
@@ -90,8 +95,11 @@ public class PlannerScreen extends Screen {
 	protected void init() {
 		if (started) return;
 		started = true;
-		RaidMenu.plannerOpened();
-		if (openMenu) RaidMenu.open();
+		if (inRaid) saved = RaidMenu.snapshot(RaidSession.map());
+		else {
+			RaidMenu.plannerOpened();
+			if (openMenu) RaidMenu.open();
+		}
 		List<String> ks = MapPictures.keys();
 		localKey = ks.isEmpty() ? (Minimap.mapKeys().isEmpty() ? null : Minimap.mapKeys().get(0)) : ks.get(0);
 	}
@@ -104,7 +112,7 @@ public class PlannerScreen extends Screen {
 
 	@Override
 	public void removed() {
-		RaidMenu.plannerClosed(!handover);
+		if (!inRaid) RaidMenu.plannerClosed(!handover);
 		super.removed();
 	}
 
@@ -114,7 +122,7 @@ public class PlannerScreen extends Screen {
 	@Override
 	public void tick() {
 		MinecraftClient c = MinecraftClient.getInstance();
-		if (c.player == null || RaidSession.map() != null) { handover = true; closing = true; c.setScreen(null); return; }
+		if (c.player == null || (RaidSession.map() != null) != inRaid) { handover = true; closing = true; c.setScreen(null); return; }
 		if (++heldTick % 20 == 1) {
 			keysHeld.clear();
 			var inv = c.player.getInventory();
@@ -139,6 +147,7 @@ public class PlannerScreen extends Screen {
 	}
 
 	private String currentKey() {
+		if (inRaid) return RaidSession.map() != null ? RaidSession.map() : viewKey;
 		RaidMenu.State st = RaidMenu.raid();
 		if (RaidMenu.queued() && !RaidMenu.queuedMap().isEmpty()) return RaidMenu.keyOf(RaidMenu.queuedMap());
 		if (st != null && st.selected != null) return RaidMenu.keyOf(st.selected);
@@ -151,9 +160,18 @@ public class PlannerScreen extends Screen {
 
 	private List<MapCard> cards() {
 		List<MapCard> out = new ArrayList<>();
-		RaidMenu.State st = RaidMenu.raid();
+		RaidMenu.State st = menu();
 		if (st != null && !st.maps.isEmpty()) {
 			for (RaidMenu.MapEntry e : st.maps) out.add(new MapCard(e.name(), RaidMenu.keyOf(e.name()), e.live(), e.iconFont(), e.iconGlyph()));
+			if (inRaid && viewKey != null) {
+				boolean has = false;
+				for (MapCard c : out) has |= viewKey.equals(c.key());
+				if (!has) out.add(0, new MapCard(Minimap.mapName(viewKey), viewKey, "", null, null));
+			}
+			return out;
+		}
+		if (inRaid) {
+			if (viewKey != null) out.add(new MapCard(Minimap.mapName(viewKey), viewKey, "", null, null));
 			return out;
 		}
 		Set<String> ks = new LinkedHashSet<>(Minimap.mapKeys());
@@ -165,6 +183,7 @@ public class PlannerScreen extends Screen {
 	private void build(String map) {
 		builtFor = map;
 		spots.clear();
+		markSel.clear();
 		typeCounts.clear();
 		if (map == null) return;
 		Set<String> mapNames = new HashSet<>();
@@ -224,7 +243,11 @@ public class PlannerScreen extends Screen {
 			}
 			groups.get(found).add(sp);
 		}
-		for (int i = 0; i < groups.size(); i++) marks.add(new Mark(centres.get(i)[0], centres.get(i)[1], groups.get(i)));
+		for (int i = 0; i < groups.size(); i++) {
+			List<SpotView> g = groups.get(i);
+			g.sort((a, b) -> Double.compare(a.y(), b.y()));
+			marks.add(new Mark(centres.get(i)[0], centres.get(i)[1], g));
+		}
 	}
 
 	private static String shownType(Mark m) {
@@ -248,16 +271,20 @@ public class PlannerScreen extends Screen {
 		return false;
 	}
 
+	private int selIndex(Mark m) {
+		int n = m.spots().size();
+		return n <= 1 ? 0 : Math.floorMod(markSel.getOrDefault(m.spots().get(0).key(), 0), n);
+	}
+
 	private void togglePick(Mark m) {
-		List<SpotView> pickable = new ArrayList<>();
-		boolean anyPicked = false;
-		for (SpotView s : m.spots()) {
-			String t = shownType(s);
-			if (t == null || PlannerState.mode(t) != PlannerState.Mode.PICK) continue;
-			pickable.add(s);
-			anyPicked |= PlannerState.picked(viewKey, s.key());
-		}
-		for (SpotView s : pickable) if (PlannerState.picked(viewKey, s.key()) == anyPicked) PlannerState.togglePick(viewKey, s.key());
+		SpotView s = m.spots().get(selIndex(m));
+		String t = shownType(s);
+		if (t == null || PlannerState.mode(t) != PlannerState.Mode.PICK) return;
+		PlannerState.togglePick(viewKey, s.key());
+	}
+
+	private static String coords(SpotView s) {
+		return (int) Math.floor(s.x()) + ", " + (int) Math.floor(s.y()) + ", " + (int) Math.floor(s.z());
 	}
 
 	private void resetView() {
@@ -329,15 +356,15 @@ public class PlannerScreen extends Screen {
 	private void drawLeft(DrawContext ctx, TextRenderer tr, int mx, int my) {
 		int x0 = lx, w = panelW, x = x0 + 8, iw = w - 16;
 		Ui.panel(ctx, x0, top, x0 + w, bottom);
-		RaidMenu.State st = RaidMenu.raid();
-		boolean live = RaidMenu.raidMenuOpen(), queued = RaidMenu.queued();
+		RaidMenu.State st = menu();
+		boolean live = !inRaid && RaidMenu.raidMenuOpen(), queued = !inRaid && RaidMenu.queued();
 
 		ctx.drawTextWithShadow(tr, "Raid", x, top + 8, Ui.GOLD);
 		if (st != null && !st.party.isEmpty()) {
 			String p = "party " + st.party;
 			ctx.drawTextWithShadow(tr, p, x0 + w - 8 - tr.getWidth(p), top + 8, Ui.DIM);
 		}
-		ctx.drawTextWithShadow(tr, queued ? "Play / In the queue" : "Play / Sectors", x, top + 19, Ui.DIM);
+		ctx.drawTextWithShadow(tr, inRaid ? "Play / In raid" : queued ? "Play / In the queue" : "Play / Sectors", x, top + 19, Ui.DIM);
 
 		int actY = bottom - 8 - 20;
 		int regY = actY - 4 - 18, fullY = regY - 18;
@@ -360,7 +387,7 @@ public class PlannerScreen extends Screen {
 			desc = new ArrayList<>(tr.wrapLines(Text.literal(RaidMenu.queueStatus().isEmpty() ? "Waiting" : RaidMenu.queueStatus()), iw));
 			if (!RaidMenu.queueEstimate().isEmpty()) chips.add("est. " + RaidMenu.queueEstimate());
 		} else if (st == null) {
-			desc = new ArrayList<>(tr.wrapLines(Text.literal("Waiting for the server's raid menu..."), iw));
+			desc = new ArrayList<>(tr.wrapLines(Text.literal(inRaid ? "The raid menu has not been saved yet. Open it once outside a raid." : "Waiting for the server's raid menu..."), iw));
 		} else {
 			desc = new ArrayList<>(tr.wrapLines(Text.literal(st.description), iw));
 			if (!st.sectorsLive.isEmpty()) chips.add(st.sectorsLive + (st.sectorsLive.equals("1") ? " sector" : " sectors"));
@@ -402,12 +429,12 @@ public class PlannerScreen extends Screen {
 		if (listBottom - listTop < 16) return;
 		ctx.enableScissor(x - 1, listTop, x + w + 1, listBottom);
 		int y = listTop - listScroll;
-		boolean server = RaidMenu.raid() != null && !RaidMenu.raid().maps.isEmpty();
+		boolean server = menu() != null && !menu().maps.isEmpty();
 		for (MapCard c : cards) {
 			if (y + CARD > listTop && y < listBottom) {
 				boolean sel = c.key() != null && c.key().equals(viewKey);
-				boolean can = unlocked(c.key());
-				boolean hov = Ui.inside(mx, my, x, y, w, CARD) && my >= listTop && my < listBottom;
+				boolean can = unlocked(c.key()) && (!inRaid || sel);
+				boolean hov = !inRaid && Ui.inside(mx, my, x, y, w, CARD) && my >= listTop && my < listBottom;
 				Ui.pill(ctx, x, y, w, CARD, sel ? SEL_BG : hov ? CARD_HOVER : can ? CARD_BG : 0xFF15151F, sel ? SEL_EDGE : CARD_EDGE);
 				if (sel) ctx.fill(x + 1, y + 2, x + 3, y + CARD - 2, Ui.GOLD);
 				int tx = x + 6, ty = y + 4;
@@ -423,8 +450,8 @@ public class PlannerScreen extends Screen {
 				}
 				int nx = tx + 28, nw = w - (nx - x) - 4;
 				ctx.drawTextWithShadow(tr, tr.trimToWidth(c.name(), nw), nx, y + 6, sel ? Ui.WHITE : can ? Ui.SOFT : Ui.DIM);
-				ctx.drawTextWithShadow(tr, tr.trimToWidth(c.live(), nw), nx, y + 17, GREEN_TEXT);
-				if (y >= listTop && y + CARD <= listBottom && !sel) {
+				ctx.drawTextWithShadow(tr, tr.trimToWidth(c.live(), nw), nx, y + 17, inRaid ? Ui.DIM : GREEN_TEXT);
+				if (!inRaid && y >= listTop && y + CARD <= listBottom && !sel) {
 					if (server) { if (live) button(x, y, w, CARD, () -> { String a = RaidMenu.mapAction(c.name()); if (a != null) RaidMenu.click(a); }); }
 					else button(x, y, w, CARD, () -> localKey = c.key());
 				}
@@ -457,10 +484,12 @@ public class PlannerScreen extends Screen {
 		boolean hb = Ui.inside(mx, my, x, y, 22, 20);
 		Ui.button(ctx, tr, x, y, 22, 20, "\u2190", live ? Ui.Kind.NORMAL : Ui.Kind.OFF, hb);
 		if (live) button(x, y, 22, 20, () -> { handover = true; RaidMenu.clickBack(); closing = true; MinecraftClient.getInstance().setScreen(null); });
-		if (hb) tip = List.of(Text.literal("Back"), ItemView.gray("To the server's Play menu."));
+		if (hb && !inRaid) tip = List.of(Text.literal("Back"), ItemView.gray("To the server's Play menu."));
 		int qx = x + 26, qw = w - 26;
 		boolean hq = Ui.inside(mx, my, qx, y, qw, 20);
-		if (queued) {
+		if (inRaid) {
+			Ui.button(ctx, tr, qx, y, qw, 20, "In raid", Ui.Kind.OFF, hq);
+		} else if (queued) {
 			Ui.button(ctx, tr, qx, y, qw, 20, "Leave queue", Ui.Kind.DANGER, hq);
 			button(qx, y, qw, 20, RaidMenu::unqueue);
 		} else {
@@ -599,10 +628,12 @@ public class PlannerScreen extends Screen {
 
 	private List<Text> spotTip(Mark mk) {
 		List<Text> l = new ArrayList<>();
-		String type = shownType(mk);
+		int n = mk.spots().size();
+		SpotView sel = mk.spots().get(selIndex(mk));
+		String type = shownType(sel);
 		Map<String, Integer> sum = new LinkedHashMap<>();
 		int total = 0;
-		for (SpotView s : mk.spots()) for (int i = 0; i < s.types().size(); i++) { sum.merge(s.types().get(i), s.counts().get(i), Integer::sum); total += s.counts().get(i); }
+		for (int i = 0; i < sel.types().size(); i++) { sum.merge(sel.types().get(i), sel.counts().get(i), Integer::sum); total += sel.counts().get(i); }
 		List<Map.Entry<String, Integer>> types = new ArrayList<>(sum.entrySet());
 		types.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));
 		List<String> checklist = Tracking.items();
@@ -621,17 +652,20 @@ public class PlannerScreen extends Screen {
 		} finally {
 			LootStore.useMap(null);
 		}
-		SpotView s0 = mk.spots().get(0);
-		StringBuilder ys = new StringBuilder();
-		Set<Integer> seenY = new java.util.TreeSet<>();
-		for (SpotView s : mk.spots()) seenY.add((int) Math.floor(s.y()));
-		for (int yv : seenY) { if (ys.length() > 0) ys.append(" / "); ys.append(yv); }
-		l.add(ItemView.gray((int) Math.floor(s0.x()) + ", " + ys + ", " + (int) Math.floor(s0.z())
-				+ (mk.spots().size() > 1 ? "  (" + mk.spots().size() + " spots)" : "")));
+		if (n > 1) {
+			l.add(Text.literal(""));
+			for (SpotView s : mk.spots()) {
+				String t = shownType(s);
+				boolean tracked = t != null && spotTracked(viewKey, s, t);
+				String line = (s == sel ? "\u00BB " : "   ") + coords(s) + (t == null ? "" : "  " + t) + (tracked ? "  (tracked)" : "");
+				l.add(s == sel ? Text.literal(line).formatted(Formatting.WHITE) : ItemView.gray(line));
+			}
+		}
+		l.add(ItemView.gray(n > 1 ? "Scroll to switch entry" : coords(sel)));
 		if (type != null) {
 			PlannerState.Mode m = PlannerState.mode(type);
 			if (m == PlannerState.Mode.PICK)
-				l.add(Text.literal(spotTracked(viewKey, mk) ? "Right-click to stop tracking" : "Right-click to track this container")
+				l.add(Text.literal(spotTracked(viewKey, sel, type) ? "Right-click to stop tracking" : "Right-click to track this container")
 						.formatted(Formatting.GOLD));
 			else if (m == PlannerState.Mode.SHOW) l.add(Text.literal("Show: every one is tracked in raid").formatted(Formatting.GOLD));
 		}
@@ -1026,6 +1060,10 @@ public class PlannerScreen extends Screen {
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
 		if (pickFor != null) return true;
+		if (hoverMark != null && hoverMark.spots().size() > 1 && verticalAmount != 0) {
+			markSel.put(hoverMark.spots().get(0).key(), Math.floorMod(selIndex(hoverMark) + (verticalAmount < 0 ? 1 : -1), hoverMark.spots().size()));
+			return true;
+		}
 		int mx = (int) mouseX, my = (int) mouseY;
 		if (mx >= rx) { scroll -= (int) Math.signum(verticalAmount) * ROW; return true; }
 		if (mx < lx + panelW) { listScroll -= (int) Math.signum(verticalAmount) * (CARD + 3); return true; }

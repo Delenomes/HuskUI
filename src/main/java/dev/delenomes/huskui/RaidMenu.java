@@ -11,10 +11,18 @@ import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.text.TextColor;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -52,6 +60,24 @@ public final class RaidMenu {
 	private static boolean queued;
 	private static String queuedMap = "", queueStatus = "", queueEstimate = "";
 	private static long changed;
+
+	private static final class Saved {
+		List<SavedMap> maps = new ArrayList<>();
+		String selected;
+		boolean waitFuller;
+		String region = "";
+		String party = "";
+		Map<String, SavedDetail> details = new LinkedHashMap<>();
+	}
+
+	private static final class SavedMap { String name; String live; String iconFont; String iconGlyph; }
+
+	private static final class SavedDetail { String description = ""; String sectorsLive = ""; String takes = ""; String status = ""; }
+
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+	private static Saved saved;
+	private static boolean savedLoaded;
+	private static String savedJson;
 
 	private static volatile boolean plannerOpen;
 	private static volatile long swallowUntil;
@@ -157,6 +183,7 @@ public final class RaidMenu {
 			case "Raid" -> {
 				queued = false;
 				raid = parseRaid(tokens, waitOn[0], icons(body), pairs, firstAt);
+				remember(raid);
 				autoRaid = false;
 				if (!plannerOpen) freshRaid = true;
 			}
@@ -410,6 +437,87 @@ public final class RaidMenu {
 		for (MapEntry e : raid.maps) if (e.name().equalsIgnoreCase(displayName)) return e.action();
 		return null;
 	}
+
+	private static Path savedFile() {
+		return FabricLoader.getInstance().getConfigDir().resolve("huskui").resolve("queue_menu.json");
+	}
+
+	private static Saved saved() {
+		if (!savedLoaded) {
+			savedLoaded = true;
+			try {
+				Path f = savedFile();
+				if (Files.exists(f)) {
+					savedJson = Files.readString(f, StandardCharsets.UTF_8);
+					saved = GSON.fromJson(savedJson, Saved.class);
+				}
+			} catch (Exception e) {
+				System.err.println("[HuskUI] could not read the saved queue menu: " + e);
+			}
+		}
+		return saved;
+	}
+
+	private static void remember(State st) {
+		if (st == null || st.maps.isEmpty()) return;
+		Saved old = saved();
+		Saved s = new Saved();
+		for (MapEntry e : st.maps) {
+			SavedMap m = new SavedMap();
+			m.name = e.name();
+			m.live = e.live();
+			m.iconFont = e.iconFont();
+			m.iconGlyph = e.iconGlyph();
+			s.maps.add(m);
+		}
+		s.selected = st.selected;
+		s.waitFuller = st.waitFuller;
+		s.region = st.region;
+		s.party = st.party;
+		if (old != null && old.details != null) s.details.putAll(old.details);
+		String key = keyOf(st.selected);
+		if (key != null) {
+			SavedDetail d = new SavedDetail();
+			d.description = st.description;
+			d.sectorsLive = st.sectorsLive;
+			d.takes = st.takes;
+			d.status = st.status;
+			s.details.put(key, d);
+		}
+		saved = s;
+		String json = GSON.toJson(s);
+		if (json.equals(savedJson)) return;
+		savedJson = json;
+		try {
+			Path f = savedFile();
+			Files.createDirectories(f.getParent());
+			Files.writeString(f, json, StandardCharsets.UTF_8);
+		} catch (Exception e) {
+			System.err.println("[HuskUI] could not save the queue menu: " + e);
+		}
+	}
+
+	static State snapshot(String key) {
+		Saved s = saved();
+		if (s == null) return null;
+		State st = new State();
+		if (s.maps != null) for (SavedMap m : s.maps) st.maps.add(new MapEntry(m.name, nz(m.live), m.iconFont, m.iconGlyph, null));
+		st.waitFuller = s.waitFuller;
+		st.region = nz(s.region);
+		st.party = nz(s.party);
+		st.selected = s.selected;
+		if (key != null) for (MapEntry e : st.maps) if (key.equals(keyOf(e.name()))) st.selected = e.name();
+		SavedDetail d = s.details == null || key == null ? null : s.details.get(key);
+		if (d != null) {
+			st.description = nz(d.description);
+			st.sectorsLive = nz(d.sectorsLive);
+			st.takes = nz(d.takes);
+			st.status = nz(d.status);
+		}
+		return st;
+	}
+
+	private static String nz(String s) { return s == null ? "" : s; }
 
 	static boolean clickFuller() { State r = raid; return r != null && click(r.fullerAction); }
 	static boolean clickRegion() { State r = raid; return r != null && click(r.regionAction); }

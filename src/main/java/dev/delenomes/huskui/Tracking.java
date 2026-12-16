@@ -16,7 +16,7 @@ final class Tracking {
 	private static class File { boolean debug = true; boolean recordMovement = false;
 		boolean theme = true; String rateDisplay = "both";
 		boolean autoSpawn = false; boolean autoSearch = false; boolean stashViewer = true; boolean updateNotice = true; boolean miniDoors = true; boolean minimap = true; int minimapSize = 100; String minimapPos = "right"; boolean miniContainers = true; boolean miniExtracts = true;
-		boolean catalogueHideInRaid = false; boolean plannerOnQueueMenu = false; boolean huskOnly = false;
+		boolean catalogueHideInRaid = false; boolean plannerOnQueueMenu = false; boolean huskOnly = false; boolean emptySpotWarning = true;
 		List<String> items = new ArrayList<>(); }
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -38,6 +38,7 @@ final class Tracking {
 	private static boolean catalogueHideInRaid = false;
 	private static boolean plannerOnQueueMenu = false;
 	private static boolean huskOnly = false;
+	private static boolean emptySpotWarning = true;
 	private static int version;
 
 	private Tracking() {}
@@ -70,6 +71,7 @@ final class Tracking {
 					catalogueHideInRaid = data.catalogueHideInRaid;
 					huskOnly = data.huskOnly;
 					plannerOnQueueMenu = data.plannerOnQueueMenu;
+					emptySpotWarning = data.emptySpotWarning;
 					if (data.items != null) items.addAll(data.items);
 				}
 			}
@@ -101,6 +103,7 @@ final class Tracking {
 			data.catalogueHideInRaid = catalogueHideInRaid;
 			data.huskOnly = huskOnly;
 			data.plannerOnQueueMenu = plannerOnQueueMenu;
+			data.emptySpotWarning = emptySpotWarning;
 			data.items = new ArrayList<>(items);
 			Files.writeString(f, GSON.toJson(data), StandardCharsets.UTF_8);
 		} catch (Exception e) {
@@ -160,6 +163,8 @@ final class Tracking {
 	static boolean huskOnly() { return huskOnly; }
 	static boolean plannerOnQueueMenu() { return plannerOnQueueMenu; }
 	static void setPlannerOnQueueMenu(boolean on) { plannerOnQueueMenu = on; save(); }
+	static boolean emptySpotWarning() { return emptySpotWarning; }
+	static void setEmptySpotWarning(boolean on) { emptySpotWarning = on; save(); }
 	static void setHuskOnly(boolean on) { huskOnly = on; save(); }
 	static void setRecordMovement(boolean on) { recordMovement = on; save(); }
 
