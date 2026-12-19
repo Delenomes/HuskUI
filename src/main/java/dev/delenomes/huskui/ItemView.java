@@ -214,6 +214,7 @@ final class ItemView {
 	static ItemStack lootStack(String key) {
 		return cache.computeIfAbsent("i:" + key, k -> {
 			ItemStack s = decode(LootStore.snapshot(key));
+			if (s != null && !s.isOf(Items.ENCHANTED_BOOK)) s.remove(DataComponentTypes.ENCHANTMENTS);
 			return s != null ? s : fallback(LootStore.itemId(key), key);
 		});
 	}
@@ -276,7 +277,8 @@ final class ItemView {
 
 	private static ItemStack fallback(String itemId, String name) {
 		Identifier id = itemId == null ? null : Identifier.tryParse(itemId);
-		ItemStack s = new ItemStack(id != null ? Registries.ITEM.get(id) : Items.PAPER);
+		net.minecraft.item.Item named = id == null ? EnglishNames.item(name) : null;
+		ItemStack s = new ItemStack(id != null ? Registries.ITEM.get(id) : named != null ? named : Items.PAPER);
 		if (s.isEmpty()) s = new ItemStack(Items.PAPER);
 		s.set(DataComponentTypes.CUSTOM_NAME, Text.literal(name));
 		return s;

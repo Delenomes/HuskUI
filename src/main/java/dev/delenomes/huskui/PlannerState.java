@@ -26,11 +26,21 @@ final class PlannerState {
 			0xFF9F1C, 0x1E90FF, 0xC71585, 0x5D3FD3, 0xB0B0B0, 0xD2691E, 0xDA70D6, 0x6B8E23, 0x87CEEB, 0xCD5C5C };
 	private static final int COLOUR_VERSION = 2;
 
+	static final class Custom {
+		long id;
+		double x, z;
+		String name = "";
+		int colour;
+		boolean shown = true;
+	}
+
 	private static final class Data {
 		Map<String, String> modes = new LinkedHashMap<>();
 		Map<String, Integer> colours = new LinkedHashMap<>();
 		Map<String, Integer> keyColours = new LinkedHashMap<>();
 		Map<String, List<Long>> picks = new LinkedHashMap<>();
+		Map<String, List<Custom>> customs = new LinkedHashMap<>();
+		long nextCustom;
 		int nextColour;
 		int colourVersion;
 	}
@@ -60,6 +70,7 @@ final class PlannerState {
 		if (data.colours == null) data.colours = new LinkedHashMap<>();
 		if (data.keyColours == null) data.keyColours = new LinkedHashMap<>();
 		if (data.picks == null) data.picks = new LinkedHashMap<>();
+		if (data.customs == null) data.customs = new LinkedHashMap<>();
 		if (data.colourVersion < COLOUR_VERSION) {
 			data.colours.clear();
 			data.keyColours.clear();
@@ -170,6 +181,15 @@ final class PlannerState {
 		changed();
 	}
 
+	static void pickAll(Map<String, List<Long>> byMap) {
+		for (Map.Entry<String, List<Long>> e : byMap.entrySet()) {
+			List<Long> l = d().picks.computeIfAbsent(e.getKey(), m -> new ArrayList<>());
+			Set<Long> have = new HashSet<>(l);
+			for (Long k : e.getValue()) if (have.add(k)) l.add(k);
+		}
+		changed();
+	}
+
 	static boolean hasPicks(String map) {
 		List<Long> l = map == null ? null : d().picks.get(map);
 		return l != null && !l.isEmpty();
@@ -210,6 +230,69 @@ final class PlannerState {
 
 	static void setColour(String name, int rgb) {
 		d().colours.put(name, rgb & 0xFFFFFF);
+		changed();
+	}
+
+	static List<Custom> customs(String map) {
+		List<Custom> l = map == null ? null : d().customs.get(map);
+		return l == null ? List.of() : l;
+	}
+
+	static Custom custom(String map, long id) {
+		for (Custom c : customs(map)) if (c.id == id) return c;
+		return null;
+	}
+
+	static Custom addCustom(String map, double x, double z) {
+		List<Custom> l = d().customs.computeIfAbsent(map, m -> new ArrayList<>());
+		Set<String> names = new HashSet<>();
+		List<Integer> used = new ArrayList<>();
+		for (Custom c : l) { names.add(c.name); used.add(c.colour); }
+		Custom c = new Custom();
+		c.id = ++d().nextCustom;
+		c.x = x;
+		c.z = z;
+		int n = 1;
+		while (names.contains("Marker " + n)) n++;
+		c.name = "Marker " + n;
+		int start = java.util.concurrent.ThreadLocalRandom.current().nextInt(PALETTE.length);
+		int best = PALETTE[start], bestN = Integer.MAX_VALUE;
+		for (int i = 0; i < PALETTE.length; i++) {
+			int p = PALETTE[(start + i) % PALETTE.length], k = 0;
+			for (int u : used) if (u == p) k++;
+			if (k < bestN) { bestN = k; best = p; }
+		}
+		c.colour = best;
+		l.add(c);
+		changed();
+		return c;
+	}
+
+	static void renameCustom(String map, long id, String name) {
+		Custom c = custom(map, id);
+		if (c == null || name == null || name.isBlank() || name.equals(c.name)) return;
+		c.name = name.trim();
+		changed();
+	}
+
+	static void setCustomColour(String map, long id, int rgb) {
+		Custom c = custom(map, id);
+		if (c == null) return;
+		c.colour = rgb & 0xFFFFFF;
+		changed();
+	}
+
+	static void setCustomShown(String map, long id, boolean shown) {
+		Custom c = custom(map, id);
+		if (c == null || c.shown == shown) return;
+		c.shown = shown;
+		changed();
+	}
+
+	static void removeCustom(String map, long id) {
+		List<Custom> l = map == null ? null : d().customs.get(map);
+		if (l == null || !l.removeIf(c -> c.id == id)) return;
+		if (l.isEmpty()) d().customs.remove(map);
 		changed();
 	}
 

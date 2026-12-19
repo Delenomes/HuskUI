@@ -157,6 +157,11 @@ final class ContainerSpots {
 		return models;
 	}
 
+	static java.util.Set<String> maps() {
+		if (!loaded) load();
+		return new java.util.TreeSet<>(templates.keySet());
+	}
+
 	static List<Spot> forMap(String map) {
 		if (!loaded) load();
 		List<Spot> out = new ArrayList<>();

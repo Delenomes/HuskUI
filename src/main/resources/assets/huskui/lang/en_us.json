@@ -3,6 +3,7 @@
   "key.huskui.settings": "Open Settings",
   "key.huskui.checklist": "Open Checklist",
   "key.huskui.stash": "Open Stash viewer (saved view)",
-  "key.huskui.planner": "Open Raid Planner (outside raids)",
+  "key.huskui.planner": "Open Raid Planner",
+  "key.huskui.mark": "Add a marker to the dev recording",
   "key.category.huskui.main": "HuskUI"
 }

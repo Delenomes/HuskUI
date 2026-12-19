@@ -16,7 +16,7 @@ public class SettingsScreen extends Screen {
 	private static final int ROW = 22, CTRL = 120;
 	private int W;
 	private static String selected = "Minimap";
-	private static final String[] FEATURES = { "Minimap", "Catalogue", "Stash", "Raid Planner", "Tracker" };
+	private static final String[] FEATURES = { "Minimap", "Catalogue", "Raid Planner", "Raid History", "Tracker" };
 	private static final String MISC = "Miscellaneous";
 	private static final int LEFT_W = 150;
 
@@ -70,7 +70,7 @@ public class SettingsScreen extends Screen {
 	}
 
 	private static int optionCount(String feature) {
-		return switch (feature) { case "Minimap" -> 6; case "Catalogue" -> 2; case "Stash" -> 1; case "Raid Planner" -> 1; case "Tracker" -> 1; case "Miscellaneous" -> 3; default -> 0; };
+		return switch (feature) { case "Minimap" -> 6; case "Catalogue" -> 2; case "Raid Planner" -> 1; case "Raid History" -> 2; case "Tracker" -> 2; case "Miscellaneous" -> 3; default -> 0; };
 	}
 
 	private int px0() { return 10; }
@@ -92,16 +92,17 @@ public class SettingsScreen extends Screen {
 		scroll = Math.max(0, Math.min(scroll, Math.max(0, contentH - viewH)));
 
 		int lx = px0() + 10, ly = 44;
+		int by = height - 8 - 10 - 20;
+		int step = Math.max(16, Math.min(30, (by - 48 - 10 - ly) / FEATURES.length));
 		for (String f : FEATURES) {
 			boolean sel = f.equals(selected);
-			addDrawableChild(new StyledButton(lx, ly, LEFT_W, 26, f, sel ? Ui.Kind.ACTIVE : Ui.Kind.NORMAL, b -> {
+			addDrawableChild(new StyledButton(lx, ly, LEFT_W, step - 4, f, sel ? Ui.Kind.ACTIVE : Ui.Kind.NORMAL, b -> {
 				selected = f;
 				scroll = 0;
 				clearAndInit();
 			}));
-			ly += 30;
+			ly += step;
 		}
-		int by = height - 8 - 10 - 20;
 		boolean misc = MISC.equals(selected);
 		addDrawableChild(new StyledButton(lx, by - 48, LEFT_W, 20, MISC, misc ? Ui.Kind.ACTIVE : Ui.Kind.NORMAL, b -> {
 			selected = MISC;
@@ -144,13 +145,16 @@ public class SettingsScreen extends Screen {
 				y = choice(x, y, "Drop rate display", rate, Tracking::cycleRateDisplay);
 				y = toggle(x, y, "Hide the catalogue during raids", Tracking::catalogueHideInRaid, Tracking::setCatalogueHideInRaid);
 			}
-			case "Stash" -> {
-				y = toggle(x, y, "Stash viewer instead of the Stash menu", Tracking::stashViewer, Tracking::setStashViewer);
-			}
 			case "Raid Planner" -> {
 				y = toggle(x, y, "Enter Raid Planner upon opening queue menu", Tracking::plannerOnQueueMenu, Tracking::setPlannerOnQueueMenu);
 			}
+			case "Raid History" -> {
+				y = toggle(x, y, "Record raid overviews", Tracking::raidOverview, Tracking::setRaidOverview);
+				if (FlashbackLink.installed()) y = toggle(x, y, "Record raids with Flashback", Tracking::flashbackRaids, Tracking::setFlashbackRaids);
+				else y = unavailable(x, y, "Record raids with Flashback", "Not installed");
+			}
 			case "Tracker" -> {
+				y = toggle(x, y, "In-world indicators for empty potential container spots", Tracking::spotIndicators, Tracking::setSpotIndicators);
 				y = toggle(x, y, "Show a warning when tracking leads to an empty spot", Tracking::emptySpotWarning, Tracking::setEmptySpotWarning);
 			}
 			case "Miscellaneous" -> {
@@ -170,6 +174,13 @@ public class SettingsScreen extends Screen {
 			set.accept(!get.getAsBoolean());
 			clearAndInit();
 		}));
+		return y + ROW;
+	}
+
+	private int unavailable(int x, int y, String label, String value) {
+		labels.add(new Object[] { label, x + 10, y + 7, false });
+		StyledButton b = add(new StyledButton(x + W - CTRL - 6, y + 1, CTRL, ROW - 2, value, Ui.Kind.OFF, w -> {}));
+		b.active = false;
 		return y + ROW;
 	}
 

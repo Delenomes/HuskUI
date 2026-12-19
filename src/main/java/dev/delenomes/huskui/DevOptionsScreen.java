@@ -71,6 +71,8 @@ public class DevOptionsScreen extends Screen {
 		if (Recorder.isRecording()) {
 			long s = Recorder.elapsedMs() / 1000;
 			lines.add(String.format("Recording %d:%02d  -  %d packets", s / 60, s % 60, Recorder.eventCount()));
+			lines.add(HuskUIClient.markKey.isUnbound() ? "Bind \"Add a marker to the dev recording\" in Controls to mark moments"
+					: "Press " + HuskUIClient.markKey.getBoundKeyLocalizedText().getString() + " to mark a moment in the recording");
 		}
 		if (savedMsg != null) {
 			lines.add(savedMsg);

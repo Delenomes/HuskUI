@@ -3,7 +3,9 @@ package dev.delenomes.huskui.mixin;
 import dev.delenomes.huskui.CommandWatch;
 import dev.delenomes.huskui.DoorTracker;
 import dev.delenomes.huskui.RaidMenu;
+import dev.delenomes.huskui.RaidTrace;
 import dev.delenomes.huskui.Recorder;
+import dev.delenomes.huskui.UpgradeMenu;
 import net.minecraft.network.ClientConnection;
 import net.minecraft.network.listener.PacketListener;
 import net.minecraft.network.packet.Packet;
@@ -20,10 +22,16 @@ public abstract class ClientConnectionMixin {
 		RaidMenu.incoming(packet);
 		CommandWatch.incoming(packet);
 		DoorTracker.incoming(packet);
+		RaidTrace.incoming(packet);
+		UpgradeMenu.incoming(packet);
 	}
 
-	@Inject(method = "send(Lnet/minecraft/network/packet/Packet;)V", at = @At("HEAD"), require = 0)
+	@Inject(method = "send(Lnet/minecraft/network/packet/Packet;)V", at = @At("HEAD"), cancellable = true, require = 0)
 	private void huskui$outgoing(Packet<?> packet, CallbackInfo ci) {
+		if (UpgradeMenu.outgoing(packet)) {
+			ci.cancel();
+			return;
+		}
 		Recorder.outgoing(packet);
 		CommandWatch.outgoing(packet);
 	}

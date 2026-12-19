@@ -2,6 +2,6 @@
   "required": false,
   "package": "dev.delenomes.huskui.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["ClientConnectionMixin", "ClientPlayerInteractionManagerMixin", "NativeImageMixin", "ResourceMixin", "StatusEffectsDisplayMixin", "MinecraftClientScreenMixin", "ScreenshotRecorderMixin", "GameRendererMixin"],
+  "client": ["ClientConnectionMixin", "ClientPlayerInteractionManagerMixin", "NativeImageMixin", "ResourceMixin", "StatusEffectsDisplayMixin", "MinecraftClientScreenMixin", "ScreenshotRecorderMixin", "GameRendererMixin", "FlashbackMixin", "ToastManagerMixin", "DrawContextMixin"],
   "injectors": { "defaultRequire": 0 }
 }

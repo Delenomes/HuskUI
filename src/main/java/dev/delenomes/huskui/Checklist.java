@@ -94,8 +94,6 @@ final class Checklist {
 		if (amounts.keySet().removeIf(k -> !Tracking.isTracked(k))) save();
 	}
 
-	static boolean inRaidNow() { return backup != null; }
-
 	static boolean raidWorld(MinecraftClient c) {
 		return c.world != null && RAID.matcher(c.world.getRegistryKey().getValue().getPath()).matches();
 	}

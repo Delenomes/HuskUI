@@ -15,8 +15,8 @@ import java.util.Set;
 final class Tracking {
 	private static class File { boolean debug = true; boolean recordMovement = false;
 		boolean theme = true; String rateDisplay = "both";
-		boolean autoSpawn = false; boolean autoSearch = false; boolean stashViewer = true; boolean updateNotice = true; boolean miniDoors = true; boolean minimap = true; int minimapSize = 100; String minimapPos = "right"; boolean miniContainers = true; boolean miniExtracts = true;
-		boolean catalogueHideInRaid = false; boolean plannerOnQueueMenu = false; boolean huskOnly = false; boolean emptySpotWarning = true;
+		boolean autoSpawn = false; boolean autoSearch = false; boolean stashViewer = true; boolean updateNotice = true; boolean flashbackRaids = false; boolean miniDoors = true; boolean minimap = true; int minimapSize = 100; String minimapPos = "right"; boolean miniContainers = true; boolean miniExtracts = true;
+		boolean catalogueHideInRaid = false; boolean plannerOnQueueMenu = false; boolean huskOnly = false; boolean emptySpotWarning = true; boolean spotIndicators = true; boolean raidOverview = true; Boolean presetPicked;
 		List<String> items = new ArrayList<>(); }
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -24,6 +24,7 @@ final class Tracking {
 	private static boolean debug = true;
 	private static boolean stashViewer = true;
 	private static boolean updateNotice = true;
+	private static boolean flashbackRaids = false;
 	private static boolean miniDoors = true;
 	private static boolean recordMovement = false;
 	private static boolean theme = true;
@@ -39,6 +40,9 @@ final class Tracking {
 	private static boolean plannerOnQueueMenu = false;
 	private static boolean huskOnly = false;
 	private static boolean emptySpotWarning = true;
+	private static boolean spotIndicators = true;
+	private static boolean raidOverview = true;
+	private static boolean presetPending;
 	private static int version;
 
 	private Tracking() {}
@@ -58,6 +62,7 @@ final class Tracking {
 					recordMovement = data.recordMovement;
 					stashViewer = data.stashViewer;
 					updateNotice = data.updateNotice;
+					flashbackRaids = data.flashbackRaids;
 					miniDoors = data.miniDoors;
 					theme = data.theme;
 					if ("percent".equals(data.rateDisplay) || "weight".equals(data.rateDisplay) || "both".equals(data.rateDisplay)) rateDisplay = data.rateDisplay;
@@ -72,9 +77,12 @@ final class Tracking {
 					huskOnly = data.huskOnly;
 					plannerOnQueueMenu = data.plannerOnQueueMenu;
 					emptySpotWarning = data.emptySpotWarning;
+					spotIndicators = data.spotIndicators;
+					raidOverview = data.raidOverview;
 					if (data.items != null) items.addAll(data.items);
+					presetPending = Boolean.FALSE.equals(data.presetPicked);
 				}
-			}
+			} else presetPending = !Files.isDirectory(LootStore.dataDir());
 		} catch (Exception e) {
 			System.err.println("[HuskUI] Failed to load tracking: " + e);
 		}
@@ -90,6 +98,7 @@ final class Tracking {
 			data.recordMovement = recordMovement;
 			data.stashViewer = stashViewer;
 			data.updateNotice = updateNotice;
+			data.flashbackRaids = flashbackRaids;
 			data.miniDoors = miniDoors;
 			data.theme = theme;
 			data.rateDisplay = rateDisplay;
@@ -104,6 +113,9 @@ final class Tracking {
 			data.huskOnly = huskOnly;
 			data.plannerOnQueueMenu = plannerOnQueueMenu;
 			data.emptySpotWarning = emptySpotWarning;
+			data.spotIndicators = spotIndicators;
+			data.raidOverview = raidOverview;
+			data.presetPicked = !presetPending;
 			data.items = new ArrayList<>(items);
 			Files.writeString(f, GSON.toJson(data), StandardCharsets.UTF_8);
 		} catch (Exception e) {
@@ -155,6 +167,8 @@ final class Tracking {
 	static void setDebug(boolean on) { debug = on; save(); }
 	static boolean updateNotice() { return updateNotice; }
 	static void setUpdateNotice(boolean on) { updateNotice = on; save(); }
+	static boolean flashbackRaids() { return flashbackRaids; }
+	static void setFlashbackRaids(boolean on) { flashbackRaids = on; save(); }
 	static boolean stashViewer() { return stashViewer; }
 	static void setStashViewer(boolean on) { stashViewer = on; save(); }
 	static boolean recordMovement() { return recordMovement; }
@@ -165,6 +179,28 @@ final class Tracking {
 	static void setPlannerOnQueueMenu(boolean on) { plannerOnQueueMenu = on; save(); }
 	static boolean emptySpotWarning() { return emptySpotWarning; }
 	static void setEmptySpotWarning(boolean on) { emptySpotWarning = on; save(); }
+	static boolean spotIndicators() { return spotIndicators; }
+	static void setSpotIndicators(boolean on) { spotIndicators = on; save(); }
+	static boolean raidOverview() { return raidOverview; }
+	static void setRaidOverview(boolean on) { raidOverview = on; save(); }
+	static boolean presetPending() { return presetPending; }
+
+	static void applyPreset(boolean newcomer) {
+		if (newcomer) {
+			rateDisplay = "percent";
+			plannerOnQueueMenu = true;
+			autoSearch = true;
+		} else {
+			catalogueHideInRaid = true;
+			plannerOnQueueMenu = true;
+			spotIndicators = false;
+			emptySpotWarning = false;
+			autoSearch = false;
+		}
+		presetPending = false;
+		save();
+		version++;
+	}
 	static void setHuskOnly(boolean on) { huskOnly = on; save(); }
 	static void setRecordMovement(boolean on) { recordMovement = on; save(); }
 

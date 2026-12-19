@@ -22,7 +22,7 @@ import java.util.function.Supplier;
 public final class JeiOverlay {
 	private static final int TITLE_H = 24;
 	private enum Mode { CONTAINERS, LOOT, LOOT_OF, CONTAINERS_OF, BLACKLIST, TRACKED }
-	private record View(Mode mode, String focus, int page) {}
+	private record View(Mode mode, String focus, int page, String query) {}
 	private record Entry(boolean container, String key, Supplier<List<Text>> lines) {}
 
 	private static final class SearchField extends TextFieldWidget {
@@ -49,7 +49,8 @@ public final class JeiOverlay {
 	private static final int ROW_SHIFT = SHOW_BLACKLIST_UI ? 0 : 20;
 
 	private static ButtonWidget backBtn, prevBtn, nextBtn, blacklistBtn, trackedBtn, mapBtn;
-	private static ButtonWidget containersBtn, lootBtn, blacklistedBtn, setBtn;
+	private static ButtonWidget containersBtn, lootBtn, blacklistedBtn, setBtn, clearBtn;
+	private static SearchField search;
 	private static boolean hasPanel;
 	private static int px0, py0, px1, py1, gx, gy, cols;
 
@@ -76,7 +77,8 @@ public final class JeiOverlay {
 	private static void setup(MinecraftClient client, Screen screen, int w, int h) {
 		cells.clear();
 		backBtn = prevBtn = nextBtn = blacklistBtn = trackedBtn = mapBtn = null;
-		containersBtn = lootBtn = blacklistedBtn = setBtn = null;
+		containersBtn = lootBtn = blacklistedBtn = setBtn = clearBtn = null;
+		search = null;
 
 		px0 = w / 2 + 111;
 		px1 = w - 6;
@@ -123,16 +125,18 @@ public final class JeiOverlay {
 				.dimensions(px1 - gw, py0 + 60 - ROW_SHIFT, gw, 16).build();
 		list.add(setBtn);
 
-		int sx = px0, sWidth = pw;
-		SearchField search = new SearchField(client.textRenderer, sx, py1 - 16, sWidth, 16, Text.literal("Search"));
+		int sx = px0, sWidth = pw - 18;
+		search = new SearchField(client.textRenderer, sx, py1 - 16, sWidth, 16, Text.literal("Search"));
 		search.setMaxLength(64);
 		search.setPlaceholder(Text.literal("Search...").formatted(Formatting.DARK_GRAY));
 		search.setText(query);
 		search.setChangedListener(t -> { query = t; page = 0; refresh(); });
 		list.add(search);
+		clearBtn = ButtonWidget.builder(Text.literal("Clear"), b -> setQuery("")).dimensions(px1 - 16, py1 - 16, 16, 16).build();
+		list.add(clearBtn);
 
 		for (ButtonWidget b : new ButtonWidget[] { containersBtn, lootBtn, backBtn, prevBtn, nextBtn, blacklistBtn,
-				blacklistedBtn, trackedBtn, mapBtn, setBtn }) {
+				blacklistedBtn, trackedBtn, mapBtn, setBtn, clearBtn }) {
 			if (b == null) continue;
 			b.setAlpha(0f);
 			b.setMessage(Text.empty());
@@ -187,7 +191,15 @@ public final class JeiOverlay {
 		View v = history.pop();
 		mode = v.mode();
 		focus = v.focus();
+		setQuery(v.query());
 		page = v.page();
+		refresh();
+	}
+
+	private static void setQuery(String q) {
+		query = q == null ? "" : q;
+		if (search != null && !search.getText().equals(query)) search.setText(query);
+		page = 0;
 		refresh();
 	}
 
@@ -214,11 +226,10 @@ public final class JeiOverlay {
 			if (mode == Mode.TRACKED) refresh();
 			return;
 		}
-		history.push(new View(mode, focus, page));
+		history.push(new View(mode, focus, page, query));
 		mode = e.container() ? Mode.LOOT_OF : Mode.CONTAINERS_OF;
 		focus = e.key();
-		page = 0;
-		refresh();
+		setQuery("");
 	}
 
 	private static boolean shiftDown() {
@@ -394,6 +405,8 @@ public final class JeiOverlay {
 		if (mapBtn != null) mapBtn.active = RaidSession.map() == null;
 		tab(ctx, tr, mapBtn, LootStore.ALL.equals(LootStore.map()) ? "All maps" : Minimap.mapName(LootStore.map()), mapBtn != null && mapBtn.active ? Ui.Kind.NORMAL : Ui.Kind.ACTIVE, mx, my);
 		tab(ctx, tr, setBtn, "Set", Ui.Kind.NORMAL, mx, my);
+		if (clearBtn != null) clearBtn.active = !query.isEmpty();
+		tab(ctx, tr, clearBtn, "\u00D7", Ui.Kind.DANGER, mx, my);
 
 		Ui.centered(ctx, tr, (page + 1) + "/" + pageCount(), px0 + pw / 2, py0 + 24, Ui.WHITE);
 

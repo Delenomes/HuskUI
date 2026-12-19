@@ -512,6 +512,13 @@ final class Minimap {
 			m.popMatrix();
 		}
 
+		for (PlannerState.Custom cm : PlannerState.customs(mapKey)) {
+			if (!cm.shown) continue;
+			double cgx = Math.max(x0 + 4, Math.min(x0 + S - 4, x0 + (cm.x - minX) / info.width() * S));
+			double cgy = Math.max(y0 + 4, Math.min(y0 + S - 4, y0 + (cm.z - minZ) / info.width() * S));
+			StarIcon.marker(ctx, cgx, cgy, StarIcon.MINIMAP, cm.colour, false);
+		}
+
 		if (holding) drawYou(ctx, client, m, x0, y0, S, gs, px, pz, minX, minZ);
 
 		Ui.centered(ctx, tr, "N", x0 + S / 2, y0 + 2, Ui.GOLD);
@@ -524,14 +531,18 @@ final class Minimap {
 			double px, double pz, double minX, double minZ) {
 		double gx = Math.max(x0 + 3, Math.min(x0 + S - 3, x0 + (px - minX) / info.width() * S));
 		double gy = Math.max(y0 + 3, Math.min(y0 + S - 3, y0 + (pz - minZ) / info.width() * S));
+		youIcon(ctx, m, gx, gy, gs, client.player.getYaw());
+	}
+
+	static void youIcon(DrawContext ctx, Matrix3x2fStack m, double gx, double gy, double gs, float yaw) {
 		layer(m, gx, gy, gs);
 		if (!playerTried) loadPlayerIcon();
 		if (playerOk) {
-			m.rotate((float) (Math.toRadians(client.player.getYaw()) + Math.PI));
+			m.rotate((float) (Math.toRadians(yaw) + Math.PI));
 			int sz = (int) Math.round(13 * gs);
 			ctx.drawTexture(RenderPipelines.GUI_TEXTURED, PLAYER_ID, -sz / 2, -sz / 2, 0f, 0f, sz, sz, 8 * ICON_UP, 8 * ICON_UP, 8 * ICON_UP, 8 * ICON_UP);
 		} else {
-			m.rotate((float) Math.toRadians(client.player.getYaw()));
+			m.rotate((float) Math.toRadians(yaw));
 			int o = Math.max(1, (int) Math.round(gs * 0.8));
 			double u = gs;
 			arrow(ctx, 9 * u + o, 5 * u + o, 5 * u + o, 3 * u, 0xFF000000);
@@ -554,22 +565,7 @@ final class Minimap {
 				plus(ctx, arm + o, th + 2 * o, 0xFF000000);
 				plus(ctx, arm, th, 0xFF5CE08A);
 				m.popMatrix();
-			} else if (type.endsWith(":player") && holding) {
-				layer(m, gx, gy, gs);
-				if (!playerTried) loadPlayerIcon();
-				if (playerOk) {
-					m.rotate((float) (Math.toRadians(client.player.getYaw()) + Math.PI));
-					int sz = (int) Math.round(13 * gs);
-					ctx.drawTexture(RenderPipelines.GUI_TEXTURED, PLAYER_ID, -sz / 2, -sz / 2, 0f, 0f, sz, sz, 8 * ICON_UP, 8 * ICON_UP, 8 * ICON_UP, 8 * ICON_UP);
-				} else {
-					m.rotate((float) Math.toRadians(client.player.getYaw()));
-					int o = Math.max(1, (int) Math.round(gs * 0.8));
-					double u = gs;
-					arrow(ctx, 9 * u + o, 5 * u + o, 5 * u + o, 3 * u, 0xFF000000);
-					arrow(ctx, 9 * u, 5 * u, 5 * u, 3 * u, 0xFFFFFFFF);
-				}
-				m.popMatrix();
-			}
+			} else if (type.endsWith(":player") && holding) youIcon(ctx, m, gx, gy, gs, client.player.getYaw());
 		}
 		Ui.centered(ctx, tr, "N", x0 + S / 2, y0 + 2, Ui.GOLD);
 		Ui.centered(ctx, tr, (int) Math.floor(px) + ", " + (int) Math.floor(py) + ", " + (int) Math.floor(pz), x0 + S / 2, y0 + S + 6, Ui.WHITE);

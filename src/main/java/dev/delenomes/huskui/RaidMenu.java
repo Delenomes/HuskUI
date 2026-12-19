@@ -114,7 +114,7 @@ public final class RaidMenu {
 		}
 	}
 
-	private static void collect(Object o, List<Text> out, IdentityHashMap<Object, Boolean> seen, int depth) {
+	static void collect(Object o, List<Text> out, IdentityHashMap<Object, Boolean> seen, int depth) {
 		if (o == null || depth > 10 || seen.put(o, Boolean.TRUE) != null) return;
 		if (o instanceof Text t) { out.add(t); return; }
 		if (o instanceof Optional<?> op) { op.ifPresent(v -> collect(v, out, seen, depth + 1)); return; }

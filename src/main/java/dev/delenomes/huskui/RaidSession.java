@@ -41,6 +41,7 @@ final class RaidSession {
 
 	static Raid current() { return current; }
 	static String map() { return current == null ? null : current.map; }
+	static String outcomeSoFar() { return died ? DIED : extracted ? EXTRACTED : OPEN; }
 
 	static void tick(MinecraftClient c) {
 		if (c.world == null || c.player == null || !LootStore.isLoaded()) return;
@@ -63,6 +64,7 @@ final class RaidSession {
 		extracted = false;
 		if (pendingName != null) { MapStyles.linkName(map, pendingName); pendingName = null; }
 		LootStore.recordRaid(r);
+		RaidTrace.begin(r);
 	}
 
 	private static void end(String outcome) {
@@ -74,6 +76,7 @@ final class RaidSession {
 		r.end = System.currentTimeMillis();
 		r.outcome = outcome;
 		LootStore.recordRaid(r);
+		RaidTrace.end(r);
 	}
 
 	static void onDisconnect() {

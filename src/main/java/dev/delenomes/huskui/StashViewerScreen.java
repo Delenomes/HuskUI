@@ -1,10 +1,12 @@
 package dev.delenomes.huskui;
 
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.GenericContainerScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.item.ItemStack;
 import net.minecraft.screen.ScreenHandler;
@@ -22,7 +24,7 @@ public class StashViewerScreen extends net.minecraft.client.gui.screen.Screen {
 	private static boolean showDupes = false;
 	private static boolean dupesActive() { return showDupes && query.trim().isEmpty(); }
 	private static final float HUE0 = (float) Math.random();
-	private static int suppressedSync = -1;
+	private static final String TO_VIEWER = "HuskUI view";
 
 	private final GenericContainerScreen hub;
 	private final List<Card> cards = new ArrayList<>();
@@ -58,12 +60,27 @@ public class StashViewerScreen extends net.minecraft.client.gui.screen.Screen {
 	}
 
 	static void tick(MinecraftClient c) {
-		if (!Tracking.stashViewer() || c.player == null || !HuskGate.display()) return;
+		if (c.player == null || !HuskGate.display()) return;
 		if (!(c.currentScreen instanceof GenericContainerScreen gs) || !StashCache.isHub(gs)) return;
-		int sync = gs.getScreenHandler().syncId;
-		if (sync == suppressedSync) return;
-		StashCache.noteHub(sync);
+		if (Tracking.stashViewer()) toViewer(c, gs);
+		else addSwitch(c, gs);
+	}
+
+	private static void toViewer(MinecraftClient c, GenericContainerScreen gs) {
+		StashCache.noteHub(gs.getScreenHandler().syncId);
 		c.setScreen(new StashViewerScreen(gs));
+	}
+
+	private static void addSwitch(MinecraftClient c, GenericContainerScreen gs) {
+		List<ClickableWidget> buttons = Screens.getButtons(gs);
+		for (ClickableWidget w : buttons) if (w instanceof StyledButton && TO_VIEWER.equals(w.getMessage().getString())) return;
+		int panelH = 114 + gs.getScreenHandler().getRows() * 18;
+		int x0 = (gs.width - 176) / 2, y0 = (gs.height - panelH) / 2;
+		int bx = y0 >= 22 ? x0 + 176 - 84 : x0 + 176 + 4, by = y0 >= 22 ? y0 - 22 : y0;
+		buttons.add(new StyledButton(bx, by, 84, 18, TO_VIEWER, Ui.Kind.NORMAL, b -> {
+			Tracking.setStashViewer(true);
+			toViewer(c, gs);
+		}));
 	}
 
 	private boolean live() {
@@ -119,7 +136,7 @@ public class StashViewerScreen extends net.minecraft.client.gui.screen.Screen {
 		if (live()) {
 			addDrawableChild(new StyledButton(px0() + 8, by, 100, 18, "Server search", Ui.Kind.BLUE, b -> clickHub(13)));
 			addDrawableChild(new StyledButton(px0() + 112, by, 100, 18, "Vanilla menu", Ui.Kind.NORMAL, b -> {
-				suppressedSync = hub.getScreenHandler().syncId;
+				Tracking.setStashViewer(false);
 				client.setScreen(hub);
 			}));
 		}

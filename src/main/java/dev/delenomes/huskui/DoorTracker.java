@@ -137,6 +137,7 @@ public final class DoorTracker {
 		if (hit == null || System.currentTimeMillis() - lookedAt > 1500) return;
 		Door d = anchor(c.world, hit);
 		String key = keyId(keyName);
+		if (unlocked) RaidTrace.door(key, keyName, d.x(), d.z());
 		if (key == null) {
 			pending.computeIfAbsent(map, k -> new HashMap<>()).put(norm(keyName), new Pending(d, unlocked));
 			System.out.println("[HuskUI] door: key '" + keyName + "' not known yet, kept aside at " + fmt(d));

@@ -6,6 +6,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
@@ -13,6 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.BundlePacket;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.EntitiesDestroyS2CPacket;
@@ -21,6 +24,9 @@ import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
 import net.minecraft.network.packet.s2c.play.EntityTrackerUpdateS2CPacket;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryOps;
+import net.minecraft.text.Text;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 
 import java.io.BufferedWriter;
@@ -48,7 +54,7 @@ public final class Recorder {
 			"set_simulation_distance", "chunk_batch_start", "chunk_batch_finished", "chunks_biomes", "section_blocks_update",
 			"keep_alive", "ping", "pong_response", "set_time", "ticking_state", "ticking_step", "bundle_delimiter",
 			"move_entity_pos", "move_entity_pos_rot", "move_entity_rot", "move_minecart_along_track", "entity_position_sync",
-			"teleport_entity", "rotate_head", "set_entity_motion", "animate", "hurt_animation", "update_attributes",
+			"teleport_entity", "rotate_head", "set_entity_motion", "animate", "update_attributes",
 			"level_particles", "block_changed_ack", "block_destruction", "award_stats",
 			"commands", "update_recipes", "update_tags", "registry_data", "select_known_packs", "recipe_book_add",
 			"recipe_book_remove", "recipe_book_settings", "update_advancements",
@@ -65,6 +71,13 @@ public final class Recorder {
 			Map.entry("set_subtitle_text", new String[] { "text" }),
 			Map.entry("set_action_bar_text", new String[] { "text" }),
 			Map.entry("set_health", new String[] { "health", "food", "saturation" }),
+			Map.entry("damage_event", new String[] { "entityId", "sourceType", "sourceCauseId", "sourceDirectId", "sourcePosition" }),
+			Map.entry("entity_event", new String[] { "entityId", "status" }),
+			Map.entry("hurt_animation", new String[] { "entityId", "yaw" }),
+			Map.entry("player_combat_kill", new String[] { "playerId", "message" }),
+			Map.entry("player_combat_end", new String[] { "duration" }),
+			Map.entry("sound", new String[] { "sound", "category", "x8", "y8", "z8", "volume", "pitch", "seed" }),
+			Map.entry("sound_entity", new String[] { "sound", "category", "entityId", "volume", "pitch", "seed" }),
 			Map.entry("show_dialog", new String[] { "dialog" }),
 			Map.entry("container_click", new String[] { "syncId", "revision", "slot", "button", "action", "changedSlots", "cursor" }),
 			Map.entry("chat_command", new String[] { "command" }),
@@ -85,6 +98,8 @@ public final class Recorder {
 	private static double lastX = 1e9, lastY = 1e9, lastZ = 1e9;
 	private static int tick;
 	private static final Map<Integer, double[]> lastMob = new java.util.HashMap<>();
+	private static String lastPlayers = "";
+	private static int markers;
 
 	private Recorder() {}
 
@@ -108,6 +123,8 @@ public final class Recorder {
 			lastX = lastY = lastZ = 1e9;
 			tick = 0;
 			lastMob.clear();
+			lastPlayers = "";
+			markers = 0;
 			startMs = System.currentTimeMillis();
 			MinecraftClient c = MinecraftClient.getInstance();
 			JsonObject meta = line("meta", "client");
@@ -116,6 +133,7 @@ public final class Recorder {
 			meta.addProperty("startedAt", LocalDateTime.now().toString());
 			meta.addProperty("server", c.getCurrentServerEntry() == null ? "?" : c.getCurrentServerEntry().address);
 			meta.addProperty("player", c.player == null ? "?" : c.player.getName().getString());
+			meta.addProperty("selfId", c.player == null ? -1 : c.player.getId());
 			meta.addProperty("entityMovement", Tracking.recordMovement());
 			out.write(GSON.toJson(meta));
 			out.newLine();
@@ -306,6 +324,8 @@ public final class Recorder {
 					lastWorld = client.world;
 					JsonObject e = line("world", "client");
 					e.addProperty("dimension", client.world.getRegistryKey().getValue().toString());
+					e.addProperty("selfId", client.player.getId());
+					e.addProperty("selfName", client.player.getName().getString());
 					pending.add(GSON.toJson(e));
 					lastX = lastY = lastZ = 1e9;
 				}
@@ -321,6 +341,7 @@ public final class Recorder {
 				}
 			}
 			if (tick % 4 == 0 && client.world != null && Tracking.recordMovement()) mobs(client);
+			if (tick % 10 == 0 && client.world != null && client.player != null) players(client);
 			synchronized (Recorder.class) {
 				drain();
 				if (tick % 20 == 0 && out != null) out.flush();
@@ -328,6 +349,83 @@ public final class Recorder {
 		} catch (Throwable t) {
 			System.err.println("[HuskUI] recorder error: " + t);
 		}
+	}
+
+	static void register() {
+		AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+			if (recording && player == MinecraftClient.getInstance().player) attack(player, entity);
+			return ActionResult.PASS;
+		});
+		UseItemCallback.EVENT.register((player, world, hand) -> {
+			if (recording && player == MinecraftClient.getInstance().player) use(player, hand);
+			return ActionResult.PASS;
+		});
+	}
+
+	private static void attack(PlayerEntity player, Entity target) {
+		try {
+			JsonObject e = line("attack", "client");
+			e.addProperty("targetId", target.getId());
+			e.addProperty("targetType", Registries.ENTITY_TYPE.getId(target.getType()).toString());
+			e.addProperty("targetName", target.getName().getString());
+			if (target instanceof LivingEntity le) e.addProperty("targetHealth", round(le.getHealth()));
+			e.addProperty("targetPos", round(target.getX()) + " " + round(target.getY()) + " " + round(target.getZ()));
+			e.addProperty("selfPos", round(player.getX()) + " " + round(player.getY()) + " " + round(player.getZ()));
+			e.addProperty("distance", round(player.distanceTo(target)));
+			e.add("held", walk(player.getMainHandStack(), ops()));
+			pending.add(GSON.toJson(e));
+		} catch (Throwable ignored) {}
+	}
+
+	private static void use(PlayerEntity player, Hand hand) {
+		try {
+			MinecraftClient c = MinecraftClient.getInstance();
+			JsonObject e = line("use_item", "client");
+			e.addProperty("hand", hand.name());
+			e.addProperty("selfPos", round(player.getX()) + " " + round(player.getY()) + " " + round(player.getZ()));
+			e.addProperty("yaw", round(player.getYaw()));
+			e.addProperty("pitch", round(player.getPitch()));
+			if (c.targetedEntity != null) {
+				e.addProperty("aimedId", c.targetedEntity.getId());
+				e.addProperty("aimedName", c.targetedEntity.getName().getString());
+			}
+			e.add("held", walk(player.getStackInHand(hand), ops()));
+			pending.add(GSON.toJson(e));
+		} catch (Throwable ignored) {}
+	}
+
+	static int mark(MinecraftClient client) {
+		if (!recording || client.player == null) return 0;
+		markers++;
+		JsonObject e = line("marker", "client");
+		e.addProperty("n", markers);
+		e.addProperty("selfPos", round(client.player.getX()) + " " + round(client.player.getY()) + " " + round(client.player.getZ()));
+		e.addProperty("health", round(client.player.getHealth()));
+		pending.add(GSON.toJson(e));
+		client.player.sendMessage(Text.literal("Recording marker " + markers), true);
+		return markers;
+	}
+
+	private static void players(MinecraftClient client) {
+		JsonArray a = new JsonArray();
+		for (PlayerEntity p : client.world.getPlayers()) {
+			if (p == client.player || p.squaredDistanceTo(client.player) > 64 * 64) continue;
+			ItemStack held = p.getMainHandStack();
+			JsonArray r = new JsonArray();
+			r.add(p.getId());
+			r.add(p.getName().getString());
+			r.add(round(p.getX())); r.add(round(p.getY())); r.add(round(p.getZ()));
+			r.add(round(p.getHealth()));
+			r.add(held.isEmpty() ? "" : Registries.ITEM.getId(held.getItem()).toString());
+			r.add(held.isEmpty() ? "" : held.getName().getString());
+			a.add(r);
+		}
+		String s = a.toString();
+		if (s.equals(lastPlayers)) return;
+		lastPlayers = s;
+		JsonObject e = line("players", "client");
+		e.add("p", a);
+		pending.add(GSON.toJson(e));
 	}
 
 	private static void mobs(MinecraftClient client) {

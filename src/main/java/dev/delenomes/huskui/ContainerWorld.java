@@ -51,12 +51,16 @@ final class ContainerWorld {
 	static void markSearched(String name) {
 		IconCapture.Target t = candidate;
 		candidate = null;
-		if (t == null) return;
+		if (t == null) {
+			RaidTrace.search(MinecraftClient.getInstance(), null, null, name);
+			return;
+		}
 		if (t.entity() != null) searchedEntities.add(t.entity());
 		if (t.block() != null) searchedBlocks.add(t.block().asLong());
 		Recorder.search(MinecraftClient.getInstance(), t.entity(), t.block());
 		Minimap.searched(MinecraftClient.getInstance(), t.entity(), t.block());
 		SpotLogger.search(MinecraftClient.getInstance(), t.entity(), t.block(), name);
+		RaidTrace.search(MinecraftClient.getInstance(), t.entity(), t.block(), name);
 	}
 
 	static void forEachBlock(ClientWorld w, java.util.function.BiConsumer<BlockPos, String> f) {

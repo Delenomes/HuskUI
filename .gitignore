@@ -17,3 +17,4 @@ src/main/resources/assets/huskui/upload_cert.pem
 release-notes.txt
 *.zip
 analysis/
+local.properties

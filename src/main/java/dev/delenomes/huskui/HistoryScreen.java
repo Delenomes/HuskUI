@@ -1,17 +1,23 @@
 package dev.delenomes.huskui;
 
+import com.google.gson.JsonObject;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.ConfirmScreen;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class HistoryScreen extends Screen {
 	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yy HH:mm");
@@ -21,6 +27,7 @@ public class HistoryScreen extends Screen {
 	private static final int GOLD = 0xFFFFD257, WHITE = 0xFFFFFFFF, SOFT = 0xFFB8B8C8, DIM = 0xFF7C7C90;
 	private static final int CARD = 0x70000000, HOVER = 0x28FFFFFF, SELECT = 0x40FFD257;
 	private static final int SLOT_BG = 0xFF11111A, SLOT_EDGE = 0xFF3C3C55;
+	private static final Identifier FLASHBACK_ICON = Identifier.of("flashback", "icon_pixelated.png");
 
 	private static boolean sessionOnly = false;
 	private static String openRaid;
@@ -28,6 +35,7 @@ public class HistoryScreen extends Screen {
 
 	private List<RaidSession.Raid> raids = new ArrayList<>();
 	private List<LootStore.Search> records = new ArrayList<>();
+	private Set<String> withReplay = Set.of();
 	private int raidScroll = 0, listScroll = 0, dropScroll = 0;
 
 	public HistoryScreen() {
@@ -52,8 +60,10 @@ public class HistoryScreen extends Screen {
 
 	@Override
 	protected void init() {
+		int rightEdge = px1() - 10, leftEdge = px0() + 10;
 		raids = LootStore.raids(sessionOnly);
 		if (openRaid != null && raids.stream().noneMatch(r -> r.id.equals(openRaid))) openRaid = null;
+		withReplay = FlashbackLink.installed() ? ReplayLinks.available(raids.stream().map(r -> r.id).toList()) : Set.of();
 
 		if (openRaid == null) {
 			int rows = raidRows();
@@ -83,6 +93,19 @@ public class HistoryScreen extends Screen {
 				openRaid = null;
 				clearAndInit();
 			}));
+			leftEdge = px0() + 10 + 80 + 4;
+			if (withReplay.contains(openRaid)) {
+				StyledButton watch = addDrawableChild(new StyledButton(rightEdge - 100, py1() - 27, 100, 20, "Watch Replay", Ui.Kind.NORMAL, b -> watchReplay()));
+				if (RaidSession.current() != null) {
+					watch.active = false;
+					watch.setTooltip(Tooltip.of(Text.literal("You can't watch replays during a raid.")));
+				}
+				rightEdge -= 104;
+			}
+			if (RaidTrace.has(openRaid)) {
+				addDrawableChild(new StyledButton(rightEdge - 100, py1() - 27, 100, 20, "Raid Overview", Ui.Kind.NORMAL, b -> openOverview()));
+				rightEdge -= 104;
+			}
 		}
 
 		addDrawableChild(ButtonWidget.builder(Text.empty(), b -> setMode(false))
@@ -90,7 +113,22 @@ public class HistoryScreen extends Screen {
 		addDrawableChild(ButtonWidget.builder(Text.empty(), b -> setMode(true))
 				.dimensions(tab2X(), tabY(), tabW(), 18).build());
 
-		addDrawableChild(new StyledButton(width / 2 - 60, py1() - 27, 120, 20, "Done", Ui.Kind.NORMAL, b -> close()));
+		int doneW = Math.max(40, Math.min(120, rightEdge - leftEdge));
+		int doneX = Math.max(leftEdge, Math.min(rightEdge - doneW, width / 2 - doneW / 2));
+		addDrawableChild(new StyledButton(doneX, py1() - 27, doneW, 20, "Done", Ui.Kind.NORMAL, b -> close()));
+	}
+
+	private void openOverview() {
+		JsonObject data = RaidTrace.load(openRaid);
+		if (data != null && client != null) client.setScreen(new RaidOverviewScreen(this, data));
+	}
+
+	private void watchReplay() {
+		String id = openRaid;
+		if (client == null || id == null) return;
+		client.setScreen(new ConfirmScreen(yes -> {
+			if (!yes || !FlashbackLink.watch(client, id)) client.setScreen(this);
+		}, Text.literal("Watch replay?"), Text.literal("You'll leave the server while the replay plays. HuskUI will reconnect you when you exit the replay.")));
 	}
 
 	private void openRaid(String id) {
@@ -289,11 +327,14 @@ public class HistoryScreen extends Screen {
 			centered(ctx, out, ox + ow / 2, y + 13, oc);
 
 			int tx = x0 + 34;
-			String title = textRenderer.trimToWidth(Minimap.mapName(r.map), ox - tx - 8);
+			boolean replay = withReplay.contains(r.id);
+			int limit = (replay ? ox - 18 : ox) - tx - 8;
+			if (replay) ctx.drawTexture(RenderPipelines.GUI_TEXTURED, FLASHBACK_ICON, ox - 16, y + 11, 0f, 0f, 12, 12, 16, 16, 16, 16);
+			String title = textRenderer.trimToWidth(Minimap.mapName(r.map), limit);
 			MapStyles.drawName(ctx, textRenderer, r.map, title, tx, y + 7, WHITE);
 			String line = DATE.format(Instant.ofEpochMilli(r.start).atZone(ZoneId.systemDefault())) + "  ·  " + duration(r)
 					+ "  ·  " + ss.size() + (ss.size() == 1 ? " container" : " containers");
-			ctx.drawTextWithShadow(textRenderer, textRenderer.trimToWidth(line, ox - tx - 8), tx, y + 20, DIM);
+			ctx.drawTextWithShadow(textRenderer, textRenderer.trimToWidth(line, limit), tx, y + 20, DIM);
 		}
 
 		if (raids.size() > rows) scrollbar(ctx, x1 + 3, listTop(), rows * (RAID_H + ROW_GAP) - ROW_GAP, rows, raids.size(), raidScroll);

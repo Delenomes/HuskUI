@@ -12,7 +12,7 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class HuskUIClient implements ClientModInitializer {
-	public static KeyBinding openKey, settingsKey, checklistKey, stashKey, plannerKey;
+	public static KeyBinding openKey, settingsKey, checklistKey, stashKey, plannerKey, markKey;
 	private final ContainerTracker tracker = new ContainerTracker();
 
 	@Override
@@ -32,6 +32,7 @@ public class HuskUIClient implements ClientModInitializer {
 		Commands.load();
 		CommandPanel.register();
 		RaidSession.register();
+		RaidTrace.register();
 		DoorTracker.register();
 		RaidMenu.register();
 		Minimap.register();
@@ -51,6 +52,9 @@ public class HuskUIClient implements ClientModInitializer {
 				"key.huskui.stash", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, category));
 		plannerKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
 				"key.huskui.planner", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_O, category));
+		markKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+				"key.huskui.mark", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, category));
+		Recorder.register();
 
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { LootStore.load(serverId(client)); Uploader.syncCollective(false); Uploader.syncSpots(false); UpdateChecker.onJoin(client); });
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { HighResMap.flush(); HuskGate.reset(); StashCache.reset(); Checklist.onDisconnect(); SpotLogger.finish(); tracker.flush(); RaidSession.onDisconnect(); ContainerWorld.reset(client); LootStore.unload(); PlayerNames.save(); Uploader.trigger(client); });
@@ -58,8 +62,12 @@ public class HuskUIClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> { Uploader.syncCollective(true); Uploader.syncSpots(true); Uploader.trigger(client); });
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			PresetScreen.tick(client);
 			HuskGate.tick(client);
-			RaidSession.tick(client);
+			boolean replay = FlashbackLink.inReplay(client);
+			if (!replay) RaidSession.tick(client);
+			if (!replay) RaidTrace.tick(client);
+			FlashbackLink.tick(client);
 			tracker.tick(client);
 			DebugCapture.tick(client);
 			DialogCapture.tick(client);
@@ -69,16 +77,17 @@ public class HuskUIClient implements ClientModInitializer {
 			HighResMap.tick(client);
 			ScreenshotDefer.tick();
 			SpotGhosts.tick(client);
-			SpotLogger.tick(client);
+			if (!replay) SpotLogger.tick(client);
 			Checklist.tick(client);
-			AutoSpawn.tick(client);
-			AutoSearch.tick(client);
+			if (!replay) AutoSpawn.tick(client);
+			if (!replay) AutoSearch.tick(client);
 			PlayerNames.tick(client);
 			StashCache.tick(client);
 			DoorTracker.tick(client);
 			StashViewerScreen.tick(client);
 			RaidMenu.tick(client);
 			while (plannerKey.wasPressed()) PlannerScreen.openFromKey(client);
+			while (markKey.wasPressed()) Recorder.mark(client);
 			while (openKey.wasPressed()) {
 				if (client.currentScreen == null) client.setScreen(new HistoryScreen());
 			}

@@ -154,6 +154,28 @@ final class HighResMap {
 		}
 	}
 
+	static void refreshAround(MinecraftClient c) {
+		try {
+			if (argb == null || map == null || c.world == null || c.player == null || !map.equals(RaidSession.map())) return;
+			ClientWorld w = c.world;
+			int pcx = c.player.getBlockX() >> 4, pcz = c.player.getBlockZ() >> 4;
+			int level = underground ? Math.floorDiv(c.player.getBlockY(), 6) : 0;
+			int cut = c.player.getBlockY() + CUT_ABOVE;
+			for (int dx = -NEAR_RADIUS; dx <= NEAR_RADIUS; dx++) for (int dz = -NEAR_RADIUS; dz <= NEAR_RADIUS; dz++) {
+				int cx = pcx + dx, cz = pcz + dz;
+				if (!overlaps(cx, cz) || w.getChunkManager().getWorldChunk(cx, cz) == null) continue;
+				long id = chunkKey(cx, cz);
+				if (chunk(w, cx, cz, cut) > 0) {
+					done.computeIfAbsent(id, k -> new HashSet<>()).add(level);
+					retryAt.remove(id);
+				}
+			}
+			if (dirty) save();
+		} catch (Throwable t) {
+			System.err.println("[HuskUI] high-res map: " + t);
+		}
+	}
+
 	private static boolean overlaps(int cx, int cz) {
 		double x0 = cx * 16, z0 = cz * 16;
 		return x0 + 16 > minX && z0 + 16 > minZ && x0 < minX + size && z0 < minZ + size;
@@ -313,4 +335,38 @@ final class HighResMap {
 	}
 
 	static int textureSize(String key) { return sizes.getOrDefault(key, 0); }
+
+	static NativeImage crop(String key, int bx, int bz, int n) {
+		double[] f = key == null ? null : MapPictures.frame(key);
+		if (f == null) return null;
+		int[] src = key.equals(map) ? argb : null;
+		int sz = src != null ? size : (int) Math.ceil(f[2]);
+		double ox = src != null ? minX : f[0] - f[2] / 2, oz = src != null ? minZ : f[1] - f[2] / 2;
+		NativeImage file = null;
+		try {
+			if (src == null) {
+				Path p = dir().resolve(key + "_hi.png");
+				if (!Files.exists(p)) return null;
+				try (InputStream in = Files.newInputStream(p)) { file = NativeImage.read(in); }
+				if (file.getWidth() != sz || file.getHeight() != sz) return null;
+			}
+			NativeImage out = new NativeImage(n, n, true);
+			boolean any = false;
+			for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+				int px = (int) Math.floor(bx + i - ox), pz = (int) Math.floor(bz + j - oz);
+				int c = 0;
+				if (px >= 0 && pz >= 0 && px < sz && pz < sz) c = src != null ? src[pz * sz + px] : file.getColorArgb(px, pz);
+				if (c != 0) any = true;
+				out.setColorArgb(i, j, c);
+			}
+			if (any) return out;
+			out.close();
+			return null;
+		} catch (Throwable t) {
+			System.err.println("[HuskUI] could not read the high-res map of '" + key + "': " + t);
+			return null;
+		} finally {
+			if (file != null) file.close();
+		}
+	}
 }

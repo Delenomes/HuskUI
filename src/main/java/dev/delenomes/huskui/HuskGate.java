@@ -23,6 +23,10 @@ final class HuskGate {
 		inHusk = true;
 	}
 
+	static boolean inHusk() {
+		return inHusk;
+	}
+
 	static boolean display() {
 		return !Tracking.huskOnly() || inHusk;
 	}

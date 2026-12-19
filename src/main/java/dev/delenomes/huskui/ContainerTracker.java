@@ -8,6 +8,7 @@ import net.minecraft.client.gui.screen.ingame.GenericContainerScreen;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LoreComponent;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryOps;
 import net.minecraft.screen.GenericContainerScreenHandler;
@@ -34,6 +35,9 @@ public final class ContainerTracker {
 		final RaidSession.Raid raid = RaidSession.current();
 		boolean corpse;
 		CorpseSkin.Skin skin;
+		ItemStack[] shown;
+		int[] dropOf;
+		List<LootStore.Drop> taken = new ArrayList<>();
 		Session(String title, IconCapture.Target target) { this.title = title; this.target = target; }
 	}
 
@@ -101,6 +105,8 @@ public final class ContainerTracker {
 				kinds = now;
 				if (pending != null) { finish(pending); pending = null; }
 				cur = new Session(title, target);
+				cur.shown = new ItemStack[slots];
+				cur.dropOf = new int[slots];
 				if (corpseGui) { cur.corpse = true; cur.skin = CorpseSkin.find(client, lastHit); }
 				else captureIcon(client);
 				ContainerWorld.noteOpened(client, lastHit);
@@ -116,7 +122,7 @@ public final class ContainerTracker {
 					LOG.info("[HuskUI] search started in '{}'", title);
 					ContainerWorld.markSearched(title);
 				}
-				if (now[i] == ITEM) onLoot(client, h.getSlot(i).getStack());
+				if (now[i] == ITEM) onLoot(client, h.getSlot(i).getStack(), i);
 			}
 			kinds[i] = now[i];
 		}
@@ -143,6 +149,7 @@ public final class ContainerTracker {
 	private void detach() {
 		if (cur != null) {
 			cur.kinds = kinds;
+			if (handler != null) cur.taken = taken(cur, handler);
 			if (pending != null) finish(pending);
 			pending = cur;
 			pendingTick = tickCount;
@@ -157,10 +164,29 @@ public final class ContainerTracker {
 	private void finish(Session s) {
 		if (!s.searched) return;
 		LootStore.recordSearch(s.title, s.list, s.raid, s.corpse, s.skin);
+		RaidTrace.looted(s.raid, s.title, s.taken, s.corpse);
 		LOG.info("[HuskUI] search in '{}' finished with {} drop(s)", s.title, s.drops);
 	}
 
-	private void onLoot(MinecraftClient client, ItemStack raw) {
+	private static List<LootStore.Drop> taken(Session s, GenericContainerScreenHandler h) {
+		List<LootStore.Drop> out = new ArrayList<>();
+		if (s.shown == null) return out;
+		int slots = Math.min(s.shown.length, h.getRows() * 9);
+		for (int i = 0; i < slots; i++) {
+			ItemStack was = s.shown[i];
+			if (was == null) continue;
+			ItemStack now = h.getSlot(i).getStack();
+			int left = !now.isEmpty() && ItemStack.areItemsAndComponentsEqual(now, was) ? Math.min(now.getCount(), was.getCount()) : 0;
+			int took = was.getCount() - left;
+			if (took <= 0) continue;
+			LootStore.Drop d = s.list.get(s.dropOf[i]);
+			long value = d.value == ItemGroups.NONE ? ItemGroups.NONE : d.value * took / Math.max(1, was.getCount());
+			out.add(new LootStore.Drop(d.key, took, value));
+		}
+		return out;
+	}
+
+	private void onLoot(MinecraftClient client, ItemStack raw, int slot) {
 		if (notLoot(raw)) { LOG.info("[HuskUI]   not loot, skipped: {}", raw.getName().getString()); return; }
 		String key;
 		JsonElement json = null;
@@ -179,6 +205,10 @@ public final class ContainerTracker {
 			if (snap != null) LootStore.addItemSnapshot(key, Registries.ITEM.getId(raw.getItem()).toString(), snap);
 		}
 		cur.list.add(new LootStore.Drop(key, raw.getCount(), value));
+		if (cur.shown != null && slot >= 0 && slot < cur.shown.length) {
+			cur.shown[slot] = raw.copy();
+			cur.dropOf[slot] = cur.list.size() - 1;
+		}
 		cur.drops++;
 		LOG.info("[HuskUI]   loot: {} x{}{}", key, raw.getCount(), value != ItemGroups.NONE ? " ($" + value + ")" : "");
 	}
@@ -202,6 +232,7 @@ public final class ContainerTracker {
 	static ItemStack sanitize(ItemStack st) {
 		ItemStack c = st.copy();
 		c.setCount(1);
+		if (!c.isOf(Items.ENCHANTED_BOOK)) c.remove(DataComponentTypes.ENCHANTMENTS);
 		LoreComponent lore = c.get(DataComponentTypes.LORE);
 		if (lore != null) {
 			List<Text> kept = new ArrayList<>();

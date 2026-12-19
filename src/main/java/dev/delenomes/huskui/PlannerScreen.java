@@ -9,6 +9,8 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.TextFieldWidget;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.item.ItemStack;
@@ -32,11 +34,14 @@ import java.util.Map;
 import java.util.Set;
 
 public class PlannerScreen extends Screen {
-	private static final int M = 8, G = 8, PANEL_MIN = 140, PANEL_MAX = 220, STRIP = 18, ROW = 22, CARD = 30;
+	private static final int M = 8, G = 8, PANEL_MIN = 140, PANEL_MAX = 220, STRIP = 18, ROW = 22, CARD = 30, CUSTOM = 36;
 	private static final int WHITE_EDGE = 0xFFFFFFFF, OUTLINE = 0xFF000000;
 	private static final int GREEN_TEXT = 0xFF8CF0A4, BLUE_TEXT = 0xFF8CC4FF, HIDDEN_TEXT = 0xFF5A5A6E;
 	private static final int CARD_BG = 0xFF1B1B2B, CARD_EDGE = 0xFF2A2A40, CARD_HOVER = 0xFF22223A, SEL_BG = 0xFF2A2410, SEL_EDGE = 0xFF6B5A2A;
 	private static final String LOCKED = "Play one raid on this map to unlock planning";
+	private static final int RADAR = 48, RADAR_EDGE = 2, B_SPOT = 0, B_DOOR = 1, B_STAR = 2, B_EXIT = 3;
+	private static final Identifier RADAR_ID = Identifier.of("huskui", "planner_radar");
+	private static boolean radarRegistered;
 
 	private final boolean openMenu, inRaid;
 	private RaidMenu.State saved;
@@ -53,12 +58,22 @@ public class PlannerScreen extends Screen {
 	private final Map<String, Integer> typeCounts = new LinkedHashMap<>();
 	private final Set<String> keysHeld = new HashSet<>();
 	private int heldTick;
+	private final List<Blip> blips = new ArrayList<>();
+	private boolean radarTaken, radarImage;
+	private int radarBx, radarBz;
+	private double radarPx, radarPz;
+	private float radarYaw;
+	private String[] radarCoords;
 
-	private boolean leftWas, rightWas, dragging;
+	private boolean leftWas, rightWas, middleWas, dragging;
 	private double dragX, dragY;
 	private int scroll, listScroll;
 	private int listTop, listBottom;
-	private boolean keysPage;
+	private int page;
+	private long hoverCustom = -1, rowCustom = -1, focusCustom = -1, editing = -1;
+	private boolean scrollToFocus;
+	private TextFieldWidget nameField;
+	private float lastDelta;
 
 	private String pickFor;
 	private float pH, pS, pV;
@@ -75,6 +90,7 @@ public class PlannerScreen extends Screen {
 	private record SpotView(double x, double y, double z, long key, List<String> types, List<Integer> counts, int total) {}
 	private record MapCard(String name, String key, String live, String iconFont, String iconGlyph) {}
 	private record Mark(double x, double z, List<SpotView> spots) {}
+	private record Blip(int kind, double x, double z, int colour, boolean flag) {}
 
 	PlannerScreen(boolean openMenu) {
 		super(Text.literal("Raid Planner"));
@@ -112,6 +128,7 @@ public class PlannerScreen extends Screen {
 
 	@Override
 	public void removed() {
+		commitEdit();
 		if (!inRaid) RaidMenu.plannerClosed(!handover);
 		super.removed();
 	}
@@ -132,6 +149,101 @@ public class PlannerScreen extends Screen {
 				if (id != null && id.startsWith("key/")) keysHeld.add(id);
 			}
 		}
+		if (inRaid && !radarTaken && heldTick >= 1 && viewKey != null && viewKey.equals(builtFor) && viewKey.equals(RaidSession.map())) takeRadar(c);
+	}
+
+	private void takeRadar(MinecraftClient c) {
+		radarTaken = true;
+		radarPx = c.player.getX();
+		radarPz = c.player.getZ();
+		radarYaw = c.player.getYaw();
+		int fx = (int) Math.floor(radarPx), fy = (int) Math.floor(c.player.getY()), fz = (int) Math.floor(radarPz);
+		radarCoords = new String[] { "X " + fx + "  Y " + fy + "  Z " + fz, fx + ", " + fy + ", " + fz };
+		radarBx = fx - RADAR / 2;
+		radarBz = fz - RADAR / 2;
+		HighResMap.refreshAround(c);
+		NativeImage img = HighResMap.crop(viewKey, radarBx, radarBz, RADAR);
+		if (img != null) {
+			if (radarRegistered) c.getTextureManager().destroyTexture(RADAR_ID);
+			c.getTextureManager().registerTexture(RADAR_ID, new NativeImageBackedTexture(() -> "huskui planner radar", img));
+			radarRegistered = true;
+			radarImage = true;
+		}
+		blips.clear();
+		MapInfo info = mapInfo(viewKey);
+		List<MapInfo.Label> exits = new ArrayList<>(info.extracts);
+		if (exits.isEmpty()) for (MapPictures.Extract e : MapPictures.extractsOf(viewKey)) exits.add(new MapInfo.Label("Extraction", e.x(), e.z()));
+		for (MapInfo.Label e : exits) if (inRadar(e.x(), e.z())) blips.add(new Blip(B_EXIT, e.x(), e.z(), 0xFF5CE08A, false));
+		for (int pass = 0; pass < 2; pass++) {
+			for (Mark mk : marks) {
+				String type = shownType(mk);
+				if (type == null || !inRadar(mk.x(), mk.z())) continue;
+				boolean tracked = spotTracked(viewKey, mk);
+				if (tracked == (pass == 1)) blips.add(new Blip(B_SPOT, mk.x(), mk.z(), 0xFF000000 | PlannerState.colour(type), tracked));
+			}
+		}
+		for (var de : DoorTracker.doorsOn(viewKey).entrySet()) {
+			if (de.getKey().equals("key/safe") || !inRadar(de.getValue().x(), de.getValue().z())) continue;
+			blips.add(new Blip(B_DOOR, de.getValue().x(), de.getValue().z(), 0xFF000000 | PlannerState.keyColour(de.getKey()), keysHeld.contains(de.getKey())));
+		}
+		for (PlannerState.Custom cm : PlannerState.customs(viewKey))
+			if (cm.shown && inRadar(cm.x, cm.z)) blips.add(new Blip(B_STAR, cm.x, cm.z, cm.colour, false));
+	}
+
+	private boolean inRadar(double x, double z) {
+		double dx = x - radarBx, dz = z - radarBz;
+		return dx >= RADAR_EDGE && dz >= RADAR_EDGE && dx <= RADAR - RADAR_EDGE && dz <= RADAR - RADAR_EDGE;
+	}
+
+	private void drawRadar(DrawContext ctx, TextRenderer tr, int x, int y, int w, int h) {
+		int S = Math.min(w - 6, h - 18);
+		if (S < 24) return;
+		int rx0 = x + (w - S) / 2, ry0 = y + 15;
+		if (radarCoords != null) {
+			String line = tr.getWidth(radarCoords[0]) <= w ? radarCoords[0] : radarCoords[1];
+			Ui.centered(ctx, tr, tr.trimToWidth(line, w), rx0 + S / 2, y, Ui.SOFT);
+		}
+		ctx.fill(rx0 - 3, ry0 - 3, rx0 + S + 3, ry0 + S + 3, OUTLINE);
+		Ui.border(ctx, rx0 - 2, ry0 - 2, S + 4, S + 4, SEL_EDGE);
+		for (int cx : new int[] { rx0 - 2, rx0 + S + 1 }) for (int cy : new int[] { ry0 - 2, ry0 + S + 1 }) {
+			int dx = cx < rx0 ? 1 : -1, dy = cy < ry0 ? 1 : -1;
+			ctx.fill(Math.min(cx, cx + 5 * dx), cy, Math.max(cx, cx + 5 * dx) + 1, cy + 1, Ui.GOLD);
+			ctx.fill(cx, Math.min(cy, cy + 5 * dy), cx + 1, Math.max(cy, cy + 5 * dy) + 1, Ui.GOLD);
+		}
+		ctx.fill(rx0, ry0, rx0 + S, ry0 + S, 0xFF0D0D16);
+		if (!radarTaken) return;
+		if (!radarImage) {
+			List<OrderedText> lines = tr.wrapLines(Text.literal("No high-res map recorded around you yet."), S - 12);
+			int ty = ry0 + S / 2 - lines.size() * 5;
+			for (OrderedText l : lines) { ctx.drawTextWithShadow(tr, l, rx0 + (S - tr.getWidth(l)) / 2, ty, Ui.DIM); ty += 10; }
+			return;
+		}
+		ctx.enableScissor(rx0, ry0, rx0 + S, ry0 + S);
+		ctx.drawTexture(RenderPipelines.GUI_TEXTURED, RADAR_ID, rx0, ry0, 0f, 0f, S, S, RADAR, RADAR, RADAR, RADAR);
+		double k = S / (double) RADAR;
+		Matrix3x2fStack m = ctx.getMatrices();
+		for (Blip b : blips) {
+			double gx = rx0 + (b.x() - radarBx) * k, gy = ry0 + (b.z() - radarBz) * k;
+			switch (b.kind()) {
+				case B_EXIT -> {
+					int ex = (int) Math.round(gx), ey = (int) Math.round(gy);
+					ctx.fill(ex - 5, ey - 2, ex + 6, ey + 3, OUTLINE);
+					ctx.fill(ex - 2, ey - 5, ex + 3, ey + 6, OUTLINE);
+					ctx.fill(ex - 4, ey - 1, ex + 5, ey + 2, b.colour());
+					ctx.fill(ex - 1, ey - 4, ex + 2, ey + 5, b.colour());
+				}
+				case B_SPOT -> marker(m, ctx, gx, gy, 4, b.colour(), b.flag());
+				case B_DOOR -> {
+					triangle(ctx, gx, gy, 6, b.flag() ? WHITE_EDGE : OUTLINE);
+					triangle(ctx, gx, gy + 0.5, 4, b.colour());
+				}
+				default -> StarIcon.marker(ctx, gx, gy, StarIcon.PLANNER, b.colour(), false);
+			}
+		}
+		if (client != null)
+			Minimap.youIcon(ctx, m, rx0 + (radarPx - radarBx) * k, ry0 + (radarPz - radarBz) * k, client.getWindow().getScaleFactor(), radarYaw);
+		ctx.disableScissor();
+		Ui.centered(ctx, tr, "N", rx0 + S / 2, ry0 + 3, Ui.GOLD);
 	}
 
 	private void layout() {
@@ -279,8 +391,46 @@ public class PlannerScreen extends Screen {
 	private void togglePick(Mark m) {
 		SpotView s = m.spots().get(selIndex(m));
 		String t = shownType(s);
-		if (t == null || PlannerState.mode(t) != PlannerState.Mode.PICK) return;
-		PlannerState.togglePick(viewKey, s.key());
+		if (t == null) return;
+		PlannerState.Mode mode = PlannerState.mode(t);
+		if (mode == PlannerState.Mode.SHOW) stopShowing(t, s.key());
+		else if (mode == PlannerState.Mode.PICK) PlannerState.togglePick(viewKey, s.key());
+	}
+
+	private void stopShowing(String type, long except) {
+		Map<String, List<Long>> keep = new HashMap<>();
+		for (String map : ContainerSpots.maps()) {
+			Set<String> names = new HashSet<>();
+			LootStore.useMap(map);
+			try {
+				names.addAll(LootStore.containerNames());
+			} finally {
+				LootStore.useMap(null);
+			}
+			List<Long> keys = new ArrayList<>();
+			for (ContainerSpots.Spot sp : ContainerSpots.forMap(map)) {
+				if (!type.equals(topType(sp, names))) continue;
+				long k = Minimap.spotKey(sp.x, sp.y, sp.z);
+				if (map.equals(viewKey) && k == except) continue;
+				keys.add(k);
+			}
+			if (!keys.isEmpty()) keep.put(map, keys);
+		}
+		PlannerState.pickAll(keep);
+		if (PlannerState.picked(viewKey, except)) PlannerState.togglePick(viewKey, except);
+		PlannerState.setMode(type, PlannerState.Mode.PICK);
+	}
+
+	private static String topType(ContainerSpots.Spot sp, Set<String> names) {
+		Map<String, Integer> byName = new LinkedHashMap<>();
+		for (Map.Entry<String, Integer> me : sp.models.entrySet()) {
+			String n = ContainerModels.owner(me.getKey());
+			if (n != null && names.contains(n)) byName.merge(n, me.getValue(), Integer::sum);
+		}
+		List<Map.Entry<String, Integer>> l = new ArrayList<>(byName.entrySet());
+		l.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));
+		for (var e : l) if (PlannerState.mode(e.getKey()) != PlannerState.Mode.HIDE) return e.getKey();
+		return null;
 	}
 
 	private static String coords(SpotView s) {
@@ -318,7 +468,10 @@ public class PlannerScreen extends Screen {
 		clickBoxes.clear();
 		hoverMark = null;
 		hoverDoor = null;
+		hoverCustom = -1;
 		tip = null;
+		lastDelta = delta;
+		if (nameField != null && !children().contains(nameField)) { addSelectableChild(nameField); setFocused(nameField); }
 		layout();
 		TextRenderer tr = textRenderer;
 		String key = currentKey();
@@ -381,6 +534,13 @@ public class PlannerScreen extends Screen {
 				ItemView.gray("Prefer tries that region first, only never leaves it."));
 
 		int detBottom = fullY - 6;
+		if (inRaid) {
+			listTop = top + 32;
+			listBottom = listTop + CARD;
+			drawCards(ctx, tr, mx, my, x, iw, false);
+			drawRadar(ctx, tr, x, listBottom + 8, iw, detBottom - (listBottom + 8));
+			return;
+		}
 		List<OrderedText> desc;
 		List<String> chips = new ArrayList<>();
 		if (queued) {
@@ -424,6 +584,7 @@ public class PlannerScreen extends Screen {
 
 	private void drawCards(DrawContext ctx, TextRenderer tr, int mx, int my, int x, int w, boolean live) {
 		List<MapCard> cards = cards();
+		if (inRaid) cards.removeIf(c -> c.key() == null || !c.key().equals(viewKey));
 		int contentH = cards.size() * (CARD + 3) - 3;
 		listScroll = Math.max(0, Math.min(listScroll, Math.max(0, contentH - (listBottom - listTop))));
 		if (listBottom - listTop < 16) return;
@@ -609,6 +770,16 @@ public class PlannerScreen extends Screen {
 			double d2 = (gx - mx) * (gx - mx) + (gy - my) * (gy - my);
 			if (in && d2 <= best) { best = d2; hoverDoor = de.getKey(); hoverMark = null; }
 		}
+		for (PlannerState.Custom cm : PlannerState.customs(viewKey)) {
+			if (!cm.shown) continue;
+			double gx = sx(cm.x, sc), gy = sy(cm.z, sc);
+			if (gx < x0 - 12 || gy < y0 - 12 || gx > x0 + S + 12 || gy > y0 + S + 12) continue;
+			StarIcon.marker(ctx, gx, gy, StarIcon.PLANNER, cm.colour, cm.id == rowCustom || cm.id == focusCustom);
+			double d2 = (gx - mx) * (gx - mx) + (gy - my) * (gy - my);
+			if (in && d2 <= best) { best = d2; hoverCustom = cm.id; hoverDoor = null; hoverMark = null; }
+		}
+		if (inRaid && client != null && client.player != null && viewKey != null && viewKey.equals(RaidSession.map()))
+			Minimap.youIcon(ctx, m, sx(client.player.getX(), sc), sy(client.player.getZ(), sc), client.getWindow().getScaleFactor(), client.player.getYaw());
 		ctx.disableScissor();
 
 		Ui.centered(ctx, tr, "N", x0 + S / 2, y0 + 3, Ui.GOLD);
@@ -617,7 +788,12 @@ public class PlannerScreen extends Screen {
 			ctx.drawTextWithShadow(tr, (int) Math.floor(wx) + ", " + (int) Math.floor(wz), x0 + 4, y0 + S - 12, 0xC0FFFFFF);
 		}
 
-		if (hoverDoor != null) {
+		PlannerState.Custom hc = hoverCustom < 0 ? null : PlannerState.custom(viewKey, hoverCustom);
+		if (hc != null) {
+			tip = List.of(Text.literal(hc.name).withColor(0xFF000000 | hc.colour),
+					ItemView.gray((int) Math.floor(hc.x) + ", " + (int) Math.floor(hc.z)),
+					Text.literal("Right-click to select").formatted(Formatting.GOLD));
+		} else if (hoverDoor != null) {
 			List<Text> l = new ArrayList<>();
 			l.add(Text.literal(ItemView.displayName(hoverDoor)).withColor(0xFF000000 | PlannerState.keyColour(hoverDoor)));
 			l.add(ItemView.gray("Locked door"));
@@ -667,7 +843,7 @@ public class PlannerScreen extends Screen {
 			if (m == PlannerState.Mode.PICK)
 				l.add(Text.literal(spotTracked(viewKey, sel, type) ? "Right-click to stop tracking" : "Right-click to track this container")
 						.formatted(Formatting.GOLD));
-			else if (m == PlannerState.Mode.SHOW) l.add(Text.literal("Show: every one is tracked in raid").formatted(Formatting.GOLD));
+			else if (m == PlannerState.Mode.SHOW) l.add(Text.literal("Right-click to stop tracking").formatted(Formatting.GOLD));
 		}
 		return l;
 	}
@@ -742,23 +918,32 @@ public class PlannerScreen extends Screen {
 		if (open) for (String k : DoorTracker.doorsOn(viewKey).keySet()) if (!k.equals("key/safe")) doorKeys.add(k);
 		doorKeys.sort((a, b) -> ItemView.displayName(a).compareToIgnoreCase(ItemView.displayName(b)));
 
-		int sy = top + 8, half = iw / 2;
+		List<PlannerState.Custom> customs = open ? PlannerState.customs(viewKey) : List.of();
+		int sy = top + 8, seg = iw / 3;
 		Ui.pill(ctx, x, sy, iw, 16, CARD_BG, 0xFF3A3A55);
-		if (!keysPage) ctx.fill(x + 1, sy + 1, x + half, sy + 15, 0xFF4A3A12);
-		else ctx.fill(x + half, sy + 1, x + iw - 1, sy + 15, 0xFF4A3A12);
-		ctx.fill(x + half, sy + 2, x + half + 1, sy + 14, 0xFF3A3A55);
-		Ui.centered(ctx, tr, tr.trimToWidth("Containers " + (open ? typeCounts.size() : 0), half - 4), x + half / 2, sy + 4, keysPage ? Ui.SOFT : Ui.GOLD);
-		Ui.centered(ctx, tr, "Keys " + doorKeys.size(), x + half + half / 2, sy + 4, keysPage ? Ui.GOLD : Ui.SOFT);
-		button(x, sy, half, 16, () -> { keysPage = false; scroll = 0; });
-		button(x + half, sy, iw - half, 16, () -> { keysPage = true; scroll = 0; });
+		String[] labels = { "Containers", "Keys", "Custom" };
+		int[] counts = { open ? typeCounts.size() : 0, doorKeys.size(), customs.size() };
+		for (int k = 0; k < 3; k++) {
+			int bx = x + k * seg, bw = k == 2 ? iw - 2 * seg : seg;
+			if (page == k) ctx.fill(bx + (k == 0 ? 1 : 0), sy + 1, bx + bw - (k == 2 ? 1 : 0), sy + 15, 0xFF4A3A12);
+			if (k > 0) ctx.fill(bx, sy + 2, bx + 1, sy + 14, 0xFF3A3A55);
+			String full = labels[k] + " " + counts[k];
+			String lab = tr.getWidth(full) <= bw - 4 ? full : tr.trimToWidth(labels[k], bw - 4);
+			Ui.centered(ctx, tr, lab, bx + bw / 2, sy + 4, page == k ? Ui.GOLD : Ui.SOFT);
+			int target = k;
+			button(bx, sy, bw, 16, () -> { if (page != target) { commitEdit(); page = target; scroll = 0; } });
+		}
 
 		int hy = sy + 21;
-		ctx.drawTextWithShadow(tr, keysPage ? "key" : "type", x + 2, hy, Ui.DIM);
-		String right = keysPage ? "in bag" : "show / pick / hide";
+		ctx.drawTextWithShadow(tr, page == 1 ? "key" : page == 2 ? "marker" : "type", x + 2, hy, Ui.DIM);
+		String right = page == 1 ? "in bag" : page == 2 ? "show / hide" : "show / pick / hide";
 		ctx.drawTextWithShadow(tr, right, x + iw - 2 - tr.getWidth(right), hy, Ui.DIM);
 
 		int listT = hy + 12, listB = bottom - 6;
+		rowCustom = -1;
 		if (!open) { drawLocked(ctx, tr, x, listT, iw, listB - listT); return; }
+		if (page == 2) { drawCustoms(ctx, tr, mx, my, x0, w, x, iw, listT, listB, customs); return; }
+		boolean keysPage = page == 1;
 		List<String> rows = keysPage ? doorKeys : new ArrayList<>(typeCounts.keySet());
 		if (rows.isEmpty()) {
 			String msg = keysPage ? "No doors known on this map yet. Click a locked door in a raid to add it."
@@ -791,6 +976,149 @@ public class PlannerScreen extends Screen {
 		}
 	}
 
+	private void drawCustoms(DrawContext ctx, TextRenderer tr, int mx, int my, int x0, int w, int x, int iw, int listT, int listB,
+			List<PlannerState.Custom> customs) {
+		if (customs.isEmpty()) {
+			int ty = listT + 4;
+			for (OrderedText l : tr.wrapLines(Text.literal("No markers on this map yet. Middle-click a spot on the map to place one."), iw - 4)) {
+				ctx.drawTextWithShadow(tr, l, x + 2, ty, Ui.DIM);
+				ty += 10;
+			}
+			if (nameField != null) cancelEdit();
+			return;
+		}
+		int contentH = customs.size() * CUSTOM, listH = listB - listT;
+		if (scrollToFocus) {
+			scrollToFocus = false;
+			for (int i = 0; i < customs.size(); i++) if (customs.get(i).id == focusCustom) scroll = i * CUSTOM - (listH - CUSTOM) / 2;
+		}
+		scroll = Math.max(0, Math.min(scroll, Math.max(0, contentH - listH)));
+		boolean editShown = false;
+		ctx.enableScissor(x0 + 2, listT, x0 + w - 2, listB);
+		int y = listT - scroll, i = 0;
+		for (PlannerState.Custom c : customs) {
+			if (y + CUSTOM > listT && y < listB) {
+				boolean clickable = y >= listT && y + CUSTOM <= listB && pickFor == null;
+				boolean hov = Ui.inside(mx, my, x, y, iw, CUSTOM) && my >= listT && my < listB && pickFor == null;
+				if (hov) rowCustom = c.id;
+				if (c.id == focusCustom) ctx.fill(x, y, x + iw, y + CUSTOM, 0x30C8A040);
+				else if (hov) ctx.fill(x, y, x + iw, y + CUSTOM, 0x18FFFFFF);
+				else if (i % 2 == 0) ctx.fill(x, y, x + iw, y + CUSTOM, 0x0AFFFFFF);
+				if (customRow(ctx, tr, mx, my, x, y, iw, c, clickable)) editShown = true;
+			}
+			y += CUSTOM;
+			i++;
+		}
+		ctx.disableScissor();
+		if (nameField != null && !editShown) commitEdit();
+		if (contentH > listH) {
+			int bh = Math.max(10, listH * listH / contentH);
+			int by = listT + (listH - bh) * scroll / Math.max(1, contentH - listH);
+			ctx.fill(x0 + w - 3, by, x0 + w - 2, by + bh, 0x60FFFFFF);
+		}
+	}
+
+	private boolean customRow(DrawContext ctx, TextRenderer tr, int mx, int my, int x, int y, int w, PlannerState.Custom c, boolean clickable) {
+		long id = c.id;
+		int rgb = c.colour;
+		boolean hs = Ui.inside(mx, my, x + 2, y + 4, 12, 12);
+		StarIcon.marker(ctx, x + 8, y + 10, hs ? 6 : 5, c.shown ? rgb : 0x33333F, hs);
+		if (clickable) button(x + 2, y + 4, 12, 12, () -> openPicker("custom:" + id, rgb, y));
+		if (hs) tip = List.of(Text.literal("Change colour"));
+		int nx = x + 18, nw = w - 18 - 4;
+		boolean editingThis = nameField != null && editing == id;
+		if (editingThis) {
+			nameField.setX(nx);
+			nameField.setY(y + 3);
+			nameField.setWidth(nw);
+			nameField.render(ctx, mx, my, lastDelta);
+		} else {
+			ctx.drawTextWithShadow(tr, tr.trimToWidth(c.name, nw), nx, y + 5, c.shown ? Ui.WHITE : HIDDEN_TEXT);
+			if (Ui.inside(mx, my, nx, y + 2, nw, 12)) tip = List.of(Text.literal(c.name), ItemView.gray("Click to rename"));
+			if (clickable) button(nx, y + 2, nw, 12, () -> startEdit(id, c.name, nx, y + 3, nw));
+		}
+		int segW = 2 * 14, dx = x + w - 15, sx0 = dx - 3 - segW - 1, sy0 = y + CUSTOM - 18;
+		String where = (int) Math.floor(c.x) + ", " + (int) Math.floor(c.z);
+		int cw = sx0 - 4 - nx;
+		ctx.drawTextWithShadow(tr, tr.trimToWidth(where, cw), nx, sy0 + 3, Ui.DIM);
+		if (Ui.inside(mx, my, nx, sy0, cw, 14)) tip = List.of(Text.literal("Select marker"));
+		if (clickable) button(nx, sy0, cw, 14, () -> focus(id));
+		Ui.pill(ctx, sx0, sy0, segW + 1, 14, CARD_BG, 0xFF3A3A55);
+		String[] tips = { "Show: drawn on the planner and the minimap", "Hide: not drawn on the planner or the minimap" };
+		for (int k = 0; k < 2; k++) {
+			int bx = sx0 + k * 14;
+			boolean on = (k == 0) == c.shown;
+			boolean h = Ui.inside(mx, my, bx, sy0, 14, 14);
+			if (on) ctx.fill(bx + 1, sy0 + 1, bx + 14, sy0 + 13, 0xFF4A3A12);
+			else if (h) ctx.fill(bx + 1, sy0 + 1, bx + 14, sy0 + 13, 0xFF2A2A40);
+			icon(ctx, k == 0 ? 0 : 2, on, bx + 3, sy0 + 2);
+			if (k > 0) ctx.fill(bx, sy0 + 2, bx + 1, sy0 + 12, 0xFF3A3A55);
+			boolean show = k == 0;
+			if (clickable && !on) button(bx, sy0, 14, 14, () -> PlannerState.setCustomShown(viewKey, id, show));
+			if (h) tip = List.of(Text.literal(tips[k]));
+		}
+		boolean hd = Ui.inside(mx, my, dx, sy0, 14, 14);
+		Ui.pill(ctx, dx, sy0, 14, 14, hd ? 0xFF5A1E24 : CARD_BG, hd ? 0xFFE05A5A : 0xFF3A3A55);
+		Ui.centered(ctx, tr, "x", dx + 7, sy0 + 3, hd ? 0xFFFF8080 : 0xFFC06060);
+		if (hd) tip = List.of(Text.literal("Delete this marker"));
+		if (clickable) button(dx, sy0, 14, 14, () -> {
+			if (editing == id) cancelEdit();
+			if (focusCustom == id) focusCustom = -1;
+			PlannerState.removeCustom(viewKey, id);
+		});
+		return editingThis;
+	}
+
+	private void startEdit(long id, String name, int x, int y, int w) {
+		commitEdit();
+		editing = id;
+		nameField = new TextFieldWidget(textRenderer, x, y, w, 12, Text.literal("Marker name"));
+		nameField.setMaxLength(32);
+		nameField.setText(name);
+		addSelectableChild(nameField);
+		setFocused(nameField);
+	}
+
+	private void commitEdit() {
+		if (nameField == null) return;
+		PlannerState.renameCustom(viewKey, editing, nameField.getText());
+		cancelEdit();
+	}
+
+	private void cancelEdit() {
+		if (nameField != null) remove(nameField);
+		nameField = null;
+		editing = -1;
+		setFocused(null);
+	}
+
+	private void placeCustom(int mx, int my) {
+		double[] f = MapPictures.frame(viewKey);
+		if (f == null) return;
+		double sc = scale(f[2]);
+		double wx = viewCx + (mx - (mapX + side / 2.0)) / sc, wz = viewCz + (my - (mapY + side / 2.0)) / sc;
+		focus(PlannerState.addCustom(viewKey, Math.floor(wx) + 0.5, Math.floor(wz) + 0.5).id);
+	}
+
+	private void focus(long id) {
+		commitEdit();
+		page = 2;
+		focusCustom = id;
+		scrollToFocus = true;
+	}
+
+	@Override
+	public boolean keyPressed(KeyInput input) {
+		if (nameField != null) {
+			int k = input.key();
+			if (k == GLFW.GLFW_KEY_ENTER || k == GLFW.GLFW_KEY_KP_ENTER) { commitEdit(); return true; }
+			if (k == GLFW.GLFW_KEY_ESCAPE) { cancelEdit(); return true; }
+			nameField.keyPressed(input);
+			return true;
+		}
+		return super.keyPressed(input);
+	}
+
 	private void typeRow(DrawContext ctx, TextRenderer tr, int mx, int my, int x, int y, int w, String type, boolean clickable) {
 		PlannerState.Mode mode = PlannerState.mode(type);
 		boolean hidden = mode == PlannerState.Mode.HIDE;
@@ -811,7 +1139,7 @@ public class PlannerScreen extends Screen {
 		int sx0 = x + w - segW - 1, sy0 = y + 4;
 		Ui.pill(ctx, sx0, sy0, segW + 1, 14, CARD_BG, 0xFF3A3A55);
 		PlannerState.Mode[] modes = PlannerState.Mode.values();
-		String[] tips = { "Show: every one is tracked in raid", "Pick: only spots you right-click on the map are tracked", "Hide: not drawn on the planner map" };
+		String[] tips = { "Track all containers of this type", "Right-click to pick specific containers to track", "Hide all containers of this type" };
 		for (int k = 0; k < 3; k++) {
 			int bx = sx0 + k * 14;
 			boolean on = modes[k] == mode;
@@ -898,7 +1226,8 @@ public class PlannerScreen extends Screen {
 		clickBoxes.clear();
 		int x = pickX, y = pickY;
 		Ui.panel(ctx, x, y, x + PW, y + PH);
-		String who = pickFor.startsWith("key:") ? ItemView.displayName(pickFor.substring(4)) : pickFor;
+		PlannerState.Custom pc = pickFor.startsWith("custom:") ? PlannerState.custom(viewKey, Long.parseLong(pickFor.substring(7))) : null;
+		String who = pickFor.startsWith("key:") ? ItemView.displayName(pickFor.substring(4)) : pc != null ? pc.name : pickFor;
 		ctx.drawTextWithShadow(tr, tr.trimToWidth(who, PW - 16), x + 8, y + 8, Ui.GOLD);
 		int px0 = x + 8, py0 = y + 20;
 		for (int i = 0; i < PlannerState.PALETTE.length; i++) {
@@ -933,6 +1262,7 @@ public class PlannerScreen extends Screen {
 		Ui.button(ctx, tr, x + 12 + half, by, half, 16, "Done", Ui.Kind.GOOD, Ui.inside(mx, my, x + 12 + half, by, half, 16));
 		button(x + 12 + half, by, half, 16, () -> {
 			if (pickFor.startsWith("key:")) PlannerState.setKeyColour(pickFor.substring(4), rgb);
+			else if (pickFor.startsWith("custom:")) PlannerState.setCustomColour(viewKey, Long.parseLong(pickFor.substring(7)), rgb);
 			else PlannerState.setColour(pickFor, rgb);
 			pickFor = null;
 		});
@@ -1009,9 +1339,11 @@ public class PlannerScreen extends Screen {
 		long win = MinecraftClient.getInstance().getWindow().getHandle();
 		boolean left = GLFW.glfwGetMouseButton(win, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
 		boolean right = GLFW.glfwGetMouseButton(win, GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
-		boolean leftPressed = left && !leftWas, rightPressed = right && !rightWas;
+		boolean middle = GLFW.glfwGetMouseButton(win, GLFW.GLFW_MOUSE_BUTTON_MIDDLE) == GLFW.GLFW_PRESS;
+		boolean leftPressed = left && !leftWas, rightPressed = right && !rightWas, middlePressed = middle && !middleWas;
 		leftWas = left;
 		rightWas = right;
+		middleWas = middle;
 
 		if (pickFor != null) {
 			if (leftPressed) {
@@ -1025,6 +1357,11 @@ public class PlannerScreen extends Screen {
 			return;
 		}
 
+		if (leftPressed && nameField != null) {
+			if (Ui.inside(mx, my, nameField.getX(), nameField.getY(), nameField.getWidth(), nameField.getHeight())) return;
+			commitEdit();
+		}
+		if (middlePressed && viewKey != null && unlocked(viewKey) && Ui.inside(mx, my, mapX, mapY, side, side)) placeCustom(mx, my);
 		if (leftPressed) {
 			for (int i = clickBoxes.size() - 1; i >= 0; i--) {
 				int[] b = clickBoxes.get(i);
@@ -1046,7 +1383,8 @@ public class PlannerScreen extends Screen {
 				}
 			}
 		}
-		if (rightPressed && hoverMark != null) togglePick(hoverMark);
+		if (rightPressed && hoverCustom >= 0) focus(hoverCustom);
+		else if (rightPressed && hoverMark != null) togglePick(hoverMark);
 	}
 
 	private void clampView(double[] f) {
@@ -1080,14 +1418,14 @@ public class PlannerScreen extends Screen {
 		return true;
 	}
 
-	private static final class MapInfo {
+	static final class MapInfo {
 		record Label(String name, double x, double z) {}
 		final List<Label> regions = new ArrayList<>(), extracts = new ArrayList<>();
 	}
 
 	private static final Map<String, MapInfo> infos = new HashMap<>();
 
-	private static MapInfo mapInfo(String key) {
+	static MapInfo mapInfo(String key) {
 		return infos.computeIfAbsent(key, k -> {
 			MapInfo mi = new MapInfo();
 			try (InputStream in = PlannerScreen.class.getResourceAsStream("/assets/huskui/data/maps.json")) {

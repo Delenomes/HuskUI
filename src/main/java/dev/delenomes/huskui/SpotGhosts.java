@@ -71,6 +71,7 @@ final class SpotGhosts {
 	private static void run(MinecraftClient client) {
 		ClientWorld w = client.world;
 		if (w != lastWorld) { ghosts.clear(); used.clear(); lastWorld = w; }
+		if (!Tracking.spotIndicators()) { removeAll(w); clearSigns(w); return; }
 		if (w == null || client.player == null || Tracking.nothingTracked() || !HuskGate.display()) { removeAll(w); return; }
 		if ((++tickN & 1) == 1) return;
 
@@ -199,6 +200,15 @@ final class SpotGhosts {
 		SignText t = new SignText();
 		for (int i = 0; i < lines.size(); i++) t = t.withMessage(start + i, Text.literal(lines.get(i)));
 		return t.withMessage(start + lines.size(), Text.literal("Potential spot").formatted(Formatting.DARK_GRAY));
+	}
+
+	private static void clearSigns(ClientWorld w) {
+		if (signs.isEmpty()) return;
+		if (w != null) for (long k : signs) {
+			BlockPos p = BlockPos.fromLong(k);
+			if (w.getBlockState(p).isOf(Blocks.OAK_SIGN)) w.setBlockState(p, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS | Block.FORCE_STATE);
+		}
+		signs.clear();
 	}
 
 	static void removeAll(ClientWorld w) {

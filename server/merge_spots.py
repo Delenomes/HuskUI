@@ -41,14 +41,14 @@ class Near:
 
 
 class Furn:
-    __slots__ = ("models", "yaw", "pitch", "tr", "installs", "cov", "seed")
+    __slots__ = ("models", "yaw", "pitch", "tr", "installs", "cov", "seed", "last")
 
     def __init__(self):
         self.models = collections.Counter(); self.yaw = collections.Counter(); self.pitch = collections.Counter()
-        self.tr = collections.Counter(); self.installs = set(); self.cov = 0; self.seed = False
+        self.tr = collections.Counter(); self.installs = set(); self.cov = 0; self.seed = False; self.last = 0.0
 
-    def add(self, install, e):
-        self.installs.add(install); self.models[e[3]] += 1
+    def add(self, install, e, t=0.0):
+        self.installs.add(install); self.models[e[3]] += 1; self.last = max(self.last, t)
         self.yaw[r2(e[4])] += 1; self.pitch[r2(e[5])] += 1
         if len(e) == 9: self.tr[(round(e[6], 4), round(e[7], 4), round(e[8], 4))] += 1
 
@@ -91,7 +91,9 @@ for root, _, files in os.walk(a.src):
         if not name.endswith(".json") or name.startswith("."):
             continue
         try:
-            o = json.load(open(os.path.join(root, name)))
+            path = os.path.join(root, name)
+            o = json.load(open(path))
+            seen_at = os.path.getmtime(path)
             mp, install, raid = o["map"], name.split("_")[0], o["raid"]
             if not MAP.match(mp) or raid in seen_raid:
                 continue
@@ -116,12 +118,12 @@ for root, _, files in os.walk(a.src):
                 if f is None:
                     first = P[mp].get(k)
                     if first is None:
-                        P[mp][k] = (install, [e]); continue
+                        P[mp][k] = (install, [(e, seen_at)]); continue
                     if first[0] == install:
-                        first[1].append(e); continue
+                        first[1].append((e, seen_at)); continue
                     f = F[mp][k] = Furn()
-                    for old in P[mp].pop(k)[1]: f.add(first[0], old)
-                f.add(install, e)
+                    for old, old_at in P[mp].pop(k)[1]: f.add(first[0], old, old_at)
+                f.add(install, e, seen_at)
             blk_by_pos = {}
             for e in o["blocks"]:
                 if not block_sig(e[3]): continue
@@ -147,6 +149,27 @@ for root, _, files in os.walk(a.src):
 
 def published(x):
     return x.seed or len(x.installs) >= a.quorum
+
+
+for mp in set(F) | set(P):
+    for k, (inst, es) in P[mp].items():
+        f = F[mp].setdefault(k, Furn())
+        for e, t in es: f.add(inst, e, t)
+    P[mp].clear()
+    groups = collections.defaultdict(list)
+    for k, f in F[mp].items():
+        groups[(math.floor(k[0]), math.floor(k[1]), math.floor(k[2]))].append((k, f))
+    merged, folded = {}, 0
+    for g in groups.values():
+        g.sort(key=lambda kf: (kf[1].last, len(kf[1].installs), sum(kf[1].models.values())))
+        k, keep = g[-1]
+        for _, f in g[:-1]:
+            keep.models.update(f.models); keep.installs |= f.installs; keep.cov += f.cov; keep.seed = keep.seed or f.seed
+            folded += 1
+        merged[k] = keep
+    F[mp] = merged
+    if folded:
+        print(f"{mp}: {folded} outdated furniture position(s) folded into the newest one in the same block", file=sys.stderr)
 
 def cell(x, z):
     return int(x // 64), int(z // 64)

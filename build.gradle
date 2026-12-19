@@ -82,6 +82,10 @@ tasks.register('publishLatest') {
 	def notesFile = file('release-notes.txt')
 	def onBuild = gradle.startParameter.taskNames.every { !it.contains('publishLatest') }
 	doLast {
+		if (!(version ==~ /\d+\.\d+\.\d+/)) {
+			logger.lifecycle("publishLatest: ${version} is not a release version (X.Y.Z), latest.json left unchanged")
+			return
+		}
 		if (!target) {
 			if (onBuild) { logger.lifecycle('publishLatest: huskuiSsh not set, skipping'); return }
 			throw new GradleException('publishLatest: set huskuiSsh=user@host in ~/.gradle/gradle.properties')

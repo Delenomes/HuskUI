@@ -51,9 +51,9 @@ public class ChecklistScreen extends Screen {
 			TextFieldWidget f = new TextFieldWidget(textRenderer, bx + 22, ry, 50, 20, Text.literal("Amount"));
 			f.setMaxLength(5);
 			f.setTextPredicate(s -> s.matches("\\d*"));
-			f.setSuggestion("any");
 			int cur = Checklist.amount(key);
 			f.setText(cur > 0 ? Integer.toString(cur) : "");
+			f.setSuggestion(cur > 0 ? null : "any");
 			f.setChangedListener(s -> {
 				f.setSuggestion(s.isEmpty() ? "any" : null);
 				int v = 0;
@@ -94,9 +94,7 @@ public class ChecklistScreen extends Screen {
 		TextRenderer tr = textRenderer;
 		int x = x0(), y = listY();
 		Ui.panel(ctx, x - 8, top(), x + W + 8, y + rows() * ROW + 34);
-		ctx.drawTextWithShadow(tr, "Checklist", x, top() + 9, Ui.GOLD);
-		String hint = Checklist.inRaidNow() ? "Raid in progress - finds are counted" : "Shift+click items in the catalogue to add them";
-		ctx.drawTextWithShadow(tr, tr.trimToWidth(hint, W - 70), x + 70, top() + 9, Ui.DIM);
+		Ui.centered(ctx, tr, "Checklist", x + W / 2, top() + 9, Ui.GOLD);
 		ctx.fill(x, top() + 24, x + W, top() + 25, 0xFF2E2E48);
 
 		if (keys.isEmpty()) {
@@ -112,11 +110,7 @@ public class ChecklistScreen extends Screen {
 			Ui.slot(ctx, x + 4, ry + 4, 18);
 			ctx.drawItem(ItemView.lootStack(key), x + 5, ry + 5);
 			int nameW = W - 4 - 22 - 8 - 128 - 6;
-			ctx.drawTextWithShadow(tr, tr.trimToWidth(key, nameW), x + 28, ry + 9, Ui.WHITE);
-		}
-		if (keys.size() > rows()) {
-			String s = (scroll + 1) + "-" + Math.min(keys.size(), scroll + rows()) + " / " + keys.size();
-			ctx.drawTextWithShadow(tr, s, x + W - tr.getWidth(s), top() + 9, Ui.SOFT);
+			ctx.drawTextWithShadow(tr, tr.trimToWidth(ItemView.displayName(key), nameW), x + 28, ry + 9, Ui.WHITE);
 		}
 		super.render(ctx, mx, my, delta);
 	}

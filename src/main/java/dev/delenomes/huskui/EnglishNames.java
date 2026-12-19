@@ -4,6 +4,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.item.Item;
+import net.minecraft.registry.Registries;
 import net.minecraft.resource.Resource;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.text.StringVisitable;
@@ -14,6 +16,7 @@ import net.minecraft.util.Identifier;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -23,6 +26,7 @@ final class EnglishNames {
 	private static final Pattern ARG = Pattern.compile("%(?:(\\d+)\\$)?([A-Za-z%])");
 	private static Map<String, String> table;
 	private static boolean failed;
+	private static Map<String, Item> byName, byId;
 
 	private EnglishNames() {}
 
@@ -32,6 +36,31 @@ final class EnglishNames {
 		StringBuilder sb = new StringBuilder();
 		append(text, t, sb, 0);
 		return sb.toString();
+	}
+
+	static Item item(String name) {
+		if (name == null) return null;
+		if (byName == null) {
+			Map<String, Item> en = new HashMap<>(), ids = new HashMap<>();
+			for (Item it : Registries.ITEM) {
+				Identifier id = Registries.ITEM.getId(it);
+				if (!"minecraft".equals(id.getNamespace()) || id.getPath().equals("air")) continue;
+				String n = of(new net.minecraft.item.ItemStack(it).getName());
+				if (n != null && !n.isBlank()) en.putIfAbsent(n.toLowerCase(Locale.ROOT), it);
+				StringBuilder sb = new StringBuilder();
+				for (String w : id.getPath().split("_")) {
+					if (w.isEmpty()) continue;
+					if (!sb.isEmpty()) sb.append(' ');
+					sb.append(w);
+				}
+				ids.putIfAbsent(sb.toString(), it);
+			}
+			byName = en;
+			byId = ids;
+		}
+		String k = name.trim().toLowerCase(Locale.ROOT);
+		Item it = byName.get(k);
+		return it != null ? it : byId.get(k);
 	}
 
 	private static void append(Text text, Map<String, String> t, StringBuilder sb, int depth) {
