@@ -234,8 +234,7 @@ public class PlannerScreen extends Screen {
 				}
 				case B_SPOT -> marker(m, ctx, gx, gy, 4, b.colour(), b.flag());
 				case B_DOOR -> {
-					triangle(ctx, gx, gy, 6, b.flag() ? WHITE_EDGE : OUTLINE);
-					triangle(ctx, gx, gy + 0.5, 4, b.colour());
+					door(ctx, gx, gy, 6, b.colour(), b.flag());
 				}
 				default -> StarIcon.marker(ctx, gx, gy, StarIcon.PLANNER, b.colour(), false);
 			}
@@ -764,9 +763,7 @@ public class PlannerScreen extends Screen {
 		for (var de : DoorTracker.doorsOn(viewKey).entrySet()) {
 			if (de.getKey().equals("key/safe")) continue;
 			double gx = sx(de.getValue().x(), sc), gy = sy(de.getValue().z(), sc);
-			boolean held = keysHeld.contains(de.getKey());
-			triangle(ctx, gx, gy, 6, held ? WHITE_EDGE : OUTLINE);
-			triangle(ctx, gx, gy + 0.5, 4, 0xFF000000 | PlannerState.keyColour(de.getKey()));
+			door(ctx, gx, gy, 6, 0xFF000000 | PlannerState.keyColour(de.getKey()), keysHeld.contains(de.getKey()));
 			double d2 = (gx - mx) * (gx - mx) + (gy - my) * (gy - my);
 			if (in && d2 <= best) { best = d2; hoverDoor = de.getKey(); hoverMark = null; }
 		}
@@ -899,6 +896,13 @@ public class PlannerScreen extends Screen {
 			System.err.println("[HuskUI] planner markers unavailable: " + t);
 		}
 		return diamondsId;
+	}
+
+	private static void door(DrawContext ctx, double gx, double gy, int edge, int colour, boolean held) {
+		int cy = (int) Math.round(gy);
+		if (held) triangle(ctx, gx, cy + 1, edge + 3, WHITE_EDGE);
+		triangle(ctx, gx, cy, edge, OUTLINE);
+		triangle(ctx, gx, cy + edge % 2, 4, colour);
 	}
 
 	private static void triangle(DrawContext ctx, double gx, double gy, int h, int colour) {
@@ -1158,8 +1162,7 @@ public class PlannerScreen extends Screen {
 		boolean held = keysHeld.contains(key);
 		int rgb = PlannerState.keyColour(key);
 		boolean hs = Ui.inside(mx, my, x + 2, y + 5, 12, 12);
-		triangle(ctx, x + 8, y + ROW / 2.0, hs ? 7 : 6, held ? WHITE_EDGE : OUTLINE);
-		triangle(ctx, x + 8, y + ROW / 2.0 + 0.5, 4, 0xFF000000 | rgb);
+		door(ctx, x + 8, y + ROW / 2.0, hs ? 7 : 6, 0xFF000000 | rgb, held);
 		if (clickable) button(x + 2, y + 5, 12, 12, () -> openPicker("key:" + key, rgb, y));
 		if (hs) tip = List.of(Text.literal("Change colour"));
 		int nameW = w - 18 - (held ? 16 : 4);
