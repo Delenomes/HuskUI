@@ -8,7 +8,8 @@ import java.util.regex.Pattern;
 
 final class RaidSession {
 	static final String EXTRACTED = "extracted", DIED = "died", DISCONNECTED = "disconnected", OPEN = "open";
-	private static final Pattern DIM = Pattern.compile("^husk_([a-z0-9]+)_(\\d+)$");
+	private static final Pattern DIM = Pattern.compile("^husk_([a-z0-9_-]+)_(\\d+)$");
+	private static final Pattern SINGLE = Pattern.compile("^husk_[a-z0-9]+_\\d+$");
 	private static final Random RNG = new Random();
 
 	static final class Raid {
@@ -43,10 +44,35 @@ final class RaidSession {
 	static String map() { return current == null ? null : current.map; }
 	static String outcomeSoFar() { return died ? DIED : extracted ? EXTRACTED : OPEN; }
 
+	static boolean huskWorld(String path) {
+		return path != null && (SINGLE.matcher(path).matches() || raidMap(path) != null);
+	}
+
+	static String mapKey(String name) {
+		if (name == null) return null;
+		java.util.List<String> words = new java.util.ArrayList<>();
+		for (String w : name.toLowerCase(java.util.Locale.ROOT).split("[^a-z0-9]+")) if (!w.isEmpty()) words.add(w);
+		if (words.size() > 1 && words.get(0).equals("the")) words.remove(0);
+		if (words.isEmpty()) return null;
+		java.util.Collections.sort(words);
+		return String.join("", words);
+	}
+
+	static String raidMap(String path) {
+		if (path == null) return null;
+		Matcher m = DIM.matcher(path);
+		return m.matches() ? raidKey(m) : null;
+	}
+
+	private static String raidKey(Matcher m) {
+		String first = m.group(1).split("[_-]")[0];
+		return first.isEmpty() || first.equals("hideout") || first.equals("hall") ? null : mapKey(m.group(1));
+	}
+
 	static void tick(MinecraftClient c) {
 		if (c.world == null || c.player == null || !LootStore.isLoaded()) return;
 		Matcher m = DIM.matcher(c.world.getRegistryKey().getValue().getPath());
-		String map = m.matches() && !"hideout".equals(m.group(1)) && !"hall".equals(m.group(1)) ? m.group(1) : null;
+		String map = m.matches() ? raidKey(m) : null;
 		int inst = map == null ? 0 : Integer.parseInt(m.group(2));
 		if (current != null && (map == null || !map.equals(current.map) || inst != current.instance)) end(died ? DIED : EXTRACTED);
 		if (map != null && current == null) begin(map, inst);

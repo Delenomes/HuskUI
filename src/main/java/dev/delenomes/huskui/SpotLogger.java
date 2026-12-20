@@ -20,12 +20,9 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 final class SpotLogger {
 	private static final Gson GSON = new Gson();
-	private static final Pattern DIM = Pattern.compile("^husk_([a-z0-9]+)_\\d+$");
 	private static final int MAX_FURNITURE = 1500, MAX_BLOCKS = 3000, MAX_TRAIL = 4000, MAX_SEARCHES = 400;
 
 	private static ClientWorld lastWorld;
@@ -71,9 +68,9 @@ final class SpotLogger {
 			finish();
 			lastWorld = w;
 			if (w != null) {
-				Matcher m = DIM.matcher(w.getRegistryKey().getValue().getPath());
-				if (m.matches() && !m.group(1).equals("hideout") && !m.group(1).equals("hall")) {
-					map = m.group(1);
+				String key = RaidSession.raidMap(w.getRegistryKey().getValue().getPath());
+				if (key != null) {
+					map = key;
 					raid = UUID.randomUUID().toString();
 				}
 			}

@@ -6,6 +6,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.ClickableWidget;
@@ -130,7 +131,13 @@ final class CommandPanel {
 		MinecraftClient mc = MinecraftClient.getInstance();
 		if (mc.player == null || mc.player.networkHandler == null) return;
 		lastSent = now;
-		CommandWatch.send(mc, c, HallRotation.adjust(c), via, false);
+		String command = HallRotation.adjust(c);
+		if (mc.currentScreen instanceof HandledScreen<?> hs) {
+			hs.close();
+			CommandWatch.later(c, command, via + ", inventory closed first");
+		} else {
+			CommandWatch.send(mc, c, command, via, false);
+		}
 	}
 
 	private static String missed(MinecraftClient client, Screen s, Btn b, int mx, int my) {

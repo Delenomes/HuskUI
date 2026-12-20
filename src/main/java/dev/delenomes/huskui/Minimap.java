@@ -37,15 +37,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 final class Minimap {
 	private record Info(String name, double cx, double cz, double width) {}
 	private record Pt(double x, double y, double z, String name) {}
 	private record Cached(ItemStack stack, String sig) {}
 
-	private static final Pattern DIM = Pattern.compile("^husk_([a-z0-9]+)_\\d+$");
 
 	private static final Map<String, Info> maps = new HashMap<>();
 	private static boolean active, hidden, warned;
@@ -175,11 +172,10 @@ final class Minimap {
 
 	private static boolean evaluate(MinecraftClient client) {
 		if (!Tracking.minimap() || hidden || client.player.isSpectator() || client.player.isDead()) return false;
-		Matcher m = DIM.matcher(client.world.getRegistryKey().getValue().getPath());
-		if (!m.matches() || m.group(1).equals("hideout")) return false;
+		String key = RaidSession.raidMap(client.world.getRegistryKey().getValue().getPath());
+		if (key == null) return false;
 		MapState st = raidMap(client);
 		if (st == null) return false;
-		String key = m.group(1);
 		if (!key.equals(mapKey)) {
 			mapKey = key;
 			info = maps.get(key);

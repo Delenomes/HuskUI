@@ -19,13 +19,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Pattern;
 
 final class Checklist {
 	private static final class Data { Map<String, Integer> amounts = new LinkedHashMap<>(); List<String> items = new ArrayList<>(); }
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Pattern RAID = Pattern.compile("^husk_[a-z0-9]+_\\d+$");
 	static final int MAX = 99999;
 
 	private static final Map<String, Integer> amounts = new LinkedHashMap<>();
@@ -95,7 +93,7 @@ final class Checklist {
 	}
 
 	static boolean raidWorld(MinecraftClient c) {
-		return c.world != null && RAID.matcher(c.world.getRegistryKey().getValue().getPath()).matches();
+		return c.world != null && RaidSession.huskWorld(c.world.getRegistryKey().getValue().getPath());
 	}
 
 	static void tick(MinecraftClient c) {

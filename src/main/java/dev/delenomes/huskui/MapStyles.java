@@ -92,18 +92,32 @@ final class MapStyles {
 		if (s != null) return s;
 		String n = names.get(map);
 		if (n == null && Minimap.knows(map)) n = Minimap.mapName(map);
-		return n == null ? null : styles.get("name:" + norm(n));
+		return styles.get("name:" + (n == null ? map : norm(n)));
 	}
 
 	static String displayName(String map) { return map == null ? null : names.get(map); }
 
+	static String keyFor(String displayName) {
+		if (displayName == null) return null;
+		String n = displayName.trim();
+		for (Map.Entry<String, String> e : names.entrySet()) if (e.getValue().equalsIgnoreCase(n)) return e.getKey();
+		return null;
+	}
+
 	static void linkName(String map, String displayName) {
 		if (map == null || displayName == null || displayName.isBlank()) return;
-		if (displayName.equals(names.get(map))) return;
-		names.put(map, displayName.trim());
+		String n = displayName.trim();
+		boolean dropped = names.entrySet().removeIf(e -> !e.getKey().equals(map) && e.getValue().equalsIgnoreCase(n));
+		if (!dropped && n.equals(names.get(map))) return;
+		names.put(map, n);
 		iconCache.remove(map);
 		save();
-		System.out.println("[HuskUI] map '" + map + "' is shown as '" + displayName.trim() + "'");
+		System.out.println("[HuskUI] map '" + map + "' is shown as '" + n + "'");
+	}
+
+	static void suggestName(String map, String displayName) {
+		if (map == null || displayName == null || displayName.isBlank() || names.containsKey(map) || keyFor(displayName) != null) return;
+		linkName(map, displayName);
 	}
 
 	private static boolean packLoaded() {

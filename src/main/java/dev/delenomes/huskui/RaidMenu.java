@@ -24,7 +24,6 @@ import java.util.Collection;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -427,9 +426,9 @@ public final class RaidMenu {
 	static String keyOf(String displayName) {
 		if (displayName == null) return null;
 		for (String k : Minimap.mapKeys()) if (Minimap.mapName(k).equalsIgnoreCase(displayName)) return k;
-		for (String k : MapPictures.keys()) if (Minimap.mapName(k).equalsIgnoreCase(displayName)) return k;
-		String[] w = displayName.trim().split("\\s+");
-		return w[w.length - 1].toLowerCase(Locale.ROOT);
+		String linked = MapStyles.keyFor(displayName);
+		if (linked != null) return linked;
+		return RaidSession.mapKey(displayName);
 	}
 
 	static String mapAction(String displayName) {
@@ -463,6 +462,8 @@ public final class RaidMenu {
 		Saved old = saved();
 		Saved s = new Saved();
 		for (MapEntry e : st.maps) {
+			String k = keyOf(e.name());
+			if (k != null && !Minimap.knows(k)) MapStyles.suggestName(k, e.name());
 			SavedMap m = new SavedMap();
 			m.name = e.name();
 			m.live = e.live();

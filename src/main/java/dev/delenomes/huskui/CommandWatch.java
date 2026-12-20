@@ -2,6 +2,7 @@ package dev.delenomes.huskui;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.command.argument.SignedArgumentList;
 import net.minecraft.network.packet.BundlePacket;
@@ -16,6 +17,7 @@ import java.util.Set;
 
 public final class CommandWatch {
 	private static final long ANSWER_MS = 3000;
+	private static final int CLOSED_TICKS = 2;
 	private static final Set<String> ANSWERS = Set.of("system_chat", "show_dialog", "clear_dialog", "open_screen",
 			"start_configuration", "respawn", "login", "set_title_text", "set_subtitle_text", "set_action_bar_text",
 			"player_position");
@@ -32,7 +34,11 @@ public final class CommandWatch {
 		}
 	}
 
+	private record Queued(String base, String command, String via) {}
+
 	private static volatile Pending pending;
+	private static Queued queued;
+	private static int queuedTicks;
 	private static boolean sending, commandOut;
 	private static volatile long otherCommandAt;
 	private static String status;
@@ -49,8 +55,16 @@ public final class CommandWatch {
 	}
 
 	static boolean waitingFor(String base) {
+		Queued q = queued;
+		if (q != null && q.base.equals(base)) return true;
 		Pending p = pending;
 		return p != null && p.answeredAt == 0 && p.base.equals(base);
+	}
+
+	static void later(String base, String command, String via) {
+		if (command.isEmpty()) return;
+		queued = new Queued(base, command, via);
+		queuedTicks = 0;
 	}
 
 	static void send(MinecraftClient mc, String base, String command, String via, boolean again) {
@@ -124,6 +138,18 @@ public final class CommandWatch {
 	}
 
 	private static void tick(MinecraftClient mc) {
+		Queued q = queued;
+		if (q != null) {
+			if (mc.player == null || mc.player.networkHandler == null) {
+				queued = null;
+			} else if (mc.currentScreen instanceof HandledScreen<?> hs) {
+				hs.close();
+				queuedTicks = 0;
+			} else if (++queuedTicks >= CLOSED_TICKS) {
+				queued = null;
+				send(mc, q.base(), q.command(), q.via(), false);
+			}
+		}
 		Pending p = pending;
 		if (p == null) return;
 		if (p.answeredAt != 0) {
