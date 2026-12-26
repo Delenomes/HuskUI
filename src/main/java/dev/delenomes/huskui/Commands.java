@@ -43,7 +43,9 @@ final class Commands {
 		Group(String name, Entry... e) { this.name = name; for (Entry x : e) buttons.add(x); }
 	}
 
-	private static final class File { List<Group> groups = new ArrayList<>(); List<Group> modules = new ArrayList<>(); }
+	private static final class File { int version; List<Group> groups = new ArrayList<>(); List<Group> modules = new ArrayList<>(); }
+
+	private static final int VERSION = 1;
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static List<Group> groups = defaults();
@@ -53,7 +55,7 @@ final class Commands {
 		List<Group> g = new ArrayList<>();
 		g.add(new Group("Make",
 				new Entry("Craft", "craft", "minecraft:crafting_table"),
-				new Entry("Stash", "stash", "minecraft:chest")));
+				new Entry("Brewery", "brewery", "minecraft:brewing_stand")));
 		g.add(new Group("Stations",
 				new Entry("Meds", "medstation", "minecraft:golden_apple"),
 				new Entry("Workbench", "workbench", "minecraft:smithing_table")));
@@ -69,7 +71,7 @@ final class Commands {
 		List<Group> g = new ArrayList<>();
 		g.add(new Group("Play",
 				new Entry("Raid", "raid", "minecraft:recovery_compass"),
-				new Entry("Lobbies", "lobbies", "minecraft:book")));
+				new Entry("Stash", "stash", "minecraft:chest")));
 		g.add(new Group("Base",
 				new Entry("Hideout", "hideout", "minecraft:soul_campfire"),
 				new Entry("Quests", "quests", "minecraft:writable_book")));
@@ -107,6 +109,13 @@ final class Commands {
 				File data = GSON.fromJson(Files.readString(f, StandardCharsets.UTF_8), File.class);
 				if (data != null) {
 					boolean changed = replaceUnqueue(data.groups);
+					if (data.version < VERSION) {
+						if (!has(data.groups, "stash")) swap(data.groups, "lobbies", new Entry("Stash", "stash", "minecraft:chest"));
+						if (has(data.groups, "stash") && !has(data.modules, "brewery"))
+							swap(data.modules, "stash", new Entry("Brewery", "brewery", "minecraft:brewing_stand"));
+						data.version = VERSION;
+						changed = true;
+					}
 					List<Group> ok = clean(data.groups);
 					if (!ok.isEmpty()) groups = ok;
 					List<Group> mods = clean(data.modules);
@@ -122,6 +131,7 @@ final class Commands {
 			} else {
 				Files.createDirectories(f.getParent());
 				File data = new File();
+				data.version = VERSION;
 				data.groups = groups;
 				data.modules = modules;
 				Files.writeString(f, GSON.toJson(data), StandardCharsets.UTF_8);
@@ -143,7 +153,7 @@ final class Commands {
 			for (int i = 0; i < g.buttons.size(); i++) {
 				Entry e = g.buttons.get(i);
 				if (e == null || e.command == null) continue;
-				String cmd = e.command.trim().replaceFirst("^/", "").toLowerCase(java.util.Locale.ROOT);
+				String cmd = norm(e.command);
 				if (cmd.equals("queue leave")) {
 					g.buttons.set(i, new Entry("Lobbies", "lobbies", "minecraft:book"));
 					changed = true;
@@ -154,6 +164,30 @@ final class Commands {
 			}
 		}
 		return changed;
+	}
+
+	private static String norm(String command) {
+		return command.trim().replaceFirst("^/", "").toLowerCase(java.util.Locale.ROOT);
+	}
+
+	private static boolean has(List<Group> in, String cmd) {
+		if (in == null) return false;
+		for (Group g : in) {
+			if (g == null || g.buttons == null) continue;
+			for (Entry e : g.buttons) if (e != null && e.command != null && norm(e.command).equals(cmd)) return true;
+		}
+		return false;
+	}
+
+	private static void swap(List<Group> in, String cmd, Entry to) {
+		if (in == null) return;
+		for (Group g : in) {
+			if (g == null || g.buttons == null) continue;
+			for (int i = 0; i < g.buttons.size(); i++) {
+				Entry e = g.buttons.get(i);
+				if (e != null && e.command != null && norm(e.command).equals(cmd)) g.buttons.set(i, to);
+			}
+		}
 	}
 
 	static List<Group> groups() { return groups; }

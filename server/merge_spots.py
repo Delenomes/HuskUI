@@ -7,6 +7,12 @@ ap.add_argument("--out", required=True)
 ap.add_argument("--seed")
 ap.add_argument("--quorum", type=int, default=2)
 ap.add_argument("--reach", type=float, default=45.0)
+ap.add_argument("--session-gap", type=float, default=6 * 3600.0)
+ap.add_argument("--transient-after", type=int, default=15)
+ap.add_argument("--transient-share", type=float, default=0.6)
+ap.add_argument("--transient-min", type=int, default=10)
+ap.add_argument("--bosses")
+ap.add_argument("--explain", action="store_true")
 a = ap.parse_args()
 
 FURN = re.compile(r"^model:nexo:[a-z0-9_]+$")
@@ -67,6 +73,9 @@ raid_trails = collections.defaultdict(list)
 frames = collections.defaultdict(dict)
 doors = collections.defaultdict(lambda: collections.defaultdict(dict))
 model_names = collections.defaultdict(collections.Counter)
+sight = collections.defaultdict(lambda: collections.defaultdict(list))
+opened = collections.defaultdict(list)
+USERNAME = re.compile(r"^[A-Za-z0-9_]{3,16}$")
 
 if a.seed and os.path.exists(a.seed):
     seed = json.load(open(a.seed))
@@ -98,6 +107,8 @@ for root, _, files in os.walk(a.src):
             if not MAP.match(mp) or raid in seen_raid:
                 continue
             seen_raid.add(raid)
+            rt = o.get("t")
+            rt = float(rt) if isinstance(rt, (int, float)) and 1.6e9 < rt <= seen_at + 600 else seen_at
             n_files += 1
             fr = o.get("frame")
             if isinstance(fr, dict) and all(isinstance(fr.get(k), (int, float)) for k in ("cx", "cz", "width")) \
@@ -108,12 +119,13 @@ for root, _, files in os.walk(a.src):
                     doors[mp][d["key"]][install] = (float(d["x"]), float(d["y"]), float(d["z"]))
             trail = [(p[0], p[1]) for p in o["trail"]]
             wants_f = bool(o["furniture"]); wants_b = bool(o["blocks"] or o["carts"])
-            raid_trails[mp].append((trail, wants_f, wants_b))
+            raid_trails[mp].append((trail, wants_f, wants_b, rt))
             if wants_f: raids[mp] += 1
             if wants_b: braids[mp] += 1
             for e in o["furniture"]:
                 if not FURN.match(e[3]): continue
                 k = (r2(e[0]), r2(e[1]), r2(e[2]))
+                sight[mp][(k, e[3])].append(rt)
                 f = F[mp].get(k)
                 if f is None:
                     first = P[mp].get(k)
@@ -140,6 +152,7 @@ for root, _, files in os.walk(a.src):
                 near_bsig = Near([(math.floor(e[0]), math.floor(e[1]), math.floor(e[2]), e[3]) for e in o["blocks"] if block_sig(e[3])])
             for q in srch:
                 qp = (q["x"], q["y"], q["z"])
+                if q.get("kind") == "entity": opened[mp].append((q["name"], qp, rt))
                 best = near_blk.find(qp, 2.0)
                 if best is not None: best.names[q["name"]] += 1
                 sig = near_ent.find(qp, 1.01) if q.get("kind") == "entity" else near_bsig.find(qp, 0.6)
@@ -192,7 +205,7 @@ for mp in set(F) | set(B):
         if published(f): fcells[cell(pos[0], pos[2])].append((pos[0], pos[2], f))
     for pos, x in B[mp].items():
         if published(x): bcells[cell(pos[0], pos[2])].append((pos[0], pos[2], x))
-    for trail, wf, wb in raid_trails.get(mp, []):
+    for trail, wf, wb, _ in raid_trails.get(mp, []):
         g = collections.defaultdict(list)
         for x, z in trail: g[cell(x, z)].append((x, z))
         box = {c: (pts, min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts))
@@ -207,12 +220,54 @@ for mp in set(F) | set(B):
                     if seen(sx, sz, around):
                         spot.cov += 1
 
+def sessions(times):
+    n, last = 0, None
+    for t in sorted(times):
+        if last is None or t - last > a.session_gap:
+            n, last = n + 1, t
+    return n
+
+transient = collections.defaultdict(set)
+for mp, by in sight.items():
+    infos, cell_raids = [], collections.defaultdict(list)
+    for trail, wf, _, t in raid_trails.get(mp, []):
+        if not wf: continue
+        g = collections.defaultdict(list)
+        for x, z in trail: g[cell(x, z)].append((x, z))
+        box = {c: (pts, min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts))
+               for c, pts in g.items()}
+        for c in box: cell_raids[c].append(len(infos))
+        infos.append((t, box))
+    judged = collections.defaultdict(lambda: [0, 0])
+    for (pos, sig), times in by.items():
+        if sessions(times) > 1:
+            judged[sig][0] += 1
+            continue
+        after, c0 = max(times) + a.session_gap, cell(pos[0], pos[2])
+        near = [(c0[0] + dx, c0[1] + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1)]
+        later = 0
+        for i in {i for c in near for i in cell_raids.get(c, ())}:
+            t, box = infos[i]
+            if t > after and seen(pos[0], pos[2], [box[n] for n in near if n in box]):
+                later += 1
+                if later >= a.transient_after: break
+        if later >= a.transient_after:
+            judged[sig][0] += 1
+            judged[sig][1] += 1
+    for sig, (n, once) in sorted(judged.items()):
+        flagged = n >= a.transient_min and once >= a.transient_share * n
+        if flagged: transient[mp].add(sig)
+        if flagged or a.explain:
+            print(f"{mp}: {sig} {'looks like a one-off spawn' if flagged else 'is kept'} ({once} of {n} judged positions never seen "
+                  f"again){', its spots are dropped' if flagged else ''}", file=sys.stderr)
+
 out = {"version": 2, "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "uploads": n_files, "maps": {}}
 for mp in sorted(set(F) | set(B) | set(P)):
     spots, blocks = [], []
     for pos, f in sorted(F[mp].items()):
         if not f.seed and len(f.installs) < a.quorum: continue
+        if f.models and f.models.most_common(1)[0][0] in transient[mp]: continue
         yaw = f.yaw.most_common(1)[0][0] if f.yaw else None
         pitch = f.pitch.most_common(1)[0][0] if f.pitch else None
         tr = list(f.tr.most_common(1)[0][0]) if f.tr else None
@@ -241,6 +296,38 @@ for mp, keys in sorted(doors.items()):
                                                 "z": round(median([v[2] for v in vals]), 2), "installs": len(by)}
     if mp in out["doors"]:
         print(f"{mp}: {len(out['doors'][mp])} door(s)", file=sys.stderr)
+bosses = set()
+for mp, rows in sorted(opened.items()):
+    fixed = [(k[0], k[1], k[2], 1) for k in B.get(mp, {})]
+    fixed += [(k[0], k[1], k[2], 1) for (k, sig), times in sight.get(mp, {}).items()
+              if sig not in transient[mp] and sessions(times) > 1]
+    fixed += [(k[0], k[1], k[2], 1) for k, f in F.get(mp, {}).items()
+              if published(f) and f.models and f.models.most_common(1)[0][0] not in transient[mp]]
+    near_fixed = Near(fixed)
+    stats = collections.defaultdict(lambda: [0, 0, []])
+    for name, qp, t in rows:
+        st = stats[name]
+        st[0] += 1
+        if near_fixed.find(qp, 1.5) is None: st[1] += 1
+        st[2].append(t)
+    for name, (n, loose, times) in sorted(stats.items()):
+        roams = n >= 3 and loose >= 0.8 * n and sessions(times) > 1
+        if roams and not USERNAME.match(name):
+            bosses.add(name)
+            print(f"{mp}: boss container {name!r} ({loose} of {n} opened away from any fixed container, "
+                  f"{sessions(times)} raids)", file=sys.stderr)
+        elif a.explain and n >= 3 and loose >= 0.5 * n:
+            why = "looks like a player name" if roams else f"only {loose} of {n} opened away from fixed containers, {sessions(times)} raid(s)"
+            print(f"{mp}: {name!r} is not a boss, {why}", file=sys.stderr)
+if a.bosses and os.path.exists(a.bosses):
+    try:
+        bf = json.load(open(a.bosses))
+        bosses |= {n for n in bf.get("add", []) if isinstance(n, str)}
+        bosses -= {n for n in bf.get("remove", []) if isinstance(n, str)}
+    except Exception as ex:
+        print("bosses file skipped:", ex, file=sys.stderr)
+out["bosses"] = sorted(bosses)
+print(f"bosses: {out['bosses']}", file=sys.stderr)
 out["models"] = {}
 for sig, names in sorted(model_names.items()):
     if sum(names.values()) < 3: continue

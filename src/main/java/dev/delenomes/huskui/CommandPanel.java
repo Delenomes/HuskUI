@@ -74,8 +74,7 @@ final class CommandPanel {
 		Panel p = new Panel();
 		addPage(p, list, Commands.groups(), 0);
 		addPage(p, list, Commands.modules(), 1);
-		p.toggle = ButtonWidget.builder(Text.empty(), b -> flip()).dimensions(0, 0, 20, 20).build();
-		p.toggle.setAlpha(0f);
+		p.toggle = new ClickZone(0, 0, 20, 20, b -> flip());
 		p.toggle.visible = false;
 		list.add(p.toggle);
 		return p;
@@ -87,8 +86,7 @@ final class CommandPanel {
 			List<Commands.Entry> es = groups.get(g).buttons;
 			for (int i = 0; i < es.size(); i++) {
 				Commands.Entry e = es.get(i);
-				ButtonWidget w = ButtonWidget.builder(Text.empty(), b -> press(e, "button")).dimensions(0, 0, 20, 20).build();
-				w.setAlpha(0f);
+				ButtonWidget w = new ClickZone(0, 0, 20, 20, b -> press(e, "button"));
 				w.visible = false;
 				list.add(w);
 				p.buttons.add(new Btn(e, w, pg, g, row + i / 2, i % 2));

@@ -344,6 +344,6 @@ public final class ContainerTracker {
 	}
 
 	static String strip(String s) {
-		return s.replaceAll("§.", "").trim();
+		return s.replaceAll("\u00A7.", "").trim();
 	}
 }

@@ -31,6 +31,7 @@ public class HuskUIClient implements ClientModInitializer {
 		JeiOverlay.register();
 		Commands.load();
 		CommandPanel.register();
+		LootDump.register();
 		RaidSession.register();
 		RaidTrace.register();
 		DoorTracker.register();
@@ -85,6 +86,7 @@ public class HuskUIClient implements ClientModInitializer {
 			StashCache.tick(client);
 			DoorTracker.tick(client);
 			StashViewerScreen.tick(client);
+			LootDump.tick(client);
 			RaidMenu.tick(client);
 			while (plannerKey.wasPressed()) PlannerScreen.openFromKey(client);
 			while (markKey.wasPressed()) Recorder.mark(client);

@@ -228,6 +228,9 @@ def validate_spots(o):
                 and isinstance(q.get("name"), str) and len(q["name"]) <= 80 and q.get("kind") in ("block", "entity")):
             return None
     out = {"v": 1, "raid": o["raid"], "map": o["map"], "trail": trail, "furniture": fur, "blocks": blk, "carts": carts, "searches": srch}
+    t = o.get("t")
+    if isinstance(t, (int, float)) and not isinstance(t, bool) and 1.6e9 < t <= time.time() + 600:
+        out["t"] = int(t)
     fr = o.get("frame")
     if isinstance(fr, dict) and all(num(fr.get(k)) for k in ("cx", "cz", "width")) and 64 <= fr["width"] <= 8192:
         out["frame"] = {"cx": fr["cx"], "cz": fr["cz"], "width": fr["width"], "n": fr.get("n") if num(fr.get("n")) else 0}

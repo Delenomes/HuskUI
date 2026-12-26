@@ -17,10 +17,11 @@ else
     STATUS=1
 fi
 
-SEED=""
-[ -f "$M/container_spots_seed.json" ] && SEED="--seed $M/container_spots_seed.json"
+EXTRA=""
+[ -f "$M/container_spots_seed.json" ] && EXTRA="--seed $M/container_spots_seed.json"
+[ -f "$M/bosses.json" ] && EXTRA="$EXTRA --bosses $M/bosses.json"
 rm -f "$M/container_spots.json.new"
-if python3 /opt/containerlogger/merge_spots.py --in "$D/incoming_spots" --out "$M/container_spots.json.new" $SEED; then
+if python3 /opt/containerlogger/merge_spots.py --in "$D/incoming_spots" --out "$M/container_spots.json.new" $EXTRA; then
     mv "$M/container_spots.json.new" "$M/container_spots.json"
 else
     echo "spots merge failed, keeping the previous container_spots.json" >&2

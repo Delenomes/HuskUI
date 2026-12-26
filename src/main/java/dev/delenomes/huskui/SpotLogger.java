@@ -27,6 +27,7 @@ final class SpotLogger {
 
 	private static ClientWorld lastWorld;
 	private static String raid, map;
+	private static long started;
 	private static int tick;
 	private static double lastX = 1e9, lastZ = 1e9;
 	private static final JsonArray trail = new JsonArray();
@@ -72,6 +73,7 @@ final class SpotLogger {
 				if (key != null) {
 					map = key;
 					raid = UUID.randomUUID().toString();
+					started = System.currentTimeMillis() / 1000;
 				}
 			}
 		}
@@ -157,13 +159,22 @@ final class SpotLogger {
 				if (found == null) return;
 				x = found.getX(); y = found.getY(); z = found.getZ();
 			}
-			JsonObject o = new JsonObject();
-			o.addProperty("kind", block != null ? "block" : "entity");
-			o.addProperty("x", round(x)); o.addProperty("y", round(y)); o.addProperty("z", round(z));
-			o.addProperty("name", name.length() > 80 ? name.substring(0, 80) : name);
-			searches.add(o);
-			dirty = true;
+			add(block != null ? "block" : "entity", x, y, z, name);
 		} catch (Throwable ignored) {}
+	}
+
+	static void searchAt(MinecraftClient client, double x, double y, double z, String name) {
+		if (map == null || client.world == null || name == null || searches.size() >= MAX_SEARCHES) return;
+		add("entity", x, y, z, name);
+	}
+
+	private static void add(String kind, double x, double y, double z, String name) {
+		JsonObject o = new JsonObject();
+		o.addProperty("kind", kind);
+		o.addProperty("x", round(x)); o.addProperty("y", round(y)); o.addProperty("z", round(z));
+		o.addProperty("name", name.length() > 80 ? name.substring(0, 80) : name);
+		searches.add(o);
+		dirty = true;
 	}
 
 	static Path dir() {
@@ -195,6 +206,7 @@ final class SpotLogger {
 			root.addProperty("v", 1);
 			root.addProperty("raid", raid);
 			root.addProperty("map", map);
+			root.addProperty("t", started);
 			root.addProperty("install", installId());
 			root.addProperty("mod", FabricLoader.getInstance().getModContainer("huskui").map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?"));
 			root.add("trail", trail);

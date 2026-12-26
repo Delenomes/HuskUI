@@ -110,7 +110,7 @@ public final class LootStore {
 	public static String cleanTitle(String s) {
 		java.util.regex.Matcher m = TITLE_NAME.matcher(s);
 		String name = m.find() ? m.group(1) : s;
-		return name.replaceAll("[\u2066-\u2069]", "").replaceAll("§.", "").trim();
+		return name.replaceAll("[\u2066-\u2069]", "").replaceAll("\u00A7.", "").trim();
 	}
 
 	private static final java.util.regex.Pattern TITLE_NAME = java.util.regex.Pattern.compile("\u2068(.*?)\u2069");

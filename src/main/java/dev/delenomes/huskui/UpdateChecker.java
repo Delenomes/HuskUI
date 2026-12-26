@@ -54,12 +54,37 @@ final class UpdateChecker {
 	}
 
 	static int compare(String a, String b) {
-		String[] x = a.split("-")[0].split("\\."), y = b.split("-")[0].split("\\.");
-		for (int i = 0; i < Math.max(x.length, y.length); i++) {
-			int p = i < x.length ? num(x[i]) : 0, q = i < y.length ? num(y[i]) : 0;
+		String[] x = split(a), y = split(b);
+		String[] cx = x[0].split("\\."), cy = y[0].split("\\.");
+		for (int i = 0; i < Math.max(cx.length, cy.length); i++) {
+			int p = i < cx.length ? num(cx[i]) : 0, q = i < cy.length ? num(cy[i]) : 0;
 			if (p != q) return Integer.compare(p, q);
 		}
-		return 0;
+		if (x[1].isEmpty() || y[1].isEmpty()) return Boolean.compare(x[1].isEmpty(), y[1].isEmpty());
+		java.util.List<String> tx = tokens(x[1]), ty = tokens(y[1]);
+		for (int i = 0; i < Math.min(tx.size(), ty.size()); i++) {
+			String p = tx.get(i), q = ty.get(i);
+			boolean pn = Character.isDigit(p.charAt(0)), qn = Character.isDigit(q.charAt(0));
+			int c = pn && qn ? new java.math.BigInteger(p).compareTo(new java.math.BigInteger(q))
+					: pn != qn ? (pn ? -1 : 1) : p.compareToIgnoreCase(q);
+			if (c != 0) return Integer.signum(c);
+		}
+		return Integer.compare(tx.size(), ty.size());
+	}
+
+	private static String[] split(String v) {
+		String s = v.trim().replaceFirst("^[vV]", "");
+		int plus = s.indexOf('+');
+		if (plus >= 0) s = s.substring(0, plus);
+		int dash = s.indexOf('-');
+		return dash < 0 ? new String[] { s, "" } : new String[] { s.substring(0, dash), s.substring(dash + 1) };
+	}
+
+	private static java.util.List<String> tokens(String pre) {
+		java.util.List<String> out = new java.util.ArrayList<>();
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\d+|[A-Za-z]+").matcher(pre);
+		while (m.find()) out.add(m.group());
+		return out;
 	}
 
 	private static int num(String s) {

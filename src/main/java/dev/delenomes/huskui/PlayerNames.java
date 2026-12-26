@@ -70,7 +70,7 @@ final class PlayerNames {
 
 	private static void addShown(String shown) {
 		if (shown == null) return;
-		String s = BRACKETS.matcher(shown.replaceAll("§.", "")).replaceAll(" ").trim();
+		String s = BRACKETS.matcher(shown.replaceAll("\u00A7.", "")).replaceAll(" ").trim();
 		if (s.isEmpty()) return;
 		String[] words = s.split("\\s+");
 		add(words[words.length - 1]);

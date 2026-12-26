@@ -46,8 +46,12 @@ final class Ui {
 	}
 
 	static void slot(DrawContext ctx, int x, int y, int size) {
-		ctx.fill(x, y, x + size, y + size, SLOT_BG);
-		border(ctx, x, y, size, size, SLOT_EDGE);
+		frame(ctx, x, y, size, size, SLOT_BG, SLOT_EDGE);
+	}
+
+	static void frame(DrawContext ctx, int x, int y, int w, int h, int bg, int edge) {
+		ctx.fill(x, y, x + w, y + h, edge);
+		ctx.fill(x + 1, y + 1, x + w - 1, y + h - 1, bg);
 	}
 
 	static void centered(DrawContext ctx, TextRenderer tr, String s, int cx, int y, int color) {

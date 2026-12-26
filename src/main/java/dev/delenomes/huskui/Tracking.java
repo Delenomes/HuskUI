@@ -17,6 +17,7 @@ final class Tracking {
 		boolean theme = true; String rateDisplay = "both";
 		boolean autoSpawn = false; boolean autoSearch = false; boolean stashViewer = true; boolean updateNotice = true; boolean flashbackRaids = false; boolean miniDoors = true; boolean minimap = true; int minimapSize = 100; String minimapPos = "right"; boolean miniContainers = true; boolean miniExtracts = true;
 		boolean catalogueHideInRaid = false; boolean plannerOnQueueMenu = false; boolean huskOnly = false; boolean emptySpotWarning = true; boolean spotIndicators = true; boolean raidOverview = true; Boolean presetPicked;
+		List<Integer> dumpIgnore;
 		List<String> items = new ArrayList<>(); }
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -44,6 +45,8 @@ final class Tracking {
 	private static boolean raidOverview = true;
 	private static boolean presetPending;
 	private static int version;
+	private static final Set<Integer> DUMP_IGNORE_DEFAULT = Set.of(0, 1, 2, 3, 36, 37, 38, 39, 40, 41, 42, 43, 44);
+	private static final Set<Integer> dumpIgnore = new java.util.TreeSet<>(DUMP_IGNORE_DEFAULT);
 
 	private Tracking() {}
 
@@ -80,6 +83,7 @@ final class Tracking {
 					spotIndicators = data.spotIndicators;
 					raidOverview = data.raidOverview;
 					if (data.items != null) items.addAll(data.items);
+					if (data.dumpIgnore != null) { dumpIgnore.clear(); dumpIgnore.addAll(data.dumpIgnore); }
 					presetPending = Boolean.FALSE.equals(data.presetPicked);
 				}
 			} else presetPending = !Files.isDirectory(LootStore.dataDir());
@@ -117,6 +121,7 @@ final class Tracking {
 			data.raidOverview = raidOverview;
 			data.presetPicked = !presetPending;
 			data.items = new ArrayList<>(items);
+			data.dumpIgnore = new ArrayList<>(dumpIgnore);
 			Files.writeString(f, GSON.toJson(data), StandardCharsets.UTF_8);
 		} catch (Exception e) {
 			System.err.println("[HuskUI] Failed to save tracking: " + e);
@@ -170,6 +175,8 @@ final class Tracking {
 	static boolean flashbackRaids() { return flashbackRaids; }
 	static void setFlashbackRaids(boolean on) { flashbackRaids = on; save(); }
 	static boolean stashViewer() { return stashViewer; }
+	static boolean dumpIgnored(int slot) { return dumpIgnore.contains(slot); }
+	static void toggleDumpIgnored(int slot) { if (!dumpIgnore.remove(slot)) dumpIgnore.add(slot); save(); }
 	static void setStashViewer(boolean on) { stashViewer = on; save(); }
 	static boolean recordMovement() { return recordMovement; }
 	static boolean catalogueHideInRaid() { return catalogueHideInRaid; }

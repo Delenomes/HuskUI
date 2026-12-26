@@ -76,7 +76,7 @@ public final class StashCache {
 	}
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-	private static final Pattern SEGMENT = Pattern.compile("⁨([^⁦-⁩]*)⁩");
+	private static final Pattern SEGMENT = Pattern.compile("\u2068([^\u2066-\u2069]*)\u2069");
 	private static final Pattern PLACEHOLDER = Pattern.compile("husk:stash_placeholder\"?\\s*:\\s*\"?([A-Z_]+)");
 
 	private static final Map<String, Storage> storages = new LinkedHashMap<>();
@@ -88,8 +88,9 @@ public final class StashCache {
 	private static String expected;
 	private static long expectedAt;
 	private static int activeSync = -1;
-	private static String activeId;
+	private static String activeId, activeName;
 	private static final Map<String, Integer> lastHash = new HashMap<>();
+	private static int version;
 
 	private StashCache() {}
 
@@ -98,7 +99,7 @@ public final class StashCache {
 		String s = title.getString();
 		Matcher m = SEGMENT.matcher(s);
 		while (m.find()) if (!m.group(1).isBlank()) out.add(m.group(1).trim());
-		if (out.isEmpty()) out.add(s.replaceAll("[⁦-⁩]", "").trim());
+		if (out.isEmpty()) out.add(s.replaceAll("[\u2066-\u2069]", "").trim());
 		return out;
 	}
 
@@ -193,6 +194,16 @@ public final class StashCache {
 
 	static void noteHub(int syncId) { hubSyncId = syncId; }
 
+	static int version() { return version; }
+
+	static Storage active(ScreenHandler h) {
+		return h != null && h.syncId == activeSync && activeId != null ? storages.get(activeId) : null;
+	}
+
+	static boolean isStashScreen(GenericContainerScreen gs) {
+		return isHub(gs) || active(gs.getScreenHandler()) != null;
+	}
+
 	static void tick(MinecraftClient c) {
 		try {
 			if (c.player == null) return;
@@ -216,26 +227,31 @@ public final class StashCache {
 	}
 
 	private static void track(GenericContainerScreen gs, ScreenHandler h) {
-		String id = h.syncId == activeSync ? activeId : null;
+		String title = segments(gs.getTitle()).get(0);
+		String id = h.syncId == activeSync && title.equals(activeName) ? activeId : null;
 		if (id == null) {
 			activeSync = -1;
 			activeId = null;
-			if (expected != null && System.currentTimeMillis() - expectedAt < 6000 && h.syncId != hubSyncId) {
-				id = expected;
-			} else {
-				id = byName(segments(gs.getTitle()).get(0));
-			}
+			activeName = null;
+			String named = byName(title);
+			boolean recent = expected != null && System.currentTimeMillis() - expectedAt < 6000;
+			id = recent && (named == null || named.equals(expected)) ? expected : named;
 			if (id == null) return;
 			Storage cand = storages.get(id);
 			if (cand == null || !looksLikeStorage(gs, h, cand.kind)) return;
 			expected = null;
 			activeSync = h.syncId;
 			activeId = id;
+			activeName = title;
 		}
 		Storage s = storages.get(id);
-		if (s == null) return;
 		int n = h.slots.size() - 36;
-		if (n <= 0 || n % 9 != 0 || !looksLikeStorage(gs, h, s.kind)) return;
+		if (s == null || n <= 0 || n % 9 != 0 || !looksLikeStorage(gs, h, s.kind)) {
+			activeSync = -1;
+			activeId = null;
+			activeName = null;
+			return;
+		}
 		for (int i = 0; i < n; i++) if ("PENDING".equals(placeholder(h.getSlot(i).getStack()))) return;
 		snapshot(s, h, n);
 		pickUp(s, h, n);
@@ -329,6 +345,7 @@ public final class StashCache {
 		s.updated = System.currentTimeMillis();
 		s.decoded = null;
 		dirty = true;
+		version++;
 	}
 
 	private static ItemStack decode(JsonElement j) {
@@ -364,6 +381,7 @@ public final class StashCache {
 		activeId = null;
 		lastHash.clear();
 		dirty = false;
+		version++;
 		try {
 			Path f = file(who);
 			if (!Files.exists(f)) return;

@@ -40,12 +40,18 @@ final class ContainerSpots {
 	private static int version;
 	private static Map<String, Map<String, Integer>> searched = new HashMap<>();
 	private static java.util.Set<String> allSigs = new java.util.HashSet<>();
+	private static java.util.Set<String> bosses = new java.util.HashSet<>();
 
 	static int version() { return version; }
 
 	static Map<String, Map<String, Integer>> searchedModels() {
 		if (!loaded) load();
 		return searched;
+	}
+
+	static boolean isBoss(String container) {
+		if (!loaded) load();
+		return container != null && bosses.contains(container);
 	}
 
 	static java.util.Set<String> allSignatures() {
@@ -63,6 +69,7 @@ final class ContainerSpots {
 		templates.clear();
 		searched = new HashMap<>();
 		allSigs = new java.util.HashSet<>();
+		bosses = new java.util.HashSet<>();
 		JsonObject jar = readJar(), remote = readRemote();
 		JsonObject use = jar;
 		if (remote != null && (jar == null || stamp(remote).compareTo(stamp(jar)) > 0)) use = remote;
@@ -118,6 +125,9 @@ final class ContainerSpots {
 				doors.put(me.getKey(), m);
 			}
 			DoorTracker.setShared(doors);
+			java.util.Set<String> b = new java.util.HashSet<>();
+			if (use.has("bosses")) for (JsonElement e : use.getAsJsonArray("bosses")) b.add(e.getAsString());
+			bosses = b;
 			System.out.println("[HuskUI] container spots (" + (use == remote ? "downloaded " : "built-in ") + stamp(use) + "): "
 					+ templates.entrySet().stream().map(e -> e.getKey() + "=" + e.getValue().size()).toList());
 		} catch (Exception ex) {

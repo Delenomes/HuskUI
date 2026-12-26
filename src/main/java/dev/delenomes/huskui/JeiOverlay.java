@@ -92,37 +92,32 @@ public final class JeiOverlay {
 		list.add(new DrawLayer((ctx, mx, my) -> paint(client, ctx, mx, my)));
 
 		int bw = (pw - 4) / 3;
-		containersBtn = ButtonWidget.builder(Text.literal("Containers"), b -> switchSection(Mode.CONTAINERS)).dimensions(px0, py0, bw, 16).build();
-		lootBtn = ButtonWidget.builder(Text.literal("Loot"), b -> switchSection(Mode.LOOT)).dimensions(px0 + bw + 2, py0, bw, 16).build();
+		containersBtn = new ClickZone(px0, py0, bw, 16, b -> switchSection(Mode.CONTAINERS));
+		lootBtn = new ClickZone(px0 + bw + 2, py0, bw, 16, b -> switchSection(Mode.LOOT));
 		list.add(containersBtn);
 		list.add(lootBtn);
-		backBtn = ButtonWidget.builder(Text.literal("Back"), b -> back()).dimensions(px0 + 2 * (bw + 2), py0, pw - 2 * (bw + 2), 16).build();
+		backBtn = new ClickZone(px0 + 2 * (bw + 2), py0, pw - 2 * (bw + 2), 16, b -> back());
 		list.add(backBtn);
 
-		prevBtn = ButtonWidget.builder(Text.literal("<"), b -> changePage(-1)).dimensions(px0, py0 + 20, 20, 16).build();
-		nextBtn = ButtonWidget.builder(Text.literal(">"), b -> changePage(1)).dimensions(px1 - 20, py0 + 20, 20, 16).build();
+		prevBtn = new ClickZone(px0, py0 + 20, 20, 16, b -> changePage(-1));
+		nextBtn = new ClickZone(px1 - 20, py0 + 20, 20, 16, b -> changePage(1));
 		list.add(prevBtn);
 		list.add(nextBtn);
 
 		int hw = (pw - 2) / 2;
 		if (SHOW_BLACKLIST_UI) {
-			blacklistBtn = ButtonWidget.builder(Text.literal("Blacklist this").formatted(Formatting.RED), b -> blacklistFocused())
-					.dimensions(px0, py0 + 40, hw, 16).build();
+			blacklistBtn = new ClickZone(px0, py0 + 40, hw, 16, b -> blacklistFocused());
 			list.add(blacklistBtn);
-			blacklistedBtn = ButtonWidget.builder(Text.literal("Blacklisted"), b -> setTab(Mode.BLACKLIST))
-					.dimensions(px0 + hw + 2, py0 + 40, pw - hw - 2, 16).build();
+			blacklistedBtn = new ClickZone(px0 + hw + 2, py0 + 40, pw - hw - 2, 16, b -> setTab(Mode.BLACKLIST));
 			list.add(blacklistedBtn);
 		}
 
 		int gw = 26, rest = pw - gw - 4, tw = rest / 2;
-		trackedBtn = ButtonWidget.builder(Text.literal("Tracked"), b -> setTab(Mode.TRACKED))
-				.dimensions(px0, py0 + 60 - ROW_SHIFT, tw, 16).build();
+		trackedBtn = new ClickZone(px0, py0 + 60 - ROW_SHIFT, tw, 16, b -> setTab(Mode.TRACKED));
 		list.add(trackedBtn);
-		mapBtn = ButtonWidget.builder(Text.literal("Map"), b -> cycleMap())
-				.dimensions(px0 + tw + 2, py0 + 60 - ROW_SHIFT, rest - tw, 16).build();
+		mapBtn = new ClickZone(px0 + tw + 2, py0 + 60 - ROW_SHIFT, rest - tw, 16, b -> cycleMap());
 		list.add(mapBtn);
-		setBtn = ButtonWidget.builder(Text.literal("Set"), b -> MinecraftClient.getInstance().setScreen(new SettingsScreen(screen)))
-				.dimensions(px1 - gw, py0 + 60 - ROW_SHIFT, gw, 16).build();
+		setBtn = new ClickZone(px1 - gw, py0 + 60 - ROW_SHIFT, gw, 16, b -> MinecraftClient.getInstance().setScreen(new SettingsScreen(screen)));
 		list.add(setBtn);
 
 		int sx = px0, sWidth = pw - 18;
@@ -132,15 +127,8 @@ public final class JeiOverlay {
 		search.setText(query);
 		search.setChangedListener(t -> { query = t; page = 0; refresh(); });
 		list.add(search);
-		clearBtn = ButtonWidget.builder(Text.literal("Clear"), b -> setQuery("")).dimensions(px1 - 16, py1 - 16, 16, 16).build();
+		clearBtn = new ClickZone(px1 - 16, py1 - 16, 16, 16, b -> setQuery(""));
 		list.add(clearBtn);
-
-		for (ButtonWidget b : new ButtonWidget[] { containersBtn, lootBtn, backBtn, prevBtn, nextBtn, blacklistBtn,
-				blacklistedBtn, trackedBtn, mapBtn, setBtn, clearBtn }) {
-			if (b == null) continue;
-			b.setAlpha(0f);
-			b.setMessage(Text.empty());
-		}
 
 		cols = Math.max(1, (pw - 2) / 18);
 		gx = px0 + (pw - cols * 18) / 2;
@@ -149,9 +137,7 @@ public final class JeiOverlay {
 		for (int rr = 0; rr < rows; rr++) {
 			for (int cc = 0; cc < cols; cc++) {
 				final int idx = rr * cols + cc;
-				ButtonWidget cell = ButtonWidget.builder(Text.empty(), b -> onCell(idx))
-						.dimensions(gx + cc * 18, gy + rr * 18, 18, 18).build();
-				cell.setAlpha(0f);
+				ButtonWidget cell = new ClickZone(gx + cc * 18, gy + rr * 18, 18, 18, b -> onCell(idx));
 				cells.add(cell);
 				list.add(cell);
 			}
@@ -434,8 +420,7 @@ public final class JeiOverlay {
 			Entry e = entries.get(idx);
 			boolean hover = mx >= x && mx < x + 18 && my >= y && my < y + 18;
 
-			ctx.fill(x, y, x + 17, y + 17, hover ? 0xFF2A2A40 : Ui.SLOT_BG);
-			Ui.border(ctx, x, y, 17, 17, hover ? Ui.GOLD : 0xFF2A2A3E);
+			Ui.frame(ctx, x, y, 17, 17, hover ? 0xFF2A2A40 : Ui.SLOT_BG, hover ? Ui.GOLD : 0xFF2A2A3E);
 			ctx.drawItem(e.container() ? ItemView.gridContainer(e.key()) : ItemView.gridLoot(e.key()), x + 1, y + 1);
 
 			if (e.container() ? Tracking.isTrackedContainer(e.key()) : Tracking.isTracked(e.key())) {

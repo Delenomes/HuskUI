@@ -80,7 +80,7 @@ final class ItemView {
 	}
 
 	static ItemStack gridContainer(String name) {
-		ItemStack s = cache.get("c:" + name);
+		ItemStack s = cache.get((ContainerSpots.isBoss(name) ? "b:" : "c:") + name);
 		if (s != null) return s;
 		if (!canBuild()) return CHEST_STANDIN;
 		long t = System.nanoTime();
@@ -227,6 +227,12 @@ final class ItemView {
 	}
 
 	static ItemStack containerStack(String name) {
+		if (ContainerSpots.isBoss(name)) return cache.computeIfAbsent("b:" + name, k -> {
+			ItemStack s = new ItemStack(Items.PAPER);
+			s.set(DataComponentTypes.ITEM_MODEL, Identifier.of("huskui", "boss"));
+			s.set(DataComponentTypes.CUSTOM_NAME, Text.literal(name));
+			return s;
+		});
 		return cache.computeIfAbsent("c:" + name, k -> {
 			ItemStack s = decode(ContainerModels.confirmedStack(name));
 			if (s == null) s = fromSignature(ContainerModels.confirmedModel(name), name);

@@ -35,7 +35,7 @@ import java.util.Set;
 
 public class PlannerScreen extends Screen {
 	private static final int M = 8, G = 8, PANEL_MIN = 140, PANEL_MAX = 220, STRIP = 18, ROW = 22, CARD = 30, CUSTOM = 36;
-	private static final int WHITE_EDGE = 0xFFFFFFFF, OUTLINE = 0xFF000000;
+	private static final int WHITE_EDGE = 0xFFF2F2F2, OUTLINE = 0xFF000000;
 	private static final int GREEN_TEXT = 0xFF8CF0A4, BLUE_TEXT = 0xFF8CC4FF, HIDDEN_TEXT = 0xFF5A5A6E;
 	private static final int CARD_BG = 0xFF1B1B2B, CARD_EDGE = 0xFF2A2A40, CARD_HOVER = 0xFF22223A, SEL_BG = 0xFF2A2410, SEL_EDGE = 0xFF6B5A2A;
 	private static final String LOCKED = "Play one raid on this map to unlock planning";

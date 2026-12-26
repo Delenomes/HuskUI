@@ -282,8 +282,8 @@ public class HistoryScreen extends Screen {
 		ctx.drawTextWithShadow(textRenderer, "Search History", px0() + 12, 14, GOLD);
 		int searches = 0, total = 0;
 		for (RaidSession.Raid r : raids) for (LootStore.Search s : LootStore.searchesOf(r.id)) { searches++; total += items(s); }
-		ctx.drawTextWithShadow(textRenderer, raids.size() + (raids.size() == 1 ? " raid" : " raids") + "  ·  " + searches
-				+ (searches == 1 ? " search" : " searches") + "  ·  " + total + (total == 1 ? " item" : " items"), px0() + 12, 28, SOFT);
+		ctx.drawTextWithShadow(textRenderer, raids.size() + (raids.size() == 1 ? " raid" : " raids") + "  \u00B7  " + searches
+				+ (searches == 1 ? " search" : " searches") + "  \u00B7  " + total + (total == 1 ? " item" : " items"), px0() + 12, 28, SOFT);
 
 		if (raids.isEmpty()) {
 			centered(ctx, sessionOnly ? "No raids this session yet." : "No raids recorded yet.", width / 2, height / 2 - 12, SOFT);
@@ -332,8 +332,8 @@ public class HistoryScreen extends Screen {
 			if (replay) ctx.drawTexture(RenderPipelines.GUI_TEXTURED, FLASHBACK_ICON, ox - 16, y + 11, 0f, 0f, 12, 12, 16, 16, 16, 16);
 			String title = textRenderer.trimToWidth(Minimap.mapName(r.map), limit);
 			MapStyles.drawName(ctx, textRenderer, r.map, title, tx, y + 7, WHITE);
-			String line = DATE.format(Instant.ofEpochMilli(r.start).atZone(ZoneId.systemDefault())) + "  ·  " + duration(r)
-					+ "  ·  " + ss.size() + (ss.size() == 1 ? " container" : " containers");
+			String line = DATE.format(Instant.ofEpochMilli(r.start).atZone(ZoneId.systemDefault())) + "  \u00B7  " + duration(r)
+					+ "  \u00B7  " + ss.size() + (ss.size() == 1 ? " container" : " containers");
 			ctx.drawTextWithShadow(textRenderer, textRenderer.trimToWidth(line, limit), tx, y + 20, DIM);
 		}
 
@@ -354,8 +354,8 @@ public class HistoryScreen extends Screen {
 		MapStyles.drawName(ctx, textRenderer, r.map, Minimap.mapName(r.map), px0() + 12, 14, GOLD);
 		int total = 0;
 		for (LootStore.Search s : records) total += items(s);
-		ctx.drawTextWithShadow(textRenderer, DATE.format(Instant.ofEpochMilli(r.start).atZone(ZoneId.systemDefault())) + "  ·  "
-				+ duration(r) + "  ·  " + records.size() + (records.size() == 1 ? " container" : " containers") + "  ·  "
+		ctx.drawTextWithShadow(textRenderer, DATE.format(Instant.ofEpochMilli(r.start).atZone(ZoneId.systemDefault())) + "  \u00B7  "
+				+ duration(r) + "  \u00B7  " + records.size() + (records.size() == 1 ? " container" : " containers") + "  \u00B7  "
 				+ total + (total == 1 ? " item" : " items"), px0() + 12, 28, SOFT);
 
 		if (records.isEmpty()) {
@@ -398,7 +398,7 @@ public class HistoryScreen extends Screen {
 			int textX = x0 + 32;
 			ctx.drawTextWithShadow(textRenderer, textRenderer.trimToWidth(s.container, bx - textX - 6),
 					textX, y + 6, sel ? GOLD : WHITE);
-			String sub = (s.corpse ? "Player corpse  ·  " : "") + "+" + clock(s.time - startOf(s));
+			String sub = (s.corpse ? "Player corpse  \u00B7  " : "") + "+" + clock(s.time - startOf(s));
 			ctx.drawTextWithShadow(textRenderer, textRenderer.trimToWidth(sub, bx - textX - 6), textX, y + 18, DIM);
 		}
 
@@ -426,8 +426,8 @@ public class HistoryScreen extends Screen {
 		ctx.drawTextWithShadow(textRenderer, textRenderer.trimToWidth(s.container, x1 - x0 - 56), x0 + 42, y0 + 9, GOLD);
 		int n = items(s);
 		String facts = DATE.format(Instant.ofEpochMilli(s.time).atZone(ZoneId.systemDefault()))
-				+ "  ·  " + n + (n == 1 ? " item" : " items")
-				+ (s.corpse ? "  ·  player corpse" : "  ·  searched " + LootStore.mySearches(s.container) + "x on this map");
+				+ "  \u00B7  " + n + (n == 1 ? " item" : " items")
+				+ (s.corpse ? "  \u00B7  player corpse" : "  \u00B7  searched " + LootStore.mySearches(s.container) + "x on this map");
 		ctx.drawTextWithShadow(textRenderer, textRenderer.trimToWidth(facts, x1 - x0 - 50), x0 + 42, y0 + 22, SOFT);
 		ctx.fill(x0 + 6, y0 + 40, x1 - 6, y0 + 41, 0xFF2E2E48);
 

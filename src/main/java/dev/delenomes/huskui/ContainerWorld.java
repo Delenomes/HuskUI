@@ -11,6 +11,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -26,6 +27,7 @@ final class ContainerWorld {
 	private static final Set<UUID> searchedEntities = new HashSet<>();
 	private static final Set<Long> searchedBlocks = new HashSet<>();
 	private static IconCapture.Target candidate;
+	private static double[] loose;
 
 	private ContainerWorld() {}
 
@@ -46,12 +48,17 @@ final class ContainerWorld {
 
 	static void noteOpened(MinecraftClient client, HitResult hit) {
 		candidate = IconCapture.findTarget(client, hit);
+		loose = candidate == null && hit instanceof EntityHitResult eh
+				? new double[] { eh.getEntity().getX(), eh.getEntity().getY(), eh.getEntity().getZ() } : null;
 	}
 
 	static void markSearched(String name) {
 		IconCapture.Target t = candidate;
+		double[] at = loose;
 		candidate = null;
+		loose = null;
 		if (t == null) {
+			if (at != null) SpotLogger.searchAt(MinecraftClient.getInstance(), at[0], at[1], at[2], name);
 			RaidTrace.search(MinecraftClient.getInstance(), null, null, name);
 			return;
 		}
@@ -95,6 +102,7 @@ final class ContainerWorld {
 		blocks.clear();
 		forgetSearched();
 		candidate = null;
+		loose = null;
 	}
 
 	private static boolean visible(ClientWorld w, PlayerEntity p, Vec3d eye, Box b, BlockPos self) {
